@@ -94,9 +94,16 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
   },
   icons: {
-    icon: '/assets/fav.png',
-    shortcut: '/assets/fav.png',
-    apple: '/assets/fav.png',
+    // Google Search shows one favicon per hostname, picked from the homepage.
+    // It needs a square icon that is a multiple of 48px, plus /favicon.ico
+    // as the fallback it requests directly.
+    icon: [
+      { url: '/favicon.ico', sizes: '16x16 32x32 48x48' },
+      { url: '/favicon-48x48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: { url: '/apple-touch-icon.png', sizes: '180x180' },
   },
 };
 
