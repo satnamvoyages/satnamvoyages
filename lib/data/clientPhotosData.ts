@@ -12,7 +12,9 @@ export type PhotoTag =
   | 'ranakpur'
   | 'desert'
   | 'gurdwara'
-  | 'yoga';
+  | 'yoga'
+  | 'olddelhi' // Jama Masjid and the Old Delhi rickshaw ride
+  | 'fleet'; // our vehicles, inside and out
 
 export interface ClientMoment {
   id: string;
@@ -21,7 +23,7 @@ export interface ClientMoment {
   tags: PhotoTag[];
 }
 
-const RAW: [number, string, PhotoTag[]][] = [
+const RAW: [number | string, string, PhotoTag[]][] = [
   [1, 'Guests taking a selfie with their Satnam Voyages driver on a hillside walk', ['guests']],
   [2, 'A group of guests with their driver beside the Satnam Voyages Tempo Traveller at a hotel entrance', ['van']],
   [3, 'Guests lined up with their driver in front of their Tempo Traveller before setting off', ['van']],
@@ -53,11 +55,28 @@ const RAW: [number, string, PhotoTag[]][] = [
   [29, 'A guest taking a selfie with her driver beside the car', ['guests', 'airport']],
   [30, 'A group of guests sharing a selfie with their driver', ['guests']],
   [31, 'A roadside tea stop with a local villager in the Rajasthan desert', ['desert']],
+  // Newer batch: public/client/client-new-n.jpeg. 13 and 16 repeat 11, 15 repeats 14, 20 repeats 17.
+  ['new-1', 'A guest couple wearing marigold garlands beside their Innova Crysta on arrival', ['welcome', 'airport']],
+  ['new-2', 'A group of guests with their turbaned Satnam Voyages driver beside the Tempo Traveller', ['van', 'guests']],
+  ['new-3', 'Two guests in marigold garlands giving a thumbs up beside their car on arrival', ['welcome', 'airport']],
+  ['new-4', 'A family group standing beside their white Tempo Traveller', ['van']],
+  ['new-5', 'Guests relaxing in the leather seats inside the Satnam Voyages Tempo Traveller', ['van', 'fleet', 'guests']],
+  ['new-6', 'The Satnam Voyages Force Urbania Tempo Traveller parked on a forest road', ['fleet']],
+  ['new-7', 'Rear view of the Satnam Voyages Force Tempo Traveller among the trees', ['fleet']],
+  ['new-8', 'The Satnam Voyages Tempo Traveller parked in the shade at a sightseeing stop', ['fleet']],
+  ['new-9', 'Cream leather captain seats inside the Satnam Voyages Tempo Traveller', ['fleet']],
+  ['new-10', 'The cabin of the Satnam Voyages Tempo Traveller with reclining leather seats', ['fleet']],
+  ['new-11', 'A family group with their Satnam Voyages driver outside Jama Masjid, Old Delhi', ['olddelhi', 'guests']],
+  ['new-12', 'A family with young children and their driver outside Jama Masjid, Old Delhi', ['olddelhi', 'guests']],
+  ['new-14', 'Guests on a cycle rickshaw ride outside Jama Masjid in Old Delhi', ['olddelhi']],
+  ['new-17', 'A family of guests with their turbaned Satnam Voyages driver beside the Tempo Traveller', ['van', 'guests']],
+  ['new-18', 'Guests with their Satnam Voyages driver at the start of a day of sightseeing', ['guests']],
+  ['new-19', 'Two guests in marigold garlands met by Satnam Voyages at the airport at night', ['welcome', 'airport']],
 ];
 
 export const CLIENT_MOMENTS: ClientMoment[] = RAW.map(([n, alt, tags]) => ({
   id: `cm-${n}`,
-  image: `/client/client(${n}).jpeg`,
+  image: typeof n === 'number' ? `/client/client(${n}).jpeg` : `/client/client-${n}.jpeg`,
   alt,
   tags,
 }));
@@ -73,7 +92,7 @@ function seedOf(key: string): number {
  * Photos for one page: ones matching the page's tags first, then a rotation
  * through the rest that depends on `key`, so pages don't all show the same three.
  */
-const PLACE_TAGS: PhotoTag[] = ['jaipur', 'ranakpur', 'desert', 'gurdwara', 'yoga'];
+const PLACE_TAGS: PhotoTag[] = ['jaipur', 'ranakpur', 'desert', 'gurdwara', 'yoga', 'olddelhi', 'fleet'];
 
 export function pickClientPhotos(tags: PhotoTag[], key: string, count = 3, maxThemeMatches = 1): ClientMoment[] {
   const seed = seedOf(key);
@@ -104,6 +123,9 @@ export function tagsFromText(text: string): PhotoTag[] {
   if (/jaisalmer|thar|desert/.test(t)) tags.push('desert');
   if (/amritsar|gurdwara|golden temple/.test(t)) tags.push('gurdwara');
   if (/rishikesh|yoga/.test(t)) tags.push('yoga');
+  // Not plain "delhi": nearly every tour starts there.
+  if (/old delhi|jama masjid|chandni chowk|delhi sightseeing|delhi city/.test(t)) tags.push('olddelhi');
+  if (/tempo traveller|cab|car rental|with driver/.test(t)) tags.push('fleet');
   if (/airport/.test(t)) tags.push('airport');
   if (/tempo traveller|group/.test(t)) tags.push('van');
   return tags;
@@ -112,10 +134,18 @@ export function tagsFromText(text: string): PhotoTag[] {
 /** Path of guest photo n (public/client/client(n).jpeg). */
 export const guestPhoto = (n: number) => `/client/client(${n}).jpeg`;
 
+/** Path of guest photo n from the newer batch (public/client/client-new-n.jpeg). */
+export const newGuestPhoto = (n: number) => `/client/client-new-${n}.jpeg`;
+
 /** Real guest photo at Maota Lake below Amber Fort; the hero for Jaipur-named tours. */
 export const JAIPUR_GUEST_HERO = guestPhoto(11);
 
 /** Descriptive alt for an image if it is one of our guest photos, otherwise the fallback. */
 export function clientPhotoAlt(src: string, fallback: string): string {
   return CLIENT_MOMENTS.find((m) => m.image === src)?.alt ?? fallback;
+}
+
+/** heroImage + heroAlt for a blog post that uses one of our guest photos. */
+export function guestHero(src: string): { heroImage: string; heroAlt: string } {
+  return { heroImage: src, heroAlt: clientPhotoAlt(src, 'Satnam Voyages guests on tour in India') };
 }

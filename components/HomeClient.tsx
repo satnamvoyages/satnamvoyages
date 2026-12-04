@@ -1,5 +1,6 @@
 "use client";
 
+import { clientPhotoAlt } from '@/lib/data/clientPhotosData';
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -156,7 +157,7 @@ export const HomeClient: React.FC = () => {
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
-              href="/offers"
+              href="/offers/golden-triangle-4-nights-5-days"
               className="px-6 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-xs uppercase tracking-wider font-headline"
             >
               See the Offer
@@ -277,7 +278,7 @@ export const HomeClient: React.FC = () => {
                 >
                   <Image
                     src={tour.primaryImage}
-                    alt={tour.title}
+                    alt={clientPhotoAlt(tour.primaryImage, tour.title)}
                     fill
                     sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                     className="object-cover group-hover:scale-105 transition-transform duration-500"

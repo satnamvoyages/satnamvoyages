@@ -1,18 +1,9 @@
+import { guestHero, guestPhoto, newGuestPhoto } from '../clientPhotosData';
 import type { RawPost } from '../blogData';
 
 // Blog batch B: 2027 trip-planning guides for international travellers.
 // Owner policy: no prices or currency amounts anywhere; readers are asked for a quote.
 
-const IMG = {
-  taj: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1600&q=80',
-  tajDetail: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80',
-  amber: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&q=80',
-  udaipur: 'https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1600&q=80',
-  jaisalmer: 'https://images.unsplash.com/photo-1686825780583-8be7c349a4b4?auto=format&fit=crop&w=1600&q=80',
-  jaisalmerFort: 'https://images.unsplash.com/photo-1509233725247-49e657c54213?auto=format&fit=crop&w=1600&q=80',
-  tiger: 'https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1600&q=80',
-  rishikesh: 'https://images.unsplash.com/photo-1511754863001-18d44abd0a93?auto=format&fit=crop&w=1600&q=80',
-};
 
 export const POSTS_B: RawPost[] = [
   // 1 ─────────────────────────────────────────────────────────────
@@ -24,8 +15,7 @@ export const POSTS_B: RawPost[] = [
       'A realistic 10-day India itinerary for first-time visitors: Delhi, Agra and Jaipur plus Udaipur, Ranthambore or Varanasi, with drive times and day plans.',
     excerpt:
       'Ten days is enough for the Golden Triangle plus one more highlight. Here are three tested 10-day North India routes, with drive times and where to sleep.',
-    heroImage: IMG.amber,
-    heroAlt: 'Amber Fort above Maota Lake near Jaipur',
+    ...guestHero(newGuestPhoto(2)),
     keywords: ['India itinerary 10 days', 'North India itinerary 10 days', 'India trip 10 days', '10 day India tour'],
     relatedTourSlugs: ['golden-triangle-ranthambore', 'delhi-agra-jaipur-udaipur-tour', 'golden-triangle-varanasi-tour', 'golden-triangle-tour'],
     sections: [
@@ -121,8 +111,7 @@ export const POSTS_B: RawPost[] = [
       'A 2-week India itinerary for 2027: the Golden Triangle plus Rajasthan’s Pushkar, Udaipur, Jodhpur and Jaisalmer, with daily plans and real drive times.',
     excerpt:
       'Two weeks lets you go beyond the Taj Mahal into the deserts and lake cities of Rajasthan. Here is a 14-day route with drive times, plus two alternatives.',
-    heroImage: IMG.udaipur,
-    heroAlt: 'City Palace and Lake Pichola in Udaipur at sunset',
+    ...guestHero(guestPhoto(16)),
     keywords: ['India itinerary 2 weeks', 'Golden Triangle itinerary 2 weeks', 'North India itinerary 2 weeks', '14 day India tour'],
     relatedTourSlugs: ['rajasthan-heritage-tour', 'delhi-agra-jaipur-udaipur-tour', 'rajasthan-tour-by-car-and-driver', 'jaipur-jodhpur-jaisalmer-tour'],
     sections: [
@@ -220,8 +209,7 @@ export const POSTS_B: RawPost[] = [
       'How to plan a Ranthambore tiger safari from Delhi or Jaipur in 2027: travel times, safari zones, jeep vs canter, official booking and the best months.',
     excerpt:
       'Everything international visitors need for a Ranthambore tiger safari: how to get there from Delhi or Jaipur, zones, jeep or canter, permits and seasons.',
-    heroImage: IMG.tiger,
-    heroAlt: 'A Bengal tiger in dry forest',
+    ...guestHero(guestPhoto(3)),
     keywords: ['Ranthambore safari from Delhi', 'Ranthambore safari from Jaipur', 'Ranthambore tiger safari', 'Ranthambore national park'],
     relatedTourSlugs: ['golden-triangle-ranthambore', 'rajasthan-tour-by-car-and-driver', 'luxury-rajasthan-tour', 'jaipur-2-day-tour-from-delhi'],
     sections: [
@@ -320,8 +308,7 @@ export const POSTS_B: RawPost[] = [
       'Plan your trip to the Jaisalmer Desert Festival 2027: when it is usually held, main events, where to stay, how to get there from Delhi and Jodhpur.',
     excerpt:
       'Camel races, turban-tying, folk music under the stars: how to plan a visit to Jaisalmer’s Desert Festival in 2027, from dates to hotels and transport.',
-    heroImage: IMG.jaisalmerFort,
-    heroAlt: 'The golden sandstone walls of Jaisalmer Fort',
+    ...guestHero(guestPhoto(31)),
     keywords: ['Jaisalmer Desert Festival 2027', 'Jaisalmer desert festival', 'Rajasthan festivals 2027', 'Jaisalmer in February'],
     relatedTourSlugs: ['jaipur-jodhpur-jaisalmer-tour', 'rajasthan-heritage-tour', 'rajasthan-tour-by-car-and-driver', 'luxury-rajasthan-tour'],
     sections: [
@@ -420,8 +407,7 @@ export const POSTS_B: RawPost[] = [
       'Choosing a Jaisalmer desert camp and safari: Sam vs Khuri dunes, camel and jeep safaris, what a night in the Thar Desert is like, and how to travel responsibly.',
     excerpt:
       'A night under the Thar Desert stars is a Rajasthan highlight. How to choose between Sam and Khuri, camel or jeep, and a camp that suits you.',
-    heroImage: IMG.jaisalmer,
-    heroAlt: 'Sand dunes in the Thar Desert near Jaisalmer',
+    ...guestHero(newGuestPhoto(4)),
     keywords: ['Jaisalmer desert camp', 'Jaisalmer desert safari', 'Sam sand dunes', 'Khuri sand dunes', 'Thar desert camp'],
     relatedTourSlugs: ['jaipur-jodhpur-jaisalmer-tour', 'rajasthan-heritage-tour', 'rajasthan-tour-by-car-and-driver', 'luxury-rajasthan-tour'],
     sections: [
@@ -521,8 +507,7 @@ export const POSTS_B: RawPost[] = [
       'Plan a Haridwar and Rishikesh trip from Delhi: drive time, 2 to 4 day itineraries, Ganga Aarti, yoga, rafting season and tips for international visitors.',
     excerpt:
       'Rishikesh and Haridwar are about 4.5 to 5 hours from Delhi. Here is how to plan the trip, what to see, when to go and how many days you need.',
-    heroImage: IMG.rishikesh,
-    heroAlt: 'Suspension bridge over the Ganges in Rishikesh',
+    ...guestHero(guestPhoto(26)),
     keywords: ['Rishikesh trip from Delhi', 'Haridwar Rishikesh tour from Delhi', 'Rishikesh tour', 'Delhi to Rishikesh'],
     relatedTourSlugs: ['rishikesh-haridwar-tour', 'rishikesh-haridwar-mussoorie-tour', 'rishikesh-mussoorie-tour'],
     sections: [
@@ -624,8 +609,7 @@ export const POSTS_B: RawPost[] = [
       'How to get from Delhi IGI Airport to Agra: distance, drive time on the Yamuna Expressway, train options, and tips for heading to the Taj Mahal after landing.',
     excerpt:
       'Landing in Delhi and heading straight to Agra? Compare private car and train, see realistic travel times, and learn how to plan around jet lag and the Taj Mahal’s Friday closure.',
-    heroImage: IMG.tajDetail,
-    heroAlt: 'Close view of the Taj Mahal’s marble dome and minarets',
+    ...guestHero(newGuestPhoto(19)),
     keywords: ['Delhi airport to Agra', 'Delhi airport to Agra distance', 'IGI airport to Agra', 'Delhi airport to Agra by car'],
     relatedTourSlugs: ['delhi-airport-to-taj-mahal-tour', 'same-day-delhi-agra-tour', 'overnight-agra-tour-from-delhi', 'golden-triangle-tour-5-days'],
     sections: [

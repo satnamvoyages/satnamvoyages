@@ -1,4 +1,4 @@
-import { JAIPUR_GUEST_HERO, guestPhoto } from '../clientPhotosData';
+import { JAIPUR_GUEST_HERO, guestPhoto, newGuestPhoto } from '../clientPhotosData';
 import type { TourPackage } from '../../types';
 
 // 2027 keyword-led packages for international travellers.
@@ -66,7 +66,7 @@ export const MORE_TOURS_2027: TourPackage[] = [
     startingPriceUSD: 0,
     rating: 0,
     reviewsCount: 0,
-    primaryImage: big(IMG.taj),
+    primaryImage: guestPhoto(10), // real guest photo: guests sharing a selfie with their driver
     galleryImages: [small(IMG.taj), small(IMG.tajDetail), small(IMG.agraFort)],
     route: 'Delhi ➔ Agra (Taj Mahal at sunrise, Agra Fort) ➔ Delhi',
     overview:
@@ -170,7 +170,7 @@ export const MORE_TOURS_2027: TourPackage[] = [
     startingPriceUSD: 0,
     rating: 0,
     reviewsCount: 0,
-    primaryImage: big(IMG.taj),
+    primaryImage: guestPhoto(6), // real guest photo: guests with their driver at the start of a sightseeing day
     galleryImages: [small(IMG.taj), small(IMG.agraFort), small(IMG.tajDetail)],
     route: 'Delhi ➔ Agra (Mehtab Bagh, Taj Mahal, Agra Fort) ➔ Fatehpur Sikri ➔ Delhi',
     overview:
@@ -275,7 +275,7 @@ export const MORE_TOURS_2027: TourPackage[] = [
     startingPriceUSD: 0,
     rating: 0,
     reviewsCount: 0,
-    primaryImage: guestPhoto(22), // real guest photo: Ranakpur Jain temple
+    primaryImage: guestPhoto(3), // real guest photo: guests lined up with their driver before setting off
     galleryImages: [small(IMG.jaisalmerFort), small(IMG.jaisalmer), small(IMG.mehrangarh), small(IMG.pichola)],
     route: 'Delhi ➔ Mandawa ➔ Bikaner ➔ Jaisalmer ➔ Jodhpur ➔ Ranakpur ➔ Udaipur',
     overview:
@@ -588,7 +588,7 @@ export const MORE_TOURS_2027: TourPackage[] = [
     startingPriceUSD: 0,
     rating: 0,
     reviewsCount: 0,
-    primaryImage: big(IMG.cityPalaceUdaipur),
+    primaryImage: newGuestPhoto(5), // real guest photo: guests relaxing in the leather seats of our Tempo Traveller
     galleryImages: [small(IMG.cityPalaceUdaipur), small(IMG.taj), small(IMG.amber), small(IMG.mehrangarh), small(IMG.pichola)],
     route: 'Delhi ➔ Agra ➔ Jaipur ➔ Jodhpur ➔ Udaipur',
     overview:

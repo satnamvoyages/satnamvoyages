@@ -12,7 +12,8 @@ const tourGroups = [
   {
     heading: 'Golden Triangle & Delhi',
     links: [
-      { href: '/offers', label: 'Golden Triangle 4N/5D Offer 2027' },
+      { href: '/offers', label: 'All 2027 Offers' },
+      { href: '/offers/golden-triangle-4-nights-5-days', label: 'Golden Triangle 4N/5D Offer 2027' },
       { href: '/tours/golden-triangle-tour-5-days', label: 'Golden Triangle Tour 5 Days' },
       { href: '/tours/golden-triangle-tour-3-days', label: 'Golden Triangle Tour 3 Days' },
       { href: '/tours/golden-triangle-tour-4-days', label: 'Golden Triangle Tour 4 Days' },

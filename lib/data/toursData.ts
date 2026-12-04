@@ -1,4 +1,4 @@
-import { JAIPUR_GUEST_HERO, guestPhoto } from './clientPhotosData';
+import { JAIPUR_GUEST_HERO, guestPhoto, newGuestPhoto } from './clientPhotosData';
 import type { TourPackage } from '../types';
 import { GOLDEN_TRIANGLE_EXTRA_TOURS, GOLDEN_TRIANGLE_EXTRA_DRIVE_LEGS } from './tours/goldenTriangleExtra';
 import { MORE_TOURS_2027, MORE_TOURS_2027_DRIVE_LEGS } from './tours/moreTours2027';
@@ -19,7 +19,7 @@ const BASE_TOURS: TourPackage[] = [
     startingPriceUSD: 235,
     rating: 4.9,
     reviewsCount: 342,
-    primaryImage: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80', // Taj Mahal
+    primaryImage: newGuestPhoto(17), // real guest photo: family of guests with their driver beside the Tempo Traveller
     galleryImages: [
       'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80',
@@ -115,7 +115,7 @@ const BASE_TOURS: TourPackage[] = [
     startingPriceUSD: 345,
     rating: 4.95,
     reviewsCount: 218,
-    primaryImage: 'https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=1200&q=80', // Royal Bengal Tiger
+    primaryImage: newGuestPhoto(2), // real guest photo: group of guests with their driver beside the Tempo Traveller
     galleryImages: [
       'https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80',
@@ -169,7 +169,7 @@ const BASE_TOURS: TourPackage[] = [
     startingPriceUSD: 28,
     rating: 4.88,
     reviewsCount: 512,
-    primaryImage: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1200&q=80', // Humayun Tomb
+    primaryImage: newGuestPhoto(11), // real guest photo: guests with their driver outside Jama Masjid, Old Delhi
     galleryImages: [
       'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80',
@@ -212,7 +212,7 @@ const BASE_TOURS: TourPackage[] = [
     startingPriceUSD: 65,
     rating: 4.96,
     reviewsCount: 890,
-    primaryImage: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80', // Taj Mahal detail
+    primaryImage: newGuestPhoto(18), // real guest photo: guests with their driver at the start of a sightseeing day
     galleryImages: [
       'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80',
@@ -298,7 +298,7 @@ const BASE_TOURS: TourPackage[] = [
     startingPriceUSD: 425,
     rating: 4.97,
     reviewsCount: 310,
-    primaryImage: 'https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1200&q=80', // Lake Pichola Udaipur
+    primaryImage: guestPhoto(8), // real guest photo: guests welcomed with marigold garlands at their hotel
     galleryImages: [
       'https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80',
@@ -480,7 +480,7 @@ const BASE_TOURS: TourPackage[] = [
     startingPriceUSD: 245,
     rating: 4.92,
     reviewsCount: 420,
-    primaryImage: 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1200&q=80', // Manali mountains
+    primaryImage: newGuestPhoto(6), // real guest photo: our Tempo Traveller on a forest road
     galleryImages: [
       'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80',
@@ -522,7 +522,7 @@ const BASE_TOURS: TourPackage[] = [
     startingPriceUSD: 290,
     rating: 4.95,
     reviewsCount: 284,
-    primaryImage: 'https://images.unsplash.com/photo-1662944113366-123561a844e1?auto=format&fit=crop&w=1200&q=80', // Kasol Parvati Valley
+    primaryImage: newGuestPhoto(7), // real guest photo: our Tempo Traveller among the trees
     galleryImages: [
       'https://images.unsplash.com/photo-1662944113366-123561a844e1?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80',
@@ -565,7 +565,7 @@ const BASE_TOURS: TourPackage[] = [
     startingPriceUSD: 215,
     rating: 4.9,
     reviewsCount: 310,
-    primaryImage: 'https://images.unsplash.com/photo-1588500957263-d39151ba1a2b?auto=format&fit=crop&w=1200&q=80',
+    primaryImage: guestPhoto(1), // real guest photo: guests on a hillside walk with their driver
     galleryImages: [
       'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80',
@@ -666,7 +666,7 @@ const BASE_TOURS: TourPackage[] = [
     startingPriceUSD: 215,
     rating: 4.93,
     reviewsCount: 375,
-    primaryImage: 'https://images.unsplash.com/photo-1547106365-bb4b17f50a15?auto=format&fit=crop&w=1200&q=80',
+    primaryImage: guestPhoto(23), // real guest photo: guests on a walk with their driver
     galleryImages: [
       'https://images.unsplash.com/photo-1650341259809-9314b0de9268?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80',
@@ -707,7 +707,7 @@ const BASE_TOURS: TourPackage[] = [
     startingPriceUSD: 175,
     rating: 4.89,
     reviewsCount: 240,
-    primaryImage: 'https://images.unsplash.com/photo-1650341259809-9314b0de9268?auto=format&fit=crop&w=1200&q=80',
+    primaryImage: newGuestPhoto(8), // real guest photo: our Tempo Traveller at a sightseeing stop
     galleryImages: [
       'https://images.unsplash.com/photo-1650341259809-9314b0de9268?auto=format&fit=crop&w=800&q=80',
     ],
@@ -746,7 +746,7 @@ const BASE_TOURS: TourPackage[] = [
     startingPriceUSD: 265,
     rating: 4.94,
     reviewsCount: 156,
-    primaryImage: 'https://images.unsplash.com/photo-1643269877099-ea5393b80320?auto=format&fit=crop&w=1200&q=80', // Medieval Khajuraho
+    primaryImage: guestPhoto(16), // real guest photo: guests with their driver beside the Tempo Traveller
     galleryImages: [
       'https://images.unsplash.com/photo-1643269877099-ea5393b80320?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80',
@@ -788,7 +788,7 @@ const BASE_TOURS: TourPackage[] = [
     startingPriceUSD: 0,
     rating: 0,
     reviewsCount: 0,
-    primaryImage: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80', // Taj Mahal
+    primaryImage: newGuestPhoto(1), // real guest photo: guest couple in garlands beside their car on arrival
     galleryImages: [
       'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80',

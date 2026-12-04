@@ -1,3 +1,4 @@
+import { guestHero, guestPhoto, newGuestPhoto } from './clientPhotosData';
 // India travel blog for international visitors planning 2027 trips.
 // Owner policy: no prices or currency amounts anywhere (fares and package
 // prices change with season and availability, so readers are asked for a quote).
@@ -30,16 +31,6 @@ export interface BlogPost {
   relatedTourSlugs: string[];
 }
 
-const IMG = {
-  taj: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1600&q=80',
-  tajDetail: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=80',
-  hawaMahal: 'https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?auto=format&fit=crop&w=1600&q=80',
-  amber: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&q=80',
-  udaipur: 'https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=1600&q=80',
-  jaisalmer: 'https://images.unsplash.com/photo-1686825780583-8be7c349a4b4?auto=format&fit=crop&w=1600&q=80',
-  humayun: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1600&q=80',
-  rishikesh: 'https://images.unsplash.com/photo-1511754863001-18d44abd0a93?auto=format&fit=crop&w=1600&q=80',
-};
 
 const PUBLISHED = '2026-11-24';
 
@@ -55,8 +46,7 @@ const RAW_POSTS: RawPost[] = [
       'Plan a Golden Triangle tour of India in 2027: Delhi, Agra and Jaipur itineraries for 4 to 7 days, drive times, best months, Taj Mahal rules and tips.',
     excerpt:
       'Delhi, Agra and Jaipur in one loop: how many days you need, the best route, drive times, Taj Mahal rules and the months to go in 2027.',
-    heroImage: IMG.taj,
-    heroAlt: 'The Taj Mahal in Agra seen from the main gateway garden',
+    ...guestHero(newGuestPhoto(17)),
     keywords: ['Golden Triangle tour India', 'Golden Triangle tour 2027', 'Delhi Agra Jaipur tour', 'Golden Triangle itinerary'],
     relatedTourSlugs: ['golden-triangle-tour-5-days', 'golden-triangle-tour', 'golden-triangle-ranthambore', 'delhi-agra-jaipur-udaipur-tour'],
     sections: [
@@ -142,8 +132,7 @@ const RAW_POSTS: RawPost[] = [
       'Compare Rajasthan tour itineraries for 2027: 7, 9, 12 and 14 days covering Jaipur, Jodhpur, Jaisalmer, Udaipur, Pushkar and Ranthambore by private car.',
     excerpt:
       'Which Rajasthan route suits your trip length: forts, deserts, lakes and tiger reserves, with realistic drive times between each city.',
-    heroImage: IMG.udaipur,
-    heroAlt: 'City Palace and Lake Pichola in Udaipur, Rajasthan',
+    ...guestHero(guestPhoto(5)),
     keywords: ['Rajasthan tour packages', 'Rajasthan itinerary', 'Rajasthan tour 2027', 'Rajasthan tour by car'],
     relatedTourSlugs: ['rajasthan-heritage-tour', 'jaipur-jodhpur-udaipur-tour', 'jaipur-jodhpur-jaisalmer-tour', 'delhi-agra-jaipur-udaipur-tour'],
     sections: [
@@ -226,8 +215,7 @@ const RAW_POSTS: RawPost[] = [
       'How to see Agra in one day from Delhi: start time, train vs car, Yamuna Expressway timing, Agra Fort, lunch stops, the Friday closure and what to carry.',
     excerpt:
       'Yes, you can see the Taj Mahal and Agra Fort in a day trip from Delhi. Here is the timing that works, what to skip and what to carry.',
-    heroImage: IMG.tajDetail,
-    heroAlt: 'Close view of the white marble dome of the Taj Mahal',
+    ...guestHero(newGuestPhoto(18)),
     keywords: ['same day Taj Mahal tour from Delhi', 'Agra day trip from Delhi', 'Taj Mahal day tour', 'Delhi to Agra by car'],
     relatedTourSlugs: ['same-day-delhi-agra-tour', 'golden-triangle-tour-5-days', 'golden-triangle-tour'],
     sections: [
@@ -309,8 +297,7 @@ const RAW_POSTS: RawPost[] = [
       'When to visit India in 2027: month-by-month weather for Delhi, Agra, Rajasthan and the Himalayas, plus festivals, fog, monsoon and the best months to travel.',
     excerpt:
       'Weather, crowds and festivals month by month, so you can choose the right time for the Golden Triangle, Rajasthan or the mountains.',
-    heroImage: IMG.hawaMahal,
-    heroAlt: 'The pink sandstone facade of Hawa Mahal in Jaipur',
+    ...guestHero(guestPhoto(20)),
     keywords: ['best time to visit India', 'India weather by month', 'when to visit India 2027', 'best time for Golden Triangle'],
     relatedTourSlugs: ['golden-triangle-tour-5-days', 'rajasthan-heritage-tour', 'shimla-manali-tour', 'rishikesh-haridwar-tour'],
     sections: [
@@ -405,8 +392,7 @@ const RAW_POSTS: RawPost[] = [
       'First trip to India? Practical 2027 tips on the e-Visa, SIM and eSIM, money and UPI, what to wear, food safety, common scams and hiring a private driver.',
     excerpt:
       'Visas, phones, money, clothing, food and scams: the practical things we tell every first-time visitor before they land in Delhi.',
-    heroImage: IMG.humayun,
-    heroAlt: 'Humayun\'s Tomb in Delhi framed by gardens',
+    ...guestHero(newGuestPhoto(1)),
     keywords: ['India travel tips', 'first time in India', 'India e-Visa', 'India travel advice 2027'],
     relatedTourSlugs: ['golden-triangle-tour-5-days', 'delhi-sightseeing-old-and-new', 'golden-triangle-tour'],
     sections: [
@@ -491,8 +477,7 @@ const RAW_POSTS: RawPost[] = [
       'How hiring a private car and driver in India works: vehicle types, what is included, driver meals and nights, tolls, permits, tipping and questions to ask.',
     excerpt:
       'What is included, which car to choose, how drivers are accommodated, tolls and permits, and the questions to ask before you book.',
-    heroImage: IMG.amber,
-    heroAlt: 'Amber Fort above the road near Jaipur',
+    ...guestHero(newGuestPhoto(5)),
     keywords: ['private car and driver India', 'hire driver in India', 'India car with driver', 'chauffeur India tour'],
     relatedTourSlugs: ['golden-triangle-tour-5-days', 'golden-triangle-tour', 'rajasthan-heritage-tour'],
     sections: [
@@ -581,8 +566,7 @@ const RAW_POSTS: RawPost[] = [
       'Plan a same day Jaipur tour from Delhi by car: 4-hour expressway drive, Amber Fort, City Palace, Hawa Mahal and Jal Mahal, with timings and practical tips.',
     excerpt:
       'Jaipur is about 4 hours from Delhi on the new expressway. Here is how to see Amber Fort and the Pink City in one long day.',
-    heroImage: IMG.hawaMahal,
-    heroAlt: 'Hawa Mahal, the Palace of Winds, in Jaipur',
+    ...guestHero(guestPhoto(11)),
     keywords: ['same day Jaipur tour from Delhi', 'Jaipur day trip from Delhi', 'Delhi to Jaipur by car', 'Pink City day tour'],
     relatedTourSlugs: ['same-day-delhi-jaipur-tour', 'golden-triangle-tour-5-days', 'jaipur-jodhpur-udaipur-tour'],
     sections: [
@@ -670,8 +654,7 @@ const RAW_POSTS: RawPost[] = [
       'Plan your India trip around festivals in 2027: Holi, Diwali, Pushkar camel fair, Jaipur Literature Festival, Desert Festival and more, with travel tips.',
     excerpt:
       'The festivals worth planning a trip around in 2027, which months they fall in, and how to travel well when hotels and roads are busy.',
-    heroImage: IMG.jaisalmer,
-    heroAlt: 'Golden sandstone walls of Jaisalmer fort in the Thar desert',
+    ...guestHero(guestPhoto(8)),
     keywords: ['India festivals 2027', 'Holi 2027', 'Diwali 2027', 'Pushkar camel fair 2027', 'festival tours India'],
     relatedTourSlugs: ['rajasthan-heritage-tour', 'golden-triangle-tour-5-days', 'jaipur-jodhpur-jaisalmer-tour', 'rishikesh-haridwar-tour'],
     sections: [

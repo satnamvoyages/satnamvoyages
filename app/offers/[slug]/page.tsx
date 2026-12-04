@@ -1,10 +1,13 @@
 import type { Metadata } from 'next';
+import { clientPhotoAlt } from '@/lib/data/clientPhotosData';
 import Link from 'next/link';
 import Image from 'next/image';
 import { CustomTripForm } from '@/components/CustomTripForm';
 import { notFound } from 'next/navigation';
 import { COUNTRY_OFFERS, getCountryOffer } from '@/lib/data/offersData';
 import { ALL_TOURS } from '@/lib/data/toursData';
+import { SEASONAL_OFFERS, getSeasonalOffer } from '@/lib/data/seasonalOffersData';
+import { SeasonalOfferView, seasonalOfferImage } from '../_components/SeasonalOfferView';
 import {
   SITE_URL,
   SITE_NAME,
@@ -15,7 +18,7 @@ import {
   OG_IMAGE,
 } from '@/lib/constants';
 
-// Country-targeted 2027 offer pages. No prices, discounts or reviews: every trip is quoted individually.
+// Festival/seasonal offers (SeasonalOfferView) and country-targeted 2027 offer pages. No prices, discounts or reviews: every trip is quoted individually.
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -24,11 +27,23 @@ interface PageProps {
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return COUNTRY_OFFERS.map((o) => ({ slug: o.slug }));
+  return [...SEASONAL_OFFERS, ...COUNTRY_OFFERS].map((o) => ({ slug: o.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  const s = getSeasonalOffer(slug);
+  if (s) {
+    const url = `${SITE_URL}/offers/${s.slug}`;
+    const img = seasonalOfferImage(s);
+    return {
+      title: s.seoTitle,
+      description: s.metaDescription,
+      keywords: s.keywords,
+      alternates: { canonical: url },
+      openGraph: { title: s.seoTitle, description: s.metaDescription, url, images: img ? [img] : [OG_IMAGE] },
+    };
+  }
   const o = getCountryOffer(slug);
   if (!o) return {};
   const url = `${SITE_URL}/offers/${o.slug}`;
@@ -43,6 +58,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function CountryOfferPage({ params }: PageProps) {
   const { slug } = await params;
+  const seasonal = getSeasonalOffer(slug);
+  if (seasonal) return <SeasonalOfferView offer={seasonal} />;
   const o = getCountryOffer(slug);
   if (!o) notFound();
 
@@ -104,7 +121,7 @@ export default async function CountryOfferPage({ params }: PageProps) {
         {tours[0] && (
           <Image
             src={tours[0].primaryImage}
-            alt={`${tours[0].title} for travellers ${o.label.toLowerCase()}`}
+            alt={clientPhotoAlt(tours[0].primaryImage, `${tours[0].title} for travellers ${o.label.toLowerCase()}`)}
             fill
             priority
             sizes="100vw"
@@ -165,7 +182,7 @@ export default async function CountryOfferPage({ params }: PageProps) {
                     className="block h-full bg-white border border-[#E8DFD3] rounded-2xl overflow-hidden hover:border-[#EA580C] hover:shadow-md transition-all"
                   >
                     <span className="relative block h-44 bg-stone-200">
-                      <Image src={t.primaryImage} alt={t.title} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
+                      <Image src={t.primaryImage} alt={clientPhotoAlt(t.primaryImage, t.title)} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
                       <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#141210]/85 text-white text-xs font-bold">{t.durationLabel}</span>
                     </span>
                     <span className="block p-5">
@@ -301,7 +318,7 @@ export default async function CountryOfferPage({ params }: PageProps) {
           <h2 id="more" className="font-headline text-xl font-extrabold text-[#1C1917] uppercase mb-3">More 2027 Offers</h2>
           <ul className="flex flex-wrap gap-3">
             <li>
-              <Link href="/offers" className="inline-block px-4 py-2 rounded-xl bg-white border border-[#E8DFD3] hover:border-[#EA580C] font-semibold">
+              <Link href="/offers/golden-triangle-4-nights-5-days" className="inline-block px-4 py-2 rounded-xl bg-white border border-[#E8DFD3] hover:border-[#EA580C] font-semibold">
                 Golden Triangle 4 Nights / 5 Days
               </Link>
             </li>

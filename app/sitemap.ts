@@ -4,6 +4,7 @@ import { DESTINATIONS } from '@/lib/data/destinationsData';
 import { POPULAR_CAB_ROUTES } from '@/lib/data/cabsData';
 import { BLOG_POSTS } from '@/lib/data/blogData';
 import { COUNTRY_OFFERS } from '@/lib/data/offersData';
+import { SEASONAL_OFFERS } from '@/lib/data/seasonalOffersData';
 import { SITE_URL, CONTENT_UPDATED as CONTENT_UPDATED_ISO } from '@/lib/constants';
 
 // Real "last content change" date. Do NOT use `new Date()` here: that stamps
@@ -37,6 +38,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...ALL_TOURS.map((tour) => page(`/tours/${tour.slug}`)),
     ...Object.values(DESTINATIONS).map((dest) => page(`/destinations/${dest.slug}`)),
     ...POPULAR_CAB_ROUTES.map((route) => page(`/cabs/${route.slug}`)),
+    page('/offers/golden-triangle-4-nights-5-days'),
+    ...SEASONAL_OFFERS.map((offer) => page(`/offers/${offer.slug}`)),
     ...COUNTRY_OFFERS.map((offer) => page(`/offers/${offer.slug}`)),
     ...BLOG_POSTS.map((post) => ({ url: `${SITE_URL}/blog/${post.slug}`, lastModified: new Date(post.dateModified) })),
   ];

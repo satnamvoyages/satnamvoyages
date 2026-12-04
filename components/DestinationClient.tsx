@@ -1,5 +1,6 @@
 'use client';
 
+import { clientPhotoAlt } from '@/lib/data/clientPhotosData';
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -129,7 +130,7 @@ export const DestinationClient: React.FC<{ destination: DestinationRegion }> = (
                   <div className="relative h-52 overflow-hidden bg-stone-100">
                     <Image
                       src={tour.primaryImage}
-                      alt={tour.title}
+                      alt={clientPhotoAlt(tour.primaryImage, tour.title)}
                       fill
                       sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                       className="object-cover"

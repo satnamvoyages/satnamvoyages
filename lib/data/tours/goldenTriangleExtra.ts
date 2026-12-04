@@ -1,4 +1,4 @@
-import { guestPhoto } from '../clientPhotosData';
+import { guestPhoto, newGuestPhoto } from '../clientPhotosData';
 import type { TourPackage } from '../../types';
 
 // Golden Triangle variants added for 2027 (one tour per target search phrase).
@@ -63,7 +63,7 @@ export const GOLDEN_TRIANGLE_EXTRA_TOURS: TourPackage[] = [
     startingPriceUSD: 0,
     rating: 0,
     reviewsCount: 0,
-    primaryImage: big(IMG.taj),
+    primaryImage: newGuestPhoto(12), // real guest photo: family with their driver outside Jama Masjid, Old Delhi
     galleryImages: [small(IMG.taj), small(IMG.amberFort), small(IMG.humayun)],
     route: 'Delhi ➔ Agra ➔ Jaipur ➔ Delhi',
     overview: 'Three days is the shortest sensible way to see the Golden Triangle, and this itinerary is built for business travellers, stopover passengers and anyone with a tight schedule. You see the highlights of New Delhi, watch the sun rise over the Taj Mahal, and spend a morning at Jaipur’s Amber Fort before driving back to Delhi. The days are long, so we keep the driving on the fast Yamuna and Delhi-Mumbai Expressways and you travel in one private car with the same chauffeur throughout. If you can spare one more day, our 4-day or 5-day versions are more relaxed.',
@@ -122,7 +122,7 @@ export const GOLDEN_TRIANGLE_EXTRA_TOURS: TourPackage[] = [
     startingPriceUSD: 0,
     rating: 0,
     reviewsCount: 0,
-    primaryImage: big(IMG.amberFort),
+    primaryImage: newGuestPhoto(14), // real guest photo: guests on a cycle rickshaw ride at Jama Masjid, Old Delhi
     galleryImages: [small(IMG.amberFort), small(IMG.taj), small(IMG.chandniChowk), small(IMG.agraFort)],
     route: 'Delhi ➔ Agra ➔ Fatehpur Sikri ➔ Jaipur ➔ Delhi',
     overview: 'Four days lets you see all three Golden Triangle cities properly without the rush of a 3-day trip. You get a full day for Old and New Delhi, a sunrise visit to the Taj Mahal, a stop at the red-sandstone ghost city of Fatehpur Sikri, and a whole day in Jaipur for Amber Fort, City Palace and the bazaars. One private car and English-speaking chauffeur stay with you from Delhi Airport to your final drop, so there are no trains, transfers or touts to deal with.',
@@ -189,7 +189,7 @@ export const GOLDEN_TRIANGLE_EXTRA_TOURS: TourPackage[] = [
     startingPriceUSD: 0,
     rating: 0,
     reviewsCount: 0,
-    primaryImage: big(IMG.rishikesh),
+    primaryImage: guestPhoto(30), // real guest photo: group of guests sharing a selfie with their driver
     galleryImages: [small(IMG.taj), small(IMG.amberFort), small(IMG.rishikesh), small(IMG.humayun)],
     route: 'Delhi ➔ Jaipur ➔ Agra ➔ Lucknow ➔ Varanasi',
     overview: 'This tour adds India’s spiritual heart to the Golden Triangle, all by road with the same private car and chauffeur. After Delhi, Jaipur and the Taj Mahal, you drive east on the Agra–Lucknow Expressway, stop a night in Lucknow, and continue to Varanasi, one of the oldest living cities in the world. There you see the evening Ganga Aarti fire ceremony, take a sunrise boat ride past the bathing and cremation ghats, and visit Sarnath, where the Buddha gave his first sermon. The tour ends with a drop at Varanasi airport or railway station for your onward journey.',
@@ -404,7 +404,7 @@ export const GOLDEN_TRIANGLE_EXTRA_TOURS: TourPackage[] = [
     startingPriceUSD: 0,
     rating: 0,
     reviewsCount: 0,
-    primaryImage: big(IMG.hawaMahal),
+    primaryImage: guestPhoto(14), // real guest photo: group of guests with their driver in front of the Tempo Traveller
     galleryImages: [small(IMG.hawaMahal), small(IMG.taj), small(IMG.amberFort), small(IMG.cityPalaceJaipur)],
     route: 'Delhi ➔ Agra ➔ Jaipur ➔ Pushkar ➔ Delhi',
     overview: 'Pushkar is a small, relaxed pilgrimage town on a holy lake, about two and a half hours beyond Jaipur, and it makes a perfect slow ending to a Golden Triangle trip. After Delhi, the Taj Mahal and Jaipur, you spend two nights in Pushkar to walk the ghats, see the rare Brahma Temple and watch the sunset aarti over the lake. If you travel in October or November you may be able to catch the Pushkar Camel Fair; its dates follow the Hindu calendar, so ask us to confirm them before you book. The whole trip is by road with one private car and chauffeur.',
@@ -495,7 +495,7 @@ export const GOLDEN_TRIANGLE_EXTRA_TOURS: TourPackage[] = [
     startingPriceUSD: 0,
     rating: 0,
     reviewsCount: 0,
-    primaryImage: big(IMG.taj),
+    primaryImage: guestPhoto(5), // real guest photo: guests with their driver beside the tour minibus
     galleryImages: [small(IMG.taj), small(IMG.agraFort), small(IMG.amberFort), small(IMG.humayun)],
     route: 'Delhi ➔ Vrindavan ➔ Mathura ➔ Agra ➔ Jaipur ➔ Delhi',
     overview: 'Mathura and Vrindavan sit right on the road between Delhi and Agra, so it is easy to add Lord Krishna’s birthplace to a Golden Triangle tour. You visit the Krishna Janmabhoomi temple complex in Mathura, the lively Banke Bihari temple, the ISKCON Krishna-Balaram Mandir and the illuminated white-marble Prem Mandir in Vrindavan, then continue to the Taj Mahal and Jaipur. It suits devotees, ISKCON members and anyone curious about living Hindu traditions. The festivals of Holi and Janmashtami are celebrated here on a huge scale; ask us about dates.',

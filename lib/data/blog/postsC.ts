@@ -1,18 +1,10 @@
+import { guestHero, guestPhoto, newGuestPhoto } from '../clientPhotosData';
 import type { RawPost } from '../blogData';
 
 // Blog batch C: destination and practical guides for international travellers (2027).
 // Owner policy: no prices or currency amounts. Anything that changes (timings, ticket
 // rules, train schedules) is hedged and readers are pointed to the official source.
 
-const IMG_C = {
-  gangaAarti: 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1600&q=80',
-  sandstone: 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1600&q=80',
-  desert: 'https://images.unsplash.com/photo-1509233725247-49e657c54213?auto=format&fit=crop&w=1600&q=80',
-  palace: 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1600&q=80',
-  taj: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1600&q=80',
-  pichola: 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1600&q=80',
-  monument: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=1600&q=80',
-};
 
 export const POSTS_C: RawPost[] = [
   // 1 ─────────────────────────────────────────────────────────────
@@ -24,8 +16,7 @@ export const POSTS_C: RawPost[] = [
       'Plan a Varanasi tour in 2027: the ghats, evening Ganga Aarti, a sunrise boat ride, Sarnath, and how to add Varanasi to a Golden Triangle trip from Delhi.',
     excerpt:
       'The ghats, the evening Ganga Aarti, a sunrise boat on the Ganges and Sarnath, plus the easiest ways to add Varanasi to a Delhi, Agra and Jaipur tour.',
-    heroImage: IMG_C.gangaAarti,
-    heroAlt: 'Brass lamps raised during an evening Ganga Aarti on the river Ganges',
+    ...guestHero(guestPhoto(30)),
     keywords: ['Varanasi tour', 'Golden Triangle and Varanasi', 'Varanasi travel guide 2027', 'Ganga Aarti Varanasi', 'Sarnath'],
     relatedTourSlugs: ['golden-triangle-varanasi-tour', 'golden-triangle-tour-5-days', 'golden-triangle-tour', 'golden-triangle-tour-4-days'],
     sections: [
@@ -149,8 +140,7 @@ export const POSTS_C: RawPost[] = [
       'Plan a Khajuraho tour: the UNESCO Western Group temples, the sound-and-light show, how to get there from Delhi, and combining Gwalior and Orchha on one trip.',
     excerpt:
       'What to see at the Khajuraho temples, how to reach them from Delhi and Agra, and why Gwalior and Orchha make the perfect route there.',
-    heroImage: IMG_C.sandstone,
-    heroAlt: 'Carved sandstone heritage architecture on a central India heritage route',
+    ...guestHero(guestPhoto(9)),
     keywords: ['Khajuraho tour', 'Khajuraho temples', 'Khajuraho travel guide', 'Gwalior Orchha Khajuraho', 'Western Group of temples'],
     relatedTourSlugs: ['gwalior-orchha-khajuraho-tour', 'golden-triangle-tour', 'golden-triangle-varanasi-tour', 'golden-triangle-tour-5-days'],
     sections: [
@@ -260,8 +250,7 @@ export const POSTS_C: RawPost[] = [
       'Plan a Rajasthan road trip: classic routes and drive times, road conditions, travelling with a chauffeur, tipping etiquette and why to avoid night driving.',
     excerpt:
       'The classic Rajasthan routes with real drive times, what the roads are like, how to travel well with a chauffeur and the safety rules that matter most.',
-    heroImage: IMG_C.desert,
-    heroAlt: 'Desert landscape near Jaisalmer on a Rajasthan road trip',
+    ...guestHero(newGuestPhoto(6)),
     keywords: ['Rajasthan road trip', 'Rajasthan road trip itinerary', 'Rajasthan driving tips', 'Rajasthan by road', 'chauffeur in Rajasthan'],
     relatedTourSlugs: ['rajasthan-tour-by-car-and-driver', 'rajasthan-heritage-tour', 'jaipur-jodhpur-udaipur-tour', 'jaipur-jodhpur-jaisalmer-tour'],
     sections: [
@@ -373,8 +362,7 @@ export const POSTS_C: RawPost[] = [
       'Practical India travel tips for senior citizens: a comfortable pace, health and insurance, accessibility at the Taj Mahal and forts, and choosing hotels.',
     excerpt:
       'How older travellers can enjoy India comfortably: realistic pacing, health preparation, which monuments are easy and which are steep, and hotel tips.',
-    heroImage: IMG_C.palace,
-    heroAlt: 'Pink sandstone palace architecture in Jaipur, Rajasthan',
+    ...guestHero(guestPhoto(12)),
     keywords: ['India travel for senior citizens tips', 'India for older travellers', 'senior friendly India travel', 'accessible India travel'],
     relatedTourSlugs: ['india-tour-for-senior-citizens', 'golden-triangle-tour-5-days', 'golden-triangle-tour', 'luxury-rajasthan-tour'],
     sections: [
@@ -487,8 +475,7 @@ export const POSTS_C: RawPost[] = [
       'Taj Mahal timings and rules for 2027: closed on Fridays, sunrise opening, official tickets, East vs West Gate, banned items and full-moon night viewing.',
     excerpt:
       'Everything to know before you visit the Taj Mahal in 2027: opening days and hours, buying official tickets, which gate to use, what you can bring and night viewing.',
-    heroImage: IMG_C.taj,
-    heroAlt: 'The Taj Mahal seen across its garden and reflecting pool in Agra',
+    ...guestHero(guestPhoto(10)),
     keywords: ['Taj Mahal timings 2027', 'Taj Mahal rules', 'Taj Mahal tickets', 'Taj Mahal night viewing', 'Taj Mahal closed Friday'],
     relatedTourSlugs: ['taj-mahal-sunrise-tour-from-delhi', 'same-day-delhi-agra-tour', 'overnight-agra-tour-from-delhi', 'delhi-airport-to-taj-mahal-tour'],
     sections: [
@@ -611,8 +598,7 @@ export const POSTS_C: RawPost[] = [
       'The best Udaipur tourist places: City Palace, a Lake Pichola boat ride to Jag Mandir, Saheliyon ki Bari, the Bagore ki Haveli show and Kumbhalgarh day trips.',
     excerpt:
       'The City of Lakes at its best: the palace, a boat ride on Lake Pichola, gardens, a folk dance evening and the day trips to Kumbhalgarh and Ranakpur.',
-    heroImage: IMG_C.pichola,
-    heroAlt: 'Lake Pichola and the palaces of Udaipur in Rajasthan',
+    ...guestHero(guestPhoto(22)),
     keywords: ['Udaipur tourist places', 'Udaipur travel guide', 'things to do in Udaipur', 'Lake Pichola boat ride', 'Kumbhalgarh day trip'],
     relatedTourSlugs: ['udaipur-tour-package', 'delhi-agra-jaipur-udaipur-tour', 'jaipur-jodhpur-udaipur-tour', 'luxury-rajasthan-tour'],
     sections: [
@@ -725,8 +711,7 @@ export const POSTS_C: RawPost[] = [
       'Visit Amritsar: the Golden Temple and its langar, dress rules, the Wagah border ceremony at sunset, Jallianwala Bagh and how to get there from Delhi.',
     excerpt:
       'How to visit the Golden Temple respectfully, what happens at the Wagah border ceremony, and the easiest ways to add Amritsar to a Delhi or Golden Triangle trip.',
-    heroImage: IMG_C.monument,
-    heroAlt: 'A historic monument in north India on a Golden Triangle and Amritsar journey',
+    ...guestHero(guestPhoto(7)),
     keywords: ['Amritsar Golden Temple and Wagah border', 'Golden Temple Amritsar', 'Wagah border ceremony', 'Golden Triangle with Amritsar', 'Amritsar travel guide'],
     relatedTourSlugs: ['golden-triangle-amritsar-tour', 'golden-triangle-tour-5-days', 'golden-triangle-tour', 'golden-triangle-tour-4-days'],
     sections: [

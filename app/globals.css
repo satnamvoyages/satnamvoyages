@@ -64,3 +64,29 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Endless photo strip. The track holds the photos twice, so shifting it by
+   half its width loops seamlessly. Pauses on hover; still for reduced motion. */
+@keyframes marquee-ltr {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@keyframes marquee-rtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr var(--marquee-duration, 60s) linear infinite;
+}
+.marquee-track.reverse {
+  animation-name: marquee-rtl;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .marquee { overflow-x: auto; }
+}

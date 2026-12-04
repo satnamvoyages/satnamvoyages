@@ -7,6 +7,7 @@ import { ALL_TOURS } from '@/lib/data/toursData';
 import { SITE_URL, SITE_NAME, PHONE_WHATSAPP, OG_IMAGE } from '@/lib/constants';
 import { JsonLd } from '@/app/_components/InfoPage';
 import { GuestPhotos } from '@/app/_components/GuestPhotos';
+import { BlogSidebar } from '@/app/_components/BlogSidebar';
 import { pickClientPhotos, tagsFromText } from '@/lib/data/clientPhotosData';
 
 interface PageProps {
@@ -98,7 +99,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
       {/* Header */}
       <div className="bg-[#141210] text-white px-4 sm:px-6 lg:px-8 py-12 border-b border-stone-800">
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-7xl mx-auto"><div className="max-w-3xl">
           <nav aria-label="Breadcrumb" className="text-xs text-stone-400 mb-4">
             <Link href="/" className="hover:text-white">Home</Link>
             <span className="mx-2">/</span>
@@ -109,10 +110,11 @@ export default async function BlogPostPage({ params }: PageProps) {
           <p className="mt-4 text-xs text-stone-500">
             By {SITE_NAME} · <time dateTime={post.datePublished}>{formatDate(post.datePublished)}</time> · {post.readMinutes} min read
           </p>
-        </div>
+        </div></div>
       </div>
 
-      <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-10 items-start">
+      <article className="min-w-0 max-w-3xl">
         <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-2xl bg-stone-200">
           <Image src={post.heroImage} alt={post.heroAlt} fill priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
         </div>
@@ -241,6 +243,9 @@ export default async function BlogPostPage({ params }: PageProps) {
           </ul>
         </section>
       </article>
+
+      <BlogSidebar topic={post.title} />
+      </div>
     </div>
   );
 }

@@ -647,7 +647,7 @@ export const TourDetailClient: React.FC<TourDetailProps> = ({ tour, guides = [],
                         className="flex gap-3 items-center bg-[#FAF6F0] rounded-2xl border border-[#E8DFD3] p-3 hover:border-[#EA580C]/50 transition-colors"
                       >
                         <div className="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-stone-200">
-                          <Image src={t.primaryImage} alt={t.title} fill sizes="80px" className="object-cover" />
+                          <Image src={t.primaryImage} alt={clientPhotoAlt(t.primaryImage, t.title)} fill sizes="80px" className="object-cover" />
                         </div>
                         <div className="min-w-0">
                           <span className="block text-sm font-bold text-[#1C1917] font-headline uppercase leading-snug">{t.title}</span>
