@@ -131,13 +131,14 @@ export const ItineraryBookingForm: React.FC<ItineraryBookingFormProps> = ({
 
         <div>
           <span className="text-xs font-bold uppercase tracking-wider text-emerald-600 font-headline block">
-            Booking Inquiry Received
+            {emailStatus === 'sent' ? 'Booking Inquiry Received' : 'One more step'}
           </span>
           <h3 className="text-lg sm:text-xl font-extrabold text-[#1C1917] uppercase font-headline mt-1">
             Thank You, {formData.name}!
           </h3>
           <p className="text-xs text-stone-600 font-montserrat mt-1">
-            Your inquiry reference is <strong className="text-[#EA580C] font-mono">#{bookingRef}</strong>. Our tour manager will contact you shortly with your quote and itinerary details.
+            Your inquiry reference is <strong className="text-[#EA580C] font-mono">#{bookingRef}</strong>.
+            {emailStatus === 'sent' && ' Our tour manager will contact you shortly with your quote and itinerary details.'}
           </p>
         </div>
 
@@ -150,10 +151,10 @@ export const ItineraryBookingForm: React.FC<ItineraryBookingFormProps> = ({
           <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-amber-900 text-xs text-left">
             <p className="font-semibold flex items-center">
               <AlertCircle className="w-3.5 h-3.5 mr-1.5 text-amber-600 flex-shrink-0" />
-              Inquiry logged in booking system.
+              We couldn&rsquo;t send your inquiry automatically.
             </p>
             <p className="text-[11px] text-amber-700 mt-1">
-              If you don&apos;t hear from us soon, please message us on WhatsApp below.
+              Please tap the WhatsApp button below to send the same details to us directly, so we don&apos;t miss it.
             </p>
           </div>
         )}

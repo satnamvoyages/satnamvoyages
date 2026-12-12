@@ -82,6 +82,7 @@ const companyLinks = [
   { href: '/blog', label: 'India Travel Blog' },
   { href: '/offers/india-tour-package-from-uk', label: 'India Tours from the UK' },
   { href: '/offers/india-tour-package-from-usa', label: 'India Tours from the USA' },
+  { href: '/offers/india-tour-package-from-canada', label: 'India Tours from Canada' },
   { href: '/offers/india-tour-package-from-australia', label: 'India Tours from Australia' },
   { href: '/offers/india-tour-package-from-south-africa', label: 'India Tours from South Africa' },
   { href: '/gallery', label: 'Client Gallery' },

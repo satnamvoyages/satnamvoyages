@@ -6,3 +6,7 @@ dist
 .env.local
 *.tsbuildinfo
 .DS_Store
+
+# Search Console exports: private data, never deploy
+public/*Performance-on-Search*.xlsx
+*.xlsx

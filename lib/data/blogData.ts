@@ -34,6 +34,19 @@ export interface BlogPost {
 
 const PUBLISHED = '2026-11-24';
 
+/** Posts changed since publishing. Feeds the sitemap and Article JSON-LD, so add a date only for a real change. */
+const UPDATED: Record<string, string> = {
+  'best-time-to-visit-india-2027': '2026-12-12',
+  'india-itinerary-2-weeks': '2026-12-12',
+  'amritsar-golden-temple-wagah-guide': '2026-12-12',
+  'golden-triangle-tour-india-2027-guide': '2026-12-12',
+  'taj-mahal-visiting-guide-2027': '2026-12-12',
+  'same-day-taj-mahal-tour-from-delhi': '2026-12-12',
+  'rajasthan-tour-packages-2027': '2026-12-12',
+  'senior-travel-india-tips': '2026-12-12',
+  'jaipur-day-trip-from-delhi': '2026-12-12',
+};
+
 export type RawPost = Omit<BlogPost, 'readMinutes' | 'datePublished' | 'dateModified'>;
 
 const RAW_POSTS: RawPost[] = [
@@ -41,9 +54,9 @@ const RAW_POSTS: RawPost[] = [
   {
     slug: 'golden-triangle-tour-india-2027-guide',
     title: 'Golden Triangle Tour India 2027: The Complete Planning Guide',
-    seoTitle: 'Golden Triangle Tour India 2027 Guide',
+    seoTitle: 'Golden Triangle Itinerary 2027: 4 to 7 Days',
     metaDescription:
-      'Plan a Golden Triangle tour of India in 2027: Delhi, Agra and Jaipur itineraries for 4 to 7 days, drive times, best months, Taj Mahal rules and tips.',
+      'Golden Triangle tour 2027: Delhi, Agra and Jaipur itineraries for 4 to 7 days by private car, real drive times, the best months, Taj Mahal rules and add-ons.',
     excerpt:
       'Delhi, Agra and Jaipur in one loop: how many days you need, the best route, drive times, Taj Mahal rules and the months to go in 2027.',
     ...guestHero(newGuestPhoto(17)),
@@ -127,9 +140,9 @@ const RAW_POSTS: RawPost[] = [
   {
     slug: 'rajasthan-tour-packages-2027',
     title: 'Rajasthan Itinerary 2027: 7, 9, 12 and 14-Day Routes by Car',
-    seoTitle: 'Rajasthan Itinerary 2027: 7 to 14 Days',
+    seoTitle: 'Rajasthan Itinerary 2027: 7 to 14 Day Routes',
     metaDescription:
-      'Compare Rajasthan tour itineraries for 2027: 7, 9, 12 and 14 days covering Jaipur, Jodhpur, Jaisalmer, Udaipur, Pushkar and Ranthambore by private car.',
+      'Rajasthan tour itineraries for 2027: 7, 9, 12 and 14 days by private car covering Jaipur, Jodhpur, Jaisalmer, Udaipur, Pushkar and Ranthambore.',
     excerpt:
       'Which Rajasthan route suits your trip length: forts, deserts, lakes and tiger reserves, with realistic drive times between each city.',
     ...guestHero(guestPhoto(5)),
@@ -210,9 +223,9 @@ const RAW_POSTS: RawPost[] = [
   {
     slug: 'same-day-taj-mahal-tour-from-delhi',
     title: 'How to Visit Agra in One Day from Delhi: Timing, Train vs Car',
-    seoTitle: 'Agra Day Trip from Delhi: Timing & Tips',
+    seoTitle: 'Agra Day Trip from Delhi: Timings & Tips',
     metaDescription:
-      'How to see Agra in one day from Delhi: start time, train vs car, Yamuna Expressway timing, Agra Fort, lunch stops, the Friday closure and what to carry.',
+      'Planning an Agra day trip from Delhi: what time to leave, car vs train, the Yamuna Expressway, Agra Fort, lunch stops, the Friday closure and what to carry.',
     excerpt:
       'Yes, you can see the Taj Mahal and Agra Fort in a day trip from Delhi. Here is the timing that works, what to skip and what to carry.',
     ...guestHero(newGuestPhoto(18)),
@@ -292,9 +305,9 @@ const RAW_POSTS: RawPost[] = [
   {
     slug: 'best-time-to-visit-india-2027',
     title: 'Best Time to Visit India in 2027: A Month-by-Month Guide',
-    seoTitle: 'Best Time to Visit India 2027: By Month',
+    seoTitle: 'Best Time to Visit India 2027: Weather by Month',
     metaDescription:
-      'When to visit India in 2027: month-by-month weather for Delhi, Agra, Rajasthan and the Himalayas, plus festivals, fog, monsoon and the best months to travel.',
+      'India in 2027 month by month: winter fog, summer heat, when the monsoon arrives and the best months for Delhi, Agra, Rajasthan and the Himalayas.',
     excerpt:
       'Weather, crowds and festivals month by month, so you can choose the right time for the Golden Triangle, Rajasthan or the mountains.',
     ...guestHero(guestPhoto(20)),
@@ -561,9 +574,9 @@ const RAW_POSTS: RawPost[] = [
   {
     slug: 'jaipur-day-trip-from-delhi',
     title: 'Same Day Jaipur Tour from Delhi: Itinerary and Tips',
-    seoTitle: 'Same Day Jaipur Tour from Delhi: Itinerary',
+    seoTitle: 'Jaipur Day Trip from Delhi: Timings & Tips',
     metaDescription:
-      'Plan a same day Jaipur tour from Delhi by car: 4-hour expressway drive, Amber Fort, City Palace, Hawa Mahal and Jal Mahal, with timings and practical tips.',
+      'Planning a Jaipur day trip from Delhi by car: 4-hour expressway drive, Amber Fort, City Palace, Hawa Mahal and Jal Mahal, with timings and practical tips.',
     excerpt:
       'Jaipur is about 4 hours from Delhi on the new expressway. Here is how to see Amber Fort and the Pink City in one long day.',
     ...guestHero(guestPhoto(11)),
@@ -743,7 +756,7 @@ function countWords(p: RawPost) {
 export const BLOG_POSTS: BlogPost[] = [...RAW_POSTS, ...POSTS_B, ...POSTS_C].map((p) => ({
   ...p,
   datePublished: PUBLISHED,
-  dateModified: PUBLISHED,
+  dateModified: UPDATED[p.slug] ?? PUBLISHED,
   readMinutes: Math.max(3, Math.round(countWords(p) / 220)),
 }));
 

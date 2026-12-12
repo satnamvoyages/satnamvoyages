@@ -357,9 +357,9 @@ export const POSTS_C: RawPost[] = [
   {
     slug: 'senior-travel-india-tips',
     title: 'India Travel Tips for Senior Citizens: Pace, Health, Accessibility and Comfort',
-    seoTitle: 'India Travel Tips for Senior Citizens',
+    seoTitle: 'India Tours for Seniors: Slow-Paced Travel Tips',
     metaDescription:
-      'Practical India travel tips for senior citizens: a comfortable pace, health and insurance, accessibility at the Taj Mahal and forts, and choosing hotels.',
+      'Planning an India tour for seniors or older parents: a slower pace, a private car and driver, health and insurance, and accessibility at the Taj Mahal and forts.',
     excerpt:
       'How older travellers can enjoy India comfortably: realistic pacing, health preparation, which monuments are easy and which are steep, and hotel tips.',
     ...guestHero(guestPhoto(12)),
@@ -470,9 +470,9 @@ export const POSTS_C: RawPost[] = [
   {
     slug: 'taj-mahal-visiting-guide-2027',
     title: 'Taj Mahal Timings and Rules 2027: Opening Hours, Tickets, Gates and Night Viewing',
-    seoTitle: 'Taj Mahal Timings and Rules 2027',
+    seoTitle: 'Taj Mahal Timings, Tickets & Rules 2027',
     metaDescription:
-      'Taj Mahal timings and rules for 2027: closed on Fridays, sunrise opening, official tickets, East vs West Gate, banned items and full-moon night viewing.',
+      'Taj Mahal 2027: opening times, closed on Fridays, sunrise entry, official tickets, East vs West Gate, items not allowed and full-moon night viewing.',
     excerpt:
       'Everything to know before you visit the Taj Mahal in 2027: opening days and hours, buying official tickets, which gate to use, what you can bring and night viewing.',
     ...guestHero(guestPhoto(10)),
@@ -706,9 +706,9 @@ export const POSTS_C: RawPost[] = [
   {
     slug: 'amritsar-golden-temple-wagah-guide',
     title: 'Amritsar Guide: The Golden Temple, Wagah Border Ceremony and Getting There from Delhi',
-    seoTitle: 'Amritsar Golden Temple & Wagah Border Guide',
+    seoTitle: 'Golden Temple & Wagah Border: Dress Code, Rules',
     metaDescription:
-      'Visit Amritsar: the Golden Temple and its langar, dress rules, the Wagah border ceremony at sunset, Jallianwala Bagh and how to get there from Delhi.',
+      'Golden Temple dress code and rules, what is not allowed at the Wagah border ceremony, timings, the langar and how to reach Amritsar from Delhi by car or train.',
     excerpt:
       'How to visit the Golden Temple respectfully, what happens at the Wagah border ceremony, and the easiest ways to add Amritsar to a Delhi or Golden Triangle trip.',
     ...guestHero(guestPhoto(7)),

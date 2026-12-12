@@ -172,7 +172,7 @@ export default function OffersHubPage() {
         <section aria-labelledby="country">
           <h2 id="country" className="font-headline text-2xl sm:text-3xl font-extrabold text-[#1C1917] uppercase mb-2">Offers by country</h2>
           <p className="text-sm text-stone-600 mb-6">Flights, time differences, e-Visa notes and the best months, planned for where you fly from.</p>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {COUNTRY_OFFERS.map((c) => (
               <li key={c.slug}>
                 <Link

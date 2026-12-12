@@ -9,7 +9,7 @@ const field =
   'w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E8DFD3] text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white transition-all';
 const lbl = 'block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1';
 
-/** Short enquiry form: name, WhatsApp number, optional email and a message. */
+/** Short enquiry form: name, a phone/WhatsApp number or an email, and a message. */
 export const SimpleEnquiryForm: React.FC<{
   heading?: string;
   /** What the enquiry is about, shown in the email (e.g. the blog post or offer). */
@@ -17,15 +17,23 @@ export const SimpleEnquiryForm: React.FC<{
   /** Where the lead came from, for the email and analytics. */
   source: string;
   formName?: string;
-}> = ({ heading = 'Plan your India trip', topic, source, formName = 'simple_enquiry_form' }) => {
+  phoneExample?: string;
+}> = ({ heading = 'Plan your India trip', topic, source, formName = 'simple_enquiry_form', phoneExample = '+44 7700 900123' }) => {
   const [form, setForm] = useState({ name: '', phone: '', email: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle');
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setForm({ ...form, [k]: e.target.value });
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.phone.trim()) return;
+    if (!form.name.trim()) return;
+    if (!form.phone.trim() && !form.email.trim()) {
+      setError('Please add a phone / WhatsApp number or an email address so we can reply.');
+      return;
+    }
+    setError('');
     setStatus('sending');
     try {
       const res = await fetch('/api/send-inquiry', {
@@ -41,7 +49,10 @@ export const SimpleEnquiryForm: React.FC<{
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (data.emailSent) trackLead(formName, topic);
+      if (res.ok && data.emailSent) {
+        setSent(true);
+        trackLead(formName, topic);
+      }
     } catch (err) {
       console.error('Error sending enquiry:', err);
     }
@@ -52,9 +63,15 @@ export const SimpleEnquiryForm: React.FC<{
     const wa = encodeURIComponent(`Hello, I'm ${form.name}. I'd like help planning my India trip (${topic}).${form.message ? `\n\n${form.message}` : ''}`);
     return (
       <div className="bg-white rounded-2xl border border-[#E8DFD3] shadow-md p-6 text-center space-y-3 font-montserrat">
-        <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
-        <h3 className="font-headline text-lg font-extrabold uppercase text-[#1C1917]">Thank you, {form.name}!</h3>
-        <p className="text-sm text-stone-600">We&apos;ll reply soon with ideas and a free quote. For a faster answer, message us on WhatsApp.</p>
+        {sent && <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />}
+        <h3 className="font-headline text-lg font-extrabold uppercase text-[#1C1917]">
+          {sent ? `Thank you, ${form.name}!` : 'One more step'}
+        </h3>
+        <p className="text-sm text-stone-600" role="status">
+          {sent
+            ? "We'll reply soon with ideas and a free quote. For a faster answer, message us on WhatsApp."
+            : "Your message could not be sent from the website. Please send it to us on WhatsApp so we don't miss it."}
+        </p>
         <a
           href={`https://wa.me/${PHONE_WHATSAPP}?text=${wa}`}
           target="_blank"
@@ -81,14 +98,13 @@ export const SimpleEnquiryForm: React.FC<{
       </div>
       <div>
         <label htmlFor="se-phone" className={lbl}>
-          Phone / WhatsApp <span className="text-[#EA580C]">*</span>
+          Phone / WhatsApp <span className="normal-case font-normal text-stone-500">(or email below)</span>
         </label>
         <input
           id="se-phone"
           type="tel"
-          required
           autoComplete="tel"
-          placeholder="With country code, e.g. +44 7700 900123"
+          placeholder={`With country code, e.g. ${phoneExample}`}
           value={form.phone}
           onChange={set('phone')}
           className={field}
@@ -96,7 +112,7 @@ export const SimpleEnquiryForm: React.FC<{
       </div>
       <div>
         <label htmlFor="se-email" className={lbl}>
-          Email <span className="normal-case font-normal text-stone-400">(optional)</span>
+          Email
         </label>
         <input id="se-email" type="email" autoComplete="email" value={form.email} onChange={set('email')} className={field} />
       </div>
@@ -113,6 +129,7 @@ export const SimpleEnquiryForm: React.FC<{
           className={`${field} resize-none`}
         />
       </div>
+      {error && <p className="text-sm text-rose-600" role="alert">{error}</p>}
       <button
         type="submit"
         disabled={status === 'sending'}

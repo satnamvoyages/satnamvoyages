@@ -3,6 +3,7 @@ import { clientPhotoAlt } from '@/lib/data/clientPhotosData';
 import Link from 'next/link';
 import Image from 'next/image';
 import { CustomTripForm } from '@/components/CustomTripForm';
+import { SimpleEnquiryForm } from '@/components/SimpleEnquiryForm';
 import { notFound } from 'next/navigation';
 import { COUNTRY_OFFERS, getCountryOffer } from '@/lib/data/offersData';
 import { ALL_TOURS } from '@/lib/data/toursData';
@@ -16,6 +17,7 @@ import {
   PHONE_WHATSAPP,
   CONTACT_EMAIL,
   OG_IMAGE,
+  TRIPADVISOR_URL,
 } from '@/lib/constants';
 
 // Festival/seasonal offers (SeasonalOfferView) and country-targeted 2027 offer pages. No prices, discounts or reviews: every trip is quoted individually.
@@ -128,7 +130,8 @@ export default async function CountryOfferPage({ params }: PageProps) {
             className="object-cover opacity-35"
           />
         )}
-        <div className="relative max-w-5xl mx-auto">
+        <div className="relative max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-8 lg:gap-12 items-center">
+          <div>
           <nav aria-label="Breadcrumb" className="text-xs text-stone-400 mb-4">
             <Link href="/" className="hover:text-white">Home</Link>
             <span className="mx-2">/</span>
@@ -160,13 +163,44 @@ export default async function CountryOfferPage({ params }: PageProps) {
               href="#build-trip"
               className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm uppercase tracking-wider border border-stone-500 transition-all"
             >
-              Customise &amp; Get a Quote
+              Customise Your Trip
             </a>
           </div>
+          </div>
+          <SimpleEnquiryForm
+            heading="Get a free written quote"
+            topic={`India tour for travellers ${o.label.toLowerCase()}`}
+            source={`Country page short form (/offers/${o.slug})`}
+            formName="country_quote_form"
+            phoneExample={o.phoneExample}
+          />
         </div>
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+        {/* Booking with confidence: policy facts only, matching /cancellation-policy */}
+        <section aria-labelledby="confidence" className="bg-white border border-[#E8DFD3] rounded-2xl p-6">
+          <h2 id="confidence" className={h2}>Book with Confidence</h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-sm text-stone-700 list-disc pl-5 marker:text-[#EA580C]">
+            <li>A quote is free. You pay nothing until you have agreed a written itinerary.</li>
+            <li>A 20–25% deposit confirms the trip; the balance is paid on arrival in India.</li>
+            <li>
+              Cancel more than 48 hours before the trip starts and we refund your deposit, less any non-refundable hotel, safari or ticket costs listed in your quote.{' '}
+              <Link href="/cancellation-policy" className="font-semibold underline text-[#C2410C]">Read the policy</Link>.
+            </li>
+            <li>
+              Our office is in Connaught Place, New Delhi.{' '}
+              <Link href="/contact" className="font-semibold underline text-[#C2410C]">Contact details</Link>.
+            </li>
+            <li>
+              <a href={TRIPADVISOR_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline text-[#C2410C]">
+                Read our guest reviews on Tripadvisor
+              </a>.
+            </li>
+            <li>We arrange the trip in India. International flights and travel insurance are not included, so book those yourself.</li>
+          </ul>
+        </section>
+
         {/* Recommended tours */}
         {tours.length > 0 && (
           <section aria-labelledby="tours">
@@ -268,7 +302,7 @@ export default async function CountryOfferPage({ params }: PageProps) {
             Tick what you need: airport arrival and departure, taxi, hotels, meals, sightseeing guide, transfers, a guide who
             speaks your language or a tour escort. We reply with a written itinerary and quote.
           </p>
-          <CustomTripForm packageTitle={`India tour for travellers ${o.label.toLowerCase()}`} source={`Country offer form (/offers/${o.slug})`} />
+          <CustomTripForm packageTitle={`India tour for travellers ${o.label.toLowerCase()}`} source={`Country offer form (/offers/${o.slug})`} defaultCountry={o.country} phoneExample={o.phoneExample} />
         </section>
 
         {/* How booking works */}

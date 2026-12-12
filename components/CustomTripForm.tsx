@@ -48,12 +48,17 @@ const field =
   'w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E8DFD3] text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white';
 const lbl = 'block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1.5';
 
-export const CustomTripForm: React.FC<{ packageTitle: string; source: string }> = ({ packageTitle, source }) => {
+export const CustomTripForm: React.FC<{ packageTitle: string; source: string; defaultCountry?: string; phoneExample?: string }> = ({
+  packageTitle,
+  source,
+  defaultCountry = '',
+  phoneExample = '+44 7700 900123',
+}) => {
   const [f, setF] = useState({
     name: '',
     email: '',
     phone: '',
-    country: '',
+    country: defaultCountry,
     adults: 2,
     children: 0,
     arrivalDate: '',
@@ -81,6 +86,7 @@ export const CustomTripForm: React.FC<{ packageTitle: string; source: string }> 
     escort: false,
   });
   const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle');
+  const [sent, setSent] = useState(false);
   const [ref, setRef] = useState('');
   const [error, setError] = useState('');
 
@@ -118,8 +124,8 @@ export const CustomTripForm: React.FC<{ packageTitle: string; source: string }> 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
-    if (!f.name.trim() || !f.phone.trim()) {
-      setError('Please add your name and phone / WhatsApp number.');
+    if (!f.name.trim() || (!f.phone.trim() && !f.email.trim())) {
+      setError('Please add your name, and a phone / WhatsApp number or an email address.');
       return;
     }
     setStatus('sending');
@@ -147,7 +153,10 @@ export const CustomTripForm: React.FC<{ packageTitle: string; source: string }> 
         }),
       });
       const data = await response.json().catch(() => ({}));
-      if (response.ok && data.emailSent) trackLead('custom_trip_form', packageTitle);
+      if (response.ok && data.emailSent) {
+        setSent(true);
+        trackLead('custom_trip_form', packageTitle);
+      }
     } catch {
       // The guest still gets the WhatsApp fallback below.
     }
@@ -157,12 +166,21 @@ export const CustomTripForm: React.FC<{ packageTitle: string; source: string }> 
   if (status === 'done') {
     return (
       <div className="bg-white rounded-2xl border border-[#E8DFD3] p-6 sm:p-8 text-center space-y-4">
-        <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-        <h3 className="font-headline text-xl font-extrabold uppercase text-[#1C1917]">Thank you, {f.name}!</h3>
-        <p className="text-sm text-stone-600">
-          Your request <strong className="text-[#EA580C] font-mono">#{ref}</strong> has reached our team. We&apos;ll reply with a
-          written quote and itinerary. For a faster reply, send it on WhatsApp too.
-        </p>
+        {sent && <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />}
+        <h3 className="font-headline text-xl font-extrabold uppercase text-[#1C1917]">
+          {sent ? `Thank you, ${f.name}!` : 'One more step'}
+        </h3>
+        {sent ? (
+          <p className="text-sm text-stone-600" role="status">
+            Your request <strong className="text-[#EA580C] font-mono">#{ref}</strong> has reached our team. We&apos;ll reply with a
+            written quote and itinerary. For a faster reply, send it on WhatsApp too.
+          </p>
+        ) : (
+          <p className="text-sm text-stone-600" role="status">
+            Your request <strong className="text-[#EA580C] font-mono">#{ref}</strong> could not be sent from the website. Please
+            send it to us on WhatsApp so we don&apos;t miss it.
+          </p>
+        )}
         <a
           href={`https://wa.me/${PHONE_WHATSAPP}?text=${waText()}`}
           target="_blank"
@@ -244,7 +262,7 @@ export const CustomTripForm: React.FC<{ packageTitle: string; source: string }> 
       {/* Contact */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div><label className={lbl} htmlFor="ctf-n">Full name *</label><input id="ctf-n" required value={f.name} onChange={set('name')} autoComplete="name" className={field} /></div>
-        <div><label className={lbl} htmlFor="ctf-p">Phone / WhatsApp (with country code) *</label><input id="ctf-p" required type="tel" value={f.phone} onChange={set('phone')} autoComplete="tel" placeholder="+44 7700 900123" className={field} /></div>
+        <div><label className={lbl} htmlFor="ctf-p">Phone / WhatsApp (or email)</label><input id="ctf-p" type="tel" value={f.phone} onChange={set('phone')} autoComplete="tel" placeholder={phoneExample} className={field} /></div>
         <div><label className={lbl} htmlFor="ctf-e">Email</label><input id="ctf-e" type="email" value={f.email} onChange={set('email')} autoComplete="email" className={field} /></div>
         <div><label className={lbl} htmlFor="ctf-c">Country of residence</label><input id="ctf-c" value={f.country} onChange={set('country')} autoComplete="country-name" placeholder="e.g. United Kingdom" className={field} /></div>
         <div><label className={lbl} htmlFor="ctf-ad2">Adults</label><input id="ctf-ad2" type="number" min={1} value={f.adults} onChange={set('adults')} className={field} /></div>

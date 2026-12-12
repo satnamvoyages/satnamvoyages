@@ -8,6 +8,8 @@ export interface CountryOffer {
   country: string;
   /** Short label used in cards, e.g. "From the UK" */
   label: string;
+  /** Placeholder for the enquiry form phone field; use numbers reserved for examples */
+  phoneExample: string;
   /** Layout appends " | Satnam Voyages" — keep to 45 characters or fewer */
   seoTitle: string;
   /** 160 characters or fewer */
@@ -35,13 +37,15 @@ export const COUNTRY_OFFERS: CountryOffer[] = [
     slug: 'india-tour-package-from-uk',
     country: 'United Kingdom',
     label: 'From the UK',
-    seoTitle: 'India Tour Packages from the UK 2027',
+    phoneExample: '+44 7700 900123',
+    seoTitle: 'Golden Triangle Tour from the UK 2027',
     metaDescription:
       'Golden Triangle and Rajasthan tour packages for UK travellers in 2027: private car and chauffeur from Delhi Airport, e-Visa tips and the best months to go.',
-    h1: 'India Tour Packages from the UK: Golden Triangle 2027',
+    h1: 'Golden Triangle Tour from the UK: Private India Trips 2027',
     intro:
       'Flying from London, Manchester or Birmingham? Delhi is the natural gateway for the Golden Triangle of Delhi, Agra and Jaipur. Your private chauffeur meets you in the arrivals hall at Delhi Airport and stays with you for the whole trip, so there are no train connections or taxi queues to deal with after a long flight.',
     keywords: [
+      'golden triangle tour from uk',
       'golden triangle india tour packages from uk',
       'india holiday packages from uk',
       'north india tour packages from uk',
@@ -136,6 +140,7 @@ export const COUNTRY_OFFERS: CountryOffer[] = [
     slug: 'india-tour-package-from-usa',
     country: 'United States',
     label: 'From the USA',
+    phoneExample: '+1 212 555 0123',
     seoTitle: 'India Tour Package from the USA 2027',
     metaDescription:
       'Private India tour packages for US travellers in 2027: Golden Triangle and Rajasthan with a chauffeur from Delhi Airport, plus jet-lag and e-Visa tips.',
@@ -233,11 +238,111 @@ export const COUNTRY_OFFERS: CountryOffer[] = [
     waText: 'Hello Satnam Voyages, we are travelling from the USA and would like a quote for an India tour.',
   },
 
+  // ── Canada ───────────────────────────────────────────────────────
+  {
+    slug: 'india-tour-package-from-canada',
+    country: 'Canada',
+    label: 'From Canada',
+    phoneExample: '+1 416 555 0123',
+    seoTitle: 'India Tour Packages from Canada 2027',
+    metaDescription:
+      'Private India tours for Canadian travellers in 2027: Golden Triangle and Rajasthan with a chauffeur from Delhi Airport, winter-escape dates and e-Visa tips.',
+    h1: 'India Tour Packages from Canada: A Winter Escape for 2027',
+    intro:
+      'When it is deep winter in Toronto, Calgary or Montreal, Rajasthan is dry and sunny. We plan private tours from Delhi Airport with your own car and English-speaking chauffeur: the Taj Mahal, the forts of Jaipur, and the lakes and desert beyond, at a pace that makes the long flight worthwhile.',
+    keywords: [
+      'india tour packages from canada',
+      'golden triangle tour from canada',
+      'private india tour from canada',
+      'rajasthan tour from canada',
+    ],
+    flights: {
+      heading: 'Flights from Canada to Delhi',
+      paragraphs: [
+        'Direct flights to Delhi (DEL) typically operate from Toronto and Vancouver, with some seasonal service from Montreal. Schedules on these routes have changed often, and some flights include a fuel stop, so check the current timetable before you book. A non-stop flight from Toronto takes roughly 15 hours.',
+        'From Calgary, Edmonton, Ottawa or Halifax, most travellers connect once or twice, through Toronto, Vancouver, Europe or a Gulf hub. Send us your flight number and we track the arrival, whatever time you land.',
+      ],
+    },
+    timeZone: {
+      heading: 'Time difference and jet lag',
+      paragraphs: [
+        'In winter, India is 10 hours 30 minutes ahead of Toronto, Ottawa and Montreal, 12 hours 30 minutes ahead of Calgary and 13 hours 30 minutes ahead of Vancouver. When daylight saving time is in effect in Canada, the gap is one hour less. Your day and night are close to reversed, so the first day should be a quiet one.',
+      ],
+      dayOnePlan: [
+        'Airport pickup at any hour and transfer to your hotel',
+        'Sleep, then a short walk in daylight, for example in Lodhi Garden',
+        'An early dinner near the hotel',
+        'Start sightseeing on Day 2, and leave the drive to Agra until Day 3 if you can',
+      ],
+    },
+    visa: [
+      'Canadian citizens travelling on an ordinary passport can apply for the Indian e-Visa. This facility has been suspended and restored in recent years, so confirm the current rules before you book flights. Use only the official Government of India website, ' +
+        VISA_SITE +
+        '.',
+      'Your passport should have at least six months of validity from your arrival date and blank pages. If you were born in India or once held an Indian passport, check the extra document requirements, or whether an OCI card suits you better.',
+    ],
+    bestMonths: {
+      heading: 'Best months for Canadian travellers',
+      paragraphs: [
+        'October to March is the main season for Delhi, Agra and Rajasthan. February and early March are our first suggestion for a winter escape: the fog has usually cleared, days are warm and evenings are cool.',
+        'Late December and January are also popular, but mornings in Delhi and Agra can be cold and foggy, so bring a warm layer and keep the Taj Mahal visit flexible. Spring break in March works well. July and August are hot and wet on the plains.',
+      ],
+    },
+    practical: [
+      {
+        title: 'Plugs and voltage',
+        text: 'India uses 230 V with round-pin sockets (Types C, D and M). Canadian plugs need an adaptor, and a hair dryer or other device that is not marked 100–240 V also needs a converter.',
+      },
+      {
+        title: 'Money and cards',
+        text: 'Visa and Mastercard work in most hotels and larger shops. Interac-only bank cards may not work in India, so ask your bank which card to carry and take out some rupees at an airport ATM.',
+      },
+      {
+        title: 'What to pack',
+        text: 'Days in Rajasthan are warm in winter but mornings and desert nights are cold. Light layers and one warm jacket are enough; you can leave the heavy parka in the car at home.',
+      },
+      {
+        title: 'Phone and data',
+        text: 'Canadian roaming charges add up on a two-week trip. An Indian SIM or eSIM is usually the simpler choice. Keep WhatsApp on your phone so your chauffeur can reach you.',
+      },
+    ],
+    recommendedTourSlugs: [
+      'rajasthan-tour-by-car-and-driver',
+      'delhi-agra-jaipur-udaipur-tour',
+      'golden-triangle-ranthambore',
+      'golden-triangle-amritsar-tour',
+      'golden-triangle-tour',
+      'rajasthan-heritage-tour',
+    ],
+    recommendationNote:
+      'After such a long flight, 10 to 14 days makes sense: the Golden Triangle plus Rajasthan, or the Golden Triangle with Amritsar and the Golden Temple. With only a week, choose the six-day Golden Triangle.',
+    faqs: [
+      {
+        q: 'How long should an India trip from Canada be?',
+        a: 'Ten to fourteen days on the ground suits most people. It allows a rest day, the Golden Triangle and a few days in Rajasthan, Ranthambore or Amritsar without rushing.',
+      },
+      {
+        q: 'Is February a good time to leave the Canadian winter for India?',
+        a: 'Yes. February is one of the most comfortable months in Delhi, Agra and Rajasthan, with warm, dry days and cool evenings. Book early, because it is a busy month.',
+      },
+      {
+        q: 'How do we pay from Canada?',
+        a: 'A 20–25% deposit confirms the booking, by international card or bank transfer. The balance is paid on arrival in India. Your written quote lists every charge before you pay.',
+      },
+      {
+        q: 'Is the Taj Mahal open every day?',
+        a: 'No. It is closed on Fridays, so we arrange your Agra day around that.',
+      },
+    ],
+    waText: 'Hello Satnam Voyages, we are travelling from Canada and would like a quote for an India tour.',
+  },
+
   // ── Australia ────────────────────────────────────────────────────
   {
     slug: 'india-tour-package-from-australia',
     country: 'Australia',
     label: 'From Australia',
+    phoneExample: '+61 491 570 156',
     seoTitle: 'India Tours from Australia 2027',
     metaDescription:
       'Private and luxury India tours for Australian travellers in 2027: Golden Triangle and Rajasthan by chauffeur-driven car, flights, e-Visa and best months.',
@@ -338,6 +443,7 @@ export const COUNTRY_OFFERS: CountryOffer[] = [
     slug: 'india-tour-package-from-south-africa',
     country: 'South Africa',
     label: 'From South Africa',
+    phoneExample: '+27 82 000 0000',
     seoTitle: 'Golden Triangle Tour from South Africa',
     metaDescription:
       'Golden Triangle India tour packages for South African travellers in 2027: private chauffeur from Delhi Airport, flight routes, e-Visa and the best months.',

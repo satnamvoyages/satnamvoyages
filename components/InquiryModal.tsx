@@ -155,7 +155,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
             <div className="w-16 h-16 rounded-full bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center mx-auto border border-orange-200">
               <CheckCircle2 className="w-10 h-10" />
             </div>
-            <h4 className="text-xl font-bold text-[#1C1917] font-headline uppercase">Inquiry Received!</h4>
+            <h4 className="text-xl font-bold text-[#1C1917] font-headline uppercase">{emailStatus === 'sent' ? 'Inquiry Received!' : 'One more step'}</h4>
 
             <div className="inline-block px-3 py-1 bg-stone-100 rounded-lg text-xs font-mono font-bold text-[#EA580C] border border-stone-200">
               Ref: #{refCode}
@@ -179,7 +179,12 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
             )}
 
             <p className="text-stone-600 text-xs sm:text-sm max-w-sm mx-auto font-montserrat">
-              Thank you, <span className="font-semibold text-stone-800">{name}</span>! We&rsquo;ll contact you at <strong className="text-stone-800">{phone}</strong> with your quote and route details.
+              Thank you, <span className="font-semibold text-stone-800">{name}</span>!{' '}
+              {emailStatus === 'sent' ? (
+                <>We&rsquo;ll contact you at <strong className="text-stone-800">{phone}</strong> with your quote and route details.</>
+              ) : (
+                <>Once we have your WhatsApp message, we&rsquo;ll reply with your quote and route details.</>
+              )}
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2">

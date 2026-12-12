@@ -132,8 +132,39 @@ export default async function BlogPostPage({ params }: PageProps) {
         </nav>
 
         <div className="space-y-10 text-stone-700 leading-relaxed">
-          {post.sections.map((s) => (
-            <section key={s.heading} aria-labelledby={slugify(s.heading)}>
+          {post.sections.map((s, idx) => (
+            <div key={s.heading} className="space-y-10">
+            {/* Early enquiry box: on mobile the sidebar form only appears after the whole article. */}
+            {idx === 2 && (
+              <aside className="rounded-2xl border-2 border-[#EA580C]/30 bg-white p-5 sm:p-6">
+                <p className="font-headline text-base sm:text-lg font-extrabold text-[#1C1917]">
+                  Want this planned for you?
+                </p>
+                <p className="mt-1 text-sm text-stone-600">
+                  Private car, English-speaking driver, hotels of your choice. Send your dates and we reply with a
+                  day-by-day plan and a free written quote.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <a
+                    href={`https://wa.me/${PHONE_WHATSAPP}?text=${waText}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-xs sm:text-sm uppercase tracking-wider"
+                  >
+                    Free quote on WhatsApp
+                  </a>
+                  {relatedTours[0] && (
+                    <Link
+                      href={`/tours/${relatedTours[0].slug}`}
+                      className="px-5 py-2.5 rounded-xl border border-[#E8DFD3] hover:border-[#EA580C] text-[#1C1917] font-bold text-xs sm:text-sm uppercase tracking-wider"
+                    >
+                      {relatedTours[0].seoTitle ?? relatedTours[0].title}
+                    </Link>
+                  )}
+                </div>
+              </aside>
+            )}
+            <section aria-labelledby={slugify(s.heading)}>
               <h2 id={slugify(s.heading)} className="scroll-mt-24 font-headline text-xl sm:text-2xl font-extrabold text-[#1C1917] mb-3">
                 {s.heading}
               </h2>
@@ -154,6 +185,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   ))}
               </div>
             </section>
+            </div>
           ))}
         </div>
 

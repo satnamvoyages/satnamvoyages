@@ -106,9 +106,9 @@ export const POSTS_B: RawPost[] = [
   {
     slug: 'india-itinerary-2-weeks',
     title: 'India Itinerary for 2 Weeks: Golden Triangle and Rajasthan in 14 Days',
-    seoTitle: 'India Itinerary 2 Weeks: 14-Day Route',
+    seoTitle: 'India Itinerary 14 Days: 2-Week Route for 2027',
     metaDescription:
-      'A 2-week India itinerary for 2027: the Golden Triangle plus Rajasthan’s Pushkar, Udaipur, Jodhpur and Jaisalmer, with daily plans and real drive times.',
+      'A 14-day India itinerary for 2027: Delhi, Agra, Jaipur, Pushkar, Udaipur, Jodhpur and Jaisalmer, with a day-by-day plan and real drive times.',
     excerpt:
       'Two weeks lets you go beyond the Taj Mahal into the deserts and lake cities of Rajasthan. Here is a 14-day route with drive times, plus two alternatives.',
     ...guestHero(guestPhoto(16)),

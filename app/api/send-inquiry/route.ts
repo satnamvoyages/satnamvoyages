@@ -62,8 +62,9 @@ export async function POST(req: NextRequest) {
           .filter((r: { label: string; value: string }) => r.label && r.value)
       : [];
 
-    if (!name || !phone) {
-      return NextResponse.json({ success: false, error: 'Name and phone number are required.' }, { status: 400 });
+    const hasEmail = Boolean(email && String(email).includes('@'));
+    if (!name || (!phone && !hasEmail)) {
+      return NextResponse.json({ success: false, error: 'Name and a phone number or email are required.' }, { status: 400 });
     }
 
     const packageName = tourTitle || serviceChoice || 'Custom India Tour Inquiry';
@@ -77,12 +78,11 @@ export async function POST(req: NextRequest) {
 
     if (!transporter) {
       console.warn('Gmail SMTP credentials not configured (GMAIL_USER or GMAIL_APP_PASSWORD missing).');
-      return NextResponse.json({
-        success: true,
-        emailSent: false,
-        warning: 'GMAIL_USER and GMAIL_APP_PASSWORD not configured in environment variables. Form received locally.',
-        refCode: inquiryRef,
-      });
+      // Report failure so the form tells the guest to use WhatsApp instead of showing a false "received".
+      return NextResponse.json(
+        { success: false, emailSent: false, error: 'Email delivery is not configured.', refCode: inquiryRef },
+        { status: 503 }
+      );
     }
 
     const senderEmail = (process.env.GMAIL_USER || process.env.GMAIL_EMAIL)!.trim();
@@ -106,7 +106,7 @@ export async function POST(req: NextRequest) {
             </tr>
             <tr style="border-bottom: 1px solid #E5E7EB;">
               <td style="padding: 10px 0; color: #6B7280; font-weight: 600;">Phone / WhatsApp:</td>
-              <td style="padding: 10px 0; color: #111827; font-weight: bold;"><a href="tel:${e(phone)}" style="color: #EA580C; text-decoration: none;">${e(phone)}</a></td>
+              <td style="padding: 10px 0; color: #111827; font-weight: bold;">${phone ? `<a href="tel:${e(phone)}" style="color: #EA580C; text-decoration: none;">${e(phone)}</a>` : 'Not provided'}</td>
             </tr>
             <tr style="border-bottom: 1px solid #E5E7EB;">
               <td style="padding: 10px 0; color: #6B7280; font-weight: 600;">Email:</td>
@@ -156,8 +156,8 @@ export async function POST(req: NextRequest) {
             <p style="margin: 0; font-size: 14px; color: #374151; white-space: pre-wrap;">${e(userComments)}</p>
           </div>
           <div style="margin-top: 20px; text-align: center;">
-            <a href="https://wa.me/${String(phone).replace(/[^0-9]/g, '')}" style="display: inline-block; background-color: #25D366; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; font-size: 13px;">
-              Chat on WhatsApp with Traveler
+            <a href="${phone ? `https://wa.me/${String(phone).replace(/[^0-9]/g, '')}` : `mailto:${e(email)}`}" style="display: inline-block; background-color: #25D366; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; font-size: 13px;">
+              ${phone ? 'Chat on WhatsApp with Traveler' : 'Email the Traveler'}
             </a>
           </div>
         </div>
@@ -172,7 +172,7 @@ export async function POST(req: NextRequest) {
       to: recipientEmail,
       replyTo: email && String(email).includes('@') ? email : senderEmail,
       subject: `[New Inquiry #${inquiryRef}] ${packageName} - ${name}`,
-      text: `New Booking Inquiry from ${name} (${phone})\nPackage: ${packageName}\nDate: ${travelDate || 'Flexible'}\nGuests: ${guestCount}\nVehicle: ${chosenVehicle}\nNotes: ${userComments}\nRef: #${inquiryRef}`,
+      text: `New Booking Inquiry from ${name} (${phone || email})\nPackage: ${packageName}\nDate: ${travelDate || 'Flexible'}\nGuests: ${guestCount}\nVehicle: ${chosenVehicle}\nNotes: ${userComments}\nRef: #${inquiryRef}`,
       html: htmlContent,
     };
 
@@ -189,7 +189,7 @@ export async function POST(req: NextRequest) {
             <div style="padding: 24px;">
               <p style="font-size: 15px; color: #1C1917;">Hi ${e(name)},</p>
               <p style="font-size: 14px; color: #374151; line-height: 1.6;">
-                Thank you for reaching out to <strong>Satnam Voyages</strong>! We've received your inquiry and we will contact you at <strong>${e(phone)}</strong> with your custom quote and itinerary details.
+                Thank you for reaching out to <strong>Satnam Voyages</strong>! We've received your inquiry and we will contact you at <strong>${e(phone || email)}</strong> with your custom quote and itinerary details.
               </p>
               <div style="background-color: #ffffff; border-radius: 8px; padding: 16px; margin: 20px 0; border: 1px solid #E8DFD3;">
                 <p style="margin: 0 0 8px 0; font-size: 12px; color: #6B7280; text-transform: uppercase; font-weight: bold;">Your Booking Reference</p>
@@ -229,7 +229,7 @@ export async function POST(req: NextRequest) {
           to: String(email).trim(),
           replyTo: recipientEmail,
           subject: `We've received your inquiry! [Ref #${inquiryRef}] - Satnam Voyages`,
-          text: `Hi ${name},\n\nThank you for reaching out to Satnam Voyages! We've received your inquiry and we'll contact you at ${phone} with your quote and route details.\n\nBooking Reference: #${inquiryRef}\nPackage: ${packageName}\nTravel Date: ${travelDate || 'Flexible'}\nTravelers: ${guestCount}\n\nNeed to reach us sooner? Reply to this email or WhatsApp us at ${PHONE_DISPLAY}.`,
+          text: `Hi ${name},\n\nThank you for reaching out to Satnam Voyages! We've received your inquiry and we'll contact you at ${phone || email} with your quote and route details.\n\nBooking Reference: #${inquiryRef}\nPackage: ${packageName}\nTravel Date: ${travelDate || 'Flexible'}\nTravelers: ${guestCount}\n\nNeed to reach us sooner? Reply to this email or WhatsApp us at ${PHONE_DISPLAY}.`,
           html: thankYouHtml,
         });
       } catch (thankYouError) {
