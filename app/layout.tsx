@@ -17,30 +17,33 @@ import {
   SOCIAL_PROFILES,
   OG_IMAGE,
 } from '@/lib/constants';
-import { Montserrat, Playfair_Display } from 'next/font/google';
+import localFont from 'next/font/local';
 import Script from 'next/script';
 
 // Two GTM containers load side by side and share one dataLayer.
 const GTM_IDS = ['GTM-W4BDLNJH', 'GTM-MKCMF7FN'];
 
-// Self-hosted via next/font (no render-blocking request to fonts.googleapis.com,
-// no layout shift on swap). Only the weights actually used in the codebase are
-// loaded. The CSS variables are wired to the existing .font-montserrat /
-// .font-playfair / .font-accent utility classes in the <style> tag below.
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  style: ['normal', 'italic'],
+// Font files live in app/fonts, so builds never depend on Google Fonts.
+// They are variable fonts (latin subset), one file per style. The CSS variables
+// are wired to the existing .font-montserrat / .font-playfair / .font-accent
+// utility classes in the <style> tag below.
+const montserrat = localFont({
+  src: [
+    { path: './fonts/montserrat-latin-normal.woff2', weight: '400 800', style: 'normal' },
+    { path: './fonts/montserrat-latin-italic.woff2', weight: '400 800', style: 'italic' },
+  ],
   display: 'swap',
   variable: '--font-montserrat',
 });
 
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+const playfair = localFont({
+  src: [
+    { path: './fonts/playfair-display-latin-normal.woff2', weight: '400 700', style: 'normal' },
+    { path: './fonts/playfair-display-latin-italic.woff2', weight: '400 700', style: 'italic' },
+  ],
   display: 'swap',
   variable: '--font-playfair',
+  adjustFontFallback: 'Times New Roman',
 });
 
 const fontClassOverrides = `
