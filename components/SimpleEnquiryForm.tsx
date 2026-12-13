@@ -69,7 +69,7 @@ export const SimpleEnquiryForm: React.FC<{
         </h3>
         <p className="text-sm text-stone-600" role="status">
           {sent
-            ? "We'll reply soon with ideas and a free quote. For a faster answer, message us on WhatsApp."
+            ? "We'll reply soon with ideas and a free quote. If you gave an email, check your spam folder for our reply. For a faster answer, message us on WhatsApp."
             : "Your message could not be sent from the website. Please send it to us on WhatsApp so we don't miss it."}
         </p>
         <a

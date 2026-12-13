@@ -164,7 +164,7 @@ export const InquiryModal: React.FC<InquiryModalProps> = ({
             {emailStatus === 'sent' ? (
               <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-emerald-800 text-xs flex items-center justify-center space-x-2">
                 <Mail className="w-4 h-4 flex-shrink-0 text-emerald-600" />
-                <span>Your enquiry has been sent to our reservations team.</span>
+                <span>Your enquiry has been sent to our reservations team. If you gave an email, check your spam folder for our reply.</span>
               </div>
             ) : (
               <div className="p-3 bg-amber-50 rounded-xl border border-amber-200 text-amber-900 text-xs text-left">

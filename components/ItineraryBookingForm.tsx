@@ -143,7 +143,7 @@ export const ItineraryBookingForm: React.FC<ItineraryBookingFormProps> = ({
           </h3>
           <p className="text-xs text-stone-600 font-montserrat mt-1">
             Your inquiry reference is <strong className="text-[#EA580C] font-mono">#{bookingRef}</strong>.
-            {emailStatus === 'sent' && ' Our tour manager will contact you shortly with your quote and itinerary details.'}
+            {emailStatus === 'sent' && ' Our tour manager will contact you shortly with your quote and itinerary details. If you gave an email, check your spam folder for our reply.'}
           </p>
         </div>
 

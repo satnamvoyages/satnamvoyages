@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
-import { PHONE_WHATSAPP, PHONE_DISPLAY, SITE_URL } from '@/lib/constants';
+import { SITE_URL } from '@/lib/constants';
+import { buildThankYouEmail } from '@/lib/thankYouEmail';
 
 function getTransporter() {
   const user = process.env.GMAIL_USER || process.env.GMAIL_EMAIL;
@@ -180,57 +181,12 @@ export async function POST(req: NextRequest) {
 
     if (email && String(email).includes('@')) {
       try {
-        const thankYouHtml = `
-          <div style="font-family: 'Segoe UI', Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #FAF6F0; border: 1px solid #E8DFD3; border-radius: 12px; overflow: hidden;">
-            <div style="background-color: #141210; color: #ffffff; padding: 24px 20px; text-align: center; border-bottom: 3px solid #EA580C;">
-              <h1 style="margin: 0; font-size: 22px; text-transform: uppercase; letter-spacing: 1px; color: #FFFFFF;">Satnam Voyages</h1>
-              <p style="margin: 6px 0 0 0; color: #FDBA74; font-size: 13px; font-weight: 600;">THANK YOU FOR YOUR INQUIRY</p>
-            </div>
-            <div style="padding: 24px;">
-              <p style="font-size: 15px; color: #1C1917;">Hi ${e(name)},</p>
-              <p style="font-size: 14px; color: #374151; line-height: 1.6;">
-                Thank you for reaching out to <strong>Satnam Voyages</strong>! We've received your inquiry and we will contact you at <strong>${e(phone || email)}</strong> with your custom quote and itinerary details.
-              </p>
-              <div style="background-color: #ffffff; border-radius: 8px; padding: 16px; margin: 20px 0; border: 1px solid #E8DFD3;">
-                <p style="margin: 0 0 8px 0; font-size: 12px; color: #6B7280; text-transform: uppercase; font-weight: bold;">Your Booking Reference</p>
-                <p style="margin: 0; font-size: 18px; font-weight: bold; color: #EA580C; font-family: monospace;">#${e(inquiryRef)}</p>
-              </div>
-              <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-                <tr style="border-bottom: 1px solid #E5E7EB;">
-                  <td style="padding: 10px 0; color: #6B7280; font-weight: 600; width: 40%;">Package / Circuit:</td>
-                  <td style="padding: 10px 0; color: #111827; font-weight: bold;">${e(packageName)}</td>
-                </tr>
-                <tr style="border-bottom: 1px solid #E5E7EB;">
-                  <td style="padding: 10px 0; color: #6B7280; font-weight: 600;">Travel Date:</td>
-                  <td style="padding: 10px 0; color: #111827;">${e(travelDate || 'Flexible / To be confirmed')}</td>
-                </tr>
-                <tr style="border-bottom: 1px solid #E5E7EB;">
-                  <td style="padding: 10px 0; color: #6B7280; font-weight: 600;">Travelers:</td>
-                  <td style="padding: 10px 0; color: #111827;">${e(guestCount)}</td>
-                </tr>
-              </table>
-              <p style="font-size: 13px; color: #6B7280; margin-top: 20px;">
-                Need to reach us sooner? Reply to this email or message us directly on WhatsApp.
-              </p>
-              <div style="margin-top: 16px; text-align: center;">
-                <a href="https://wa.me/${PHONE_WHATSAPP}" style="display: inline-block; background-color: #25D366; color: #ffffff; text-decoration: none; padding: 10px 20px; border-radius: 6px; font-weight: bold; font-size: 13px;">
-                  Chat on WhatsApp
-                </a>
-              </div>
-            </div>
-            <div style="background-color: #1C1917; color: #9CA3AF; padding: 14px; text-align: center; font-size: 12px;">
-              Satnam Voyages • <a href="${SITE_URL}" style="color: #EA580C; text-decoration: none;">satnamvoyages.com</a>
-            </div>
-          </div>
-        `;
-
         await transporter.sendMail({
           from: `"Satnam Voyages" <${senderEmail}>`,
           to: String(email).trim(),
           replyTo: recipientEmail,
-          subject: `We've received your inquiry! [Ref #${inquiryRef}] - Satnam Voyages`,
-          text: `Hi ${name},\n\nThank you for reaching out to Satnam Voyages! We've received your inquiry and we'll contact you at ${phone || email} with your quote and route details.\n\nBooking Reference: #${inquiryRef}\nPackage: ${packageName}\nTravel Date: ${travelDate || 'Flexible'}\nTravelers: ${guestCount}\n\nNeed to reach us sooner? Reply to this email or WhatsApp us at ${PHONE_DISPLAY}.`,
-          html: thankYouHtml,
+          headers: { 'Auto-Submitted': 'auto-replied' },
+          ...buildThankYouEmail({ name, packageName, travelDate, guests: guestCount, refCode: inquiryRef }),
         });
       } catch (thankYouError) {
         console.error('Failed to send thank-you email to client:', thankYouError);
