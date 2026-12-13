@@ -79,7 +79,7 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    locale: 'en_IN',
+    locale: 'en_US',
     images: [OG_IMAGE],
   },
   twitter: {
@@ -189,7 +189,7 @@ const organizationJsonLd = {
       '@id': `${SITE_URL}/#website`,
       url: `${SITE_URL}/`,
       name: SITE_NAME,
-      inLanguage: 'en-IN',
+      inLanguage: 'en',
       publisher: { '@id': `${SITE_URL}/#agency` },
     },
   ],
@@ -197,7 +197,7 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${montserrat.variable} ${playfair.variable}`}>
+    <html lang="en" className={`${montserrat.variable} ${playfair.variable}`}>
       <head>
         <style dangerouslySetInnerHTML={{ __html: fontClassOverrides }} />
       </head>

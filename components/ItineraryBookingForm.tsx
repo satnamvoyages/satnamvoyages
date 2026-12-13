@@ -40,7 +40,6 @@ export const ItineraryBookingForm: React.FC<ItineraryBookingFormProps> = ({
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
-    countryCode: '+91',
     email: '',
     travelDate: '',
     adults: 2,
@@ -54,11 +53,17 @@ export const ItineraryBookingForm: React.FC<ItineraryBookingFormProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [bookingRef, setBookingRef] = useState('');
+  const [contactError, setContactError] = useState('');
   const [emailStatus, setEmailStatus] = useState<'sent' | 'local' | 'error'>('sent');
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.phone) return;
+    if (!formData.name.trim()) return;
+    if (!formData.phone.trim() && !formData.email.trim()) {
+      setContactError('Please add a phone / WhatsApp number or an email address so we can reply.');
+      return;
+    }
+    setContactError('');
 
     setIsSubmitting(true);
     const ref = `SV-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -72,7 +77,7 @@ export const ItineraryBookingForm: React.FC<ItineraryBookingFormProps> = ({
         },
         body: JSON.stringify({
           name: formData.name.trim(),
-          phone: `${formData.countryCode} ${formData.phone.trim()}`,
+          phone: formData.phone.trim(),
           email: formData.email.trim(),
           travelDate: formData.travelDate,
           adults: formData.adults,
@@ -108,7 +113,7 @@ export const ItineraryBookingForm: React.FC<ItineraryBookingFormProps> = ({
     `Hello Satnam Voyages! 🇮🇳\nI would like to book an itinerary inquiry:\n\n` +
     `• Package: ${tourTitle} (${durationLabel})\n` +
     `• Name: ${formData.name}\n` +
-    `• Phone: ${formData.countryCode} ${formData.phone}\n` +
+    `• Phone: ${formData.phone || 'Not provided'}\n` +
     `• Email: ${formData.email || 'Not provided'}\n` +
     `• Date: ${formData.travelDate || 'Flexible'}\n` +
     `• Travelers: ${formData.adults} Adults${formData.children > 0 ? `, ${formData.children} Children` : ''}\n` +
@@ -207,7 +212,7 @@ export const ItineraryBookingForm: React.FC<ItineraryBookingFormProps> = ({
             Instant Itinerary Booking Form
           </span>
           <span className="text-[11px] text-stone-500 font-semibold flex items-center">
-            <Clock className="w-3 h-3 mr-1 text-emerald-600" /> 15m Response
+            <Clock className="w-3 h-3 mr-1 text-emerald-600" /> Free Quote
           </span>
         </div>
 
@@ -238,42 +243,29 @@ export const ItineraryBookingForm: React.FC<ItineraryBookingFormProps> = ({
 
         {/* WhatsApp Phone */}
         <div>
-          <label className="block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1 font-headline">
-            Phone / WhatsApp Number <span className="text-[#EA580C]">*</span>
+          <label htmlFor="ib-phone" className="block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1 font-headline">
+            Phone / WhatsApp <span className="normal-case font-normal text-stone-500">(or email)</span>
           </label>
-          <div className="flex space-x-2">
-            <select
-              value={formData.countryCode}
-              onChange={(e) => setFormData({ ...formData, countryCode: e.target.value })}
-              className="w-24 px-2 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E8DFD3] text-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
-            >
-              <option value="+91">🇮🇳 +91</option>
-              <option value="+1">🇺🇸 +1</option>
-              <option value="+44">🇬🇧 +44</option>
-              <option value="+61">🇦🇺 +61</option>
-              <option value="+49">🇩🇪 +49</option>
-              <option value="+33">🇫🇷 +33</option>
-              <option value="+65">🇸🇬 +65</option>
-              <option value="+971">🇦🇪 +971</option>
-            </select>
-            <input
-              type="tel"
-              required
-              value={formData.phone}
-              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-              placeholder="e.g. 98117 76525"
-              className="flex-1 px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E8DFD3] text-stone-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white transition-all"
-            />
-          </div>
+          <input
+            id="ib-phone"
+            type="tel"
+            autoComplete="tel"
+            value={formData.phone}
+            onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+            placeholder="With country code, e.g. +44 7700 900123"
+            className="w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E8DFD3] text-stone-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white transition-all"
+          />
         </div>
 
         {/* Email Address */}
         <div>
-          <label className="block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1 font-headline">
-            Email Address (Optional)
+          <label htmlFor="ib-email" className="block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1 font-headline">
+            Email Address <span className="normal-case font-normal text-stone-500">(or phone)</span>
           </label>
           <input
+            id="ib-email"
             type="email"
+            autoComplete="email"
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             placeholder="john@example.com"
@@ -383,6 +375,8 @@ export const ItineraryBookingForm: React.FC<ItineraryBookingFormProps> = ({
           className="w-full px-3.5 py-2 rounded-xl bg-[#FAF6F0] border border-[#E8DFD3] text-stone-900 text-xs focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white transition-all"
         ></textarea>
       </div>
+
+      {contactError && <p className="text-sm text-rose-600" role="alert">{contactError}</p>}
 
       {/* Quote note & Submit CTA */}
       <div className="pt-2 border-t border-[#E8DFD3] flex flex-col sm:flex-row items-center justify-between gap-4">

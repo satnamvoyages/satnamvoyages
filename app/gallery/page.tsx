@@ -28,7 +28,7 @@ export default function GalleryPage() {
         name: `${SITE_NAME} client travel photo gallery`,
         description: GALLERY_DESCRIPTION,
         url: `${SITE_URL}/gallery`,
-        inLanguage: 'en-IN',
+        inLanguage: 'en',
         publisher: { '@id': `${SITE_URL}/#agency` },
       },
       {

@@ -27,7 +27,7 @@ export default function AboutPage() {
               '@id': `${SITE_URL}/about#page`,
               url: `${SITE_URL}/about`,
               name: `About ${SITE_NAME}`,
-              inLanguage: 'en-IN',
+              inLanguage: 'en',
               about: { '@id': `${SITE_URL}/#agency` },
             },
             breadcrumbJsonLd('About', '/about'),

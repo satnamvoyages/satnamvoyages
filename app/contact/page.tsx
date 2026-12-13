@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { InfoPage, JsonLd, breadcrumbJsonLd } from '../_components/InfoPage';
+import { SimpleEnquiryForm } from '@/components/SimpleEnquiryForm';
 import {
   SITE_URL,
   SITE_NAME,
@@ -38,7 +39,7 @@ export default function ContactPage() {
               '@id': `${SITE_URL}/contact#page`,
               url: `${SITE_URL}/contact`,
               name: `Contact ${SITE_NAME}`,
-              inLanguage: 'en-IN',
+              inLanguage: 'en',
               about: { '@id': `${SITE_URL}/#agency` },
             },
             breadcrumbJsonLd('Contact', '/contact'),
@@ -115,16 +116,24 @@ export default function ContactPage() {
           </section>
         </div>
 
-        <section>
-          <h2>What to include in your message</h2>
-          <ul>
-            <li>Travel dates and pickup point (for example, Delhi airport or your hotel)</li>
-            <li>Number of adults and children, and how many bags</li>
-            <li>The tour or route you are interested in, or the places you want to see</li>
-            <li>Preferred vehicle: sedan, Innova Crysta or Tempo Traveller</li>
-          </ul>
-          <p>We reply with an itemised quote. No payment is needed to ask for a quote.</p>
-        </section>
+        <div className="grid md:grid-cols-2 gap-8 items-start">
+          <SimpleEnquiryForm
+            heading="Send us a message"
+            topic="General enquiry"
+            source="Contact Page"
+            formName="contact_page_form"
+          />
+          <section>
+            <h2>What to include in your message</h2>
+            <ul>
+              <li>Travel dates and pickup point (for example, Delhi airport or your hotel)</li>
+              <li>Number of adults and children, and how many bags</li>
+              <li>The tour or route you are interested in, or the places you want to see</li>
+              <li>Preferred vehicle: sedan, Innova Crysta or Tempo Traveller</li>
+            </ul>
+            <p>We reply with an itemised quote. No payment is needed to ask for a quote.</p>
+          </section>
+        </div>
       </InfoPage>
     </>
   );
