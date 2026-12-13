@@ -172,7 +172,7 @@ const BASE_TOURS: TourPackage[] = [
     primaryImage: newGuestPhoto(11), // real guest photo: guests with their driver outside Jama Masjid, Old Delhi
     galleryImages: [
       'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1609670289875-590e8ec05c88?auto=format&fit=crop&w=800&q=80',
     ],
     route: 'Old Delhi (Chandni Chowk, Jama Masjid) ➔ Central Delhi ➔ New Delhi',
     overview: 'See India’s capital in a private air-conditioned cab. Experience the contrasting charms of ancient walled Mughal Shahjahanabad and Sir Edwin Lutyens’ sprawling imperial avenues.',
@@ -258,7 +258,7 @@ const BASE_TOURS: TourPackage[] = [
     primaryImage: JAIPUR_GUEST_HERO, // real guest photo at Amber Fort, Jaipur
     galleryImages: [
       'https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=800&q=80',
     ],
     route: 'Delhi ➔ Delhi-Mumbai Expressway ➔ Jaipur ➔ Delhi',
     overview: 'Use the Delhi-Mumbai Expressway to reach Jaipur in about 4 hours. Explore Amber Fort, Hawa Mahal, Jal Mahal, and City Palace in a single action-packed day.',
@@ -346,7 +346,7 @@ const BASE_TOURS: TourPackage[] = [
     reviewsCount: 195,
     primaryImage: guestPhoto(31), // real guest photo: Rajasthan desert tea stop
     galleryImages: [
-      'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1566873535350-a3f5d4a804b7?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80',
     ],
     route: 'Jaipur ➔ Jodhpur (Blue City) ➔ Jaisalmer (Thar Desert) ➔ Jodhpur / Jaipur',
@@ -434,7 +434,7 @@ const BASE_TOURS: TourPackage[] = [
     primaryImage: guestPhoto(31), // real guest photo: Rajasthan desert tea stop
     galleryImages: [
       'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1566873535350-a3f5d4a804b7?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=800&q=80',
     ],
     route: 'Delhi ➔ Mandawa (Shekhawati) ➔ Bikaner ➔ Jaisalmer ➔ Jodhpur ➔ Udaipur ➔ Jaipur ➔ Delhi',
@@ -483,7 +483,7 @@ const BASE_TOURS: TourPackage[] = [
     primaryImage: newGuestPhoto(6), // real guest photo: our Tempo Traveller on a forest road
     galleryImages: [
       'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1641735735000-c9719ac2740b?auto=format&fit=crop&w=800&q=80',
     ],
     route: 'Delhi/Chandigarh ➔ Shimla ➔ Kufri ➔ Kullu Valley ➔ Manali ➔ Solang Valley ➔ Delhi',
     overview: 'Escape to the fresh crisp pine-scented air of Himachal Pradesh. Stroll colonial Mall Road in Shimla, witness Himalayan peaks in Kufri, and thrill in alpine adventures across Manali and the Solang Valley.',
@@ -568,7 +568,7 @@ const BASE_TOURS: TourPackage[] = [
     primaryImage: guestPhoto(1), // real guest photo: guests on a hillside walk with their driver
     galleryImages: [
       'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1588500957263-d39151ba1a2b?auto=format&fit=crop&w=800&q=80',
     ],
     route: 'Delhi/Chandigarh ➔ Manali ➔ Solang Valley ➔ Kasol ➔ Manikaran Sahib ➔ Delhi',
     overview: 'A focused, refreshing mountain getaway directly targeting the adrenaline of Manali and the soulful serenity of Kasol and Manikaran hot sulphur springs in the Parvati Valley.',
@@ -609,7 +609,7 @@ const BASE_TOURS: TourPackage[] = [
     primaryImage: guestPhoto(26), // real guest photo: yoga session
     galleryImages: [
       'https://images.unsplash.com/photo-1511754863001-18d44abd0a93?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1650341259809-9314b0de9268?auto=format&fit=crop&w=800&q=80',
     ],
     route: 'Delhi ➔ Meerut Expressway ➔ Haridwar ➔ Rishikesh ➔ Delhi',
     overview: 'Cleanse your mind and spirit in Uttarakhand’s twin spiritual capitals. Witness the grand Ganga Aarti at Har Ki Pauri in Haridwar and explore meditation ashrams, suspension bridges, and optional river rafting in Rishikesh.',
@@ -669,7 +669,7 @@ const BASE_TOURS: TourPackage[] = [
     primaryImage: guestPhoto(23), // real guest photo: guests on a walk with their driver
     galleryImages: [
       'https://images.unsplash.com/photo-1650341259809-9314b0de9268?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1511754863001-18d44abd0a93?auto=format&fit=crop&w=800&q=80',
     ],
     route: 'Delhi ➔ Haridwar ➔ Rishikesh ➔ Dehradun ➔ Mussoorie ➔ Delhi',
     overview: 'Experience the best of spiritual tranquility and refreshing colonial mountain charm. After experiencing the divine Ganga Aarti in Haridwar and Rishikesh, ascend to Mussoorie, the Queen of Hills, with misty views of the Doon Valley and snow peaks.',
@@ -749,7 +749,7 @@ const BASE_TOURS: TourPackage[] = [
     primaryImage: guestPhoto(16), // real guest photo: guests with their driver beside the Tempo Traveller
     galleryImages: [
       'https://images.unsplash.com/photo-1643269877099-ea5393b80320?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1606298855672-3efb63017be8?auto=format&fit=crop&w=800&q=80',
     ],
     route: 'Delhi/Agra ➔ Gwalior Fort ➔ Orchha Cenotaphs ➔ Khajuraho UNESCO Temples ➔ Jhansi/Delhi',
     overview: 'Discover the architectural masterpieces of Central India. Stand atop Gwalior Fort (“the pearl among fortresses”), explore the tranquil medieval palaces and Betwa river cenotaphs in Orchha, and marvel at the world-famous UNESCO erotic sculptures of Khajuraho temples.',

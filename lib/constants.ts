@@ -15,20 +15,18 @@ export const PHONE_TEL = '+919718450905';
 export const PHONE_WHATSAPP = '919718450905';
 export const CONTACT_EMAIL = 'satnamvoyages@gmail.com';
 export const ADDRESS = {
-  // TODO (owner): add the building / shop number, e.g. 'M-12, Outer Circle, Connaught Place'.
-  street: 'Outer Circle, Connaught Place',
+  street: 'House No. 45A, Street No. 7, Shakti Vihar, Mithapur, Badarpur',
   locality: 'New Delhi',
   region: 'Delhi',
-  postalCode: '110001',
+  postalCode: '110044',
   country: 'IN',
 };
 
-// Approximate coordinates for Outer Circle, Connaught Place.
-// TODO (owner): replace with the exact office pin from Google Maps (5 decimals).
-export const GEO = { latitude: 28.6315, longitude: 77.2167 };
+/** Short form for running text. TODO (owner): add the full Agra office address. */
+export const OFFICES = 'Delhi and Agra';
 
 export const MAP_URL =
-  'https://www.google.com/maps/search/?api=1&query=Satnam+Voyages+Connaught+Place+New+Delhi';
+  'https://www.google.com/maps/search/?api=1&query=Street+No.+7,+Shakti+Vihar,+Mithapur,+Badarpur,+New+Delhi+110044';
 
 // Official off-site profiles. Add Google Business Profile, Facebook,
 // Justdial etc. here as they are created/claimed.

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { InfoPage, JsonLd, breadcrumbJsonLd } from '../_components/InfoPage';
 import { GuestPhotos } from '../_components/GuestPhotos';
 import { pickClientPhotos } from '@/lib/data/clientPhotosData';
-import { SITE_URL, SITE_NAME, ADDRESS, OG_IMAGE } from '@/lib/constants';
+import { SITE_URL, SITE_NAME, OFFICES, OG_IMAGE } from '@/lib/constants';
 
 const TITLE = 'About Us: Private India Tours from Delhi';
 const DESCRIPTION =
@@ -37,7 +37,7 @@ export default function AboutPage() {
       <InfoPage
         eyebrow="About"
         title="About Satnam Voyages"
-        intro={`A private tour and chauffeur company based in ${ADDRESS.street}, ${ADDRESS.locality}.`}
+        intro={`A private tour and chauffeur company with offices in ${OFFICES}.`}
       >
         {/* TODO: owner name, founding year, registration/GSTIN.
             Only publish details you can back with documents. */}
@@ -92,7 +92,7 @@ export default function AboutPage() {
         <section>
           <h2>Get in touch</h2>
           <p>
-            Visit or call our desk in Connaught Place. All contact details are on the{' '}
+            Our Delhi office is in Badarpur, and we also have an office in Agra. All contact details are on the{' '}
             <Link href="/contact">contact page</Link>. Booking terms are in our{' '}
             <Link href="/terms">terms and conditions</Link> and{' '}
             <Link href="/cancellation-policy">cancellation policy</Link>.

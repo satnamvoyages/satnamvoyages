@@ -232,7 +232,7 @@ export default function OffersPage() {
       {/* Photo strip */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {Array.from(new Set([...tour.galleryImages, ...tour.itinerary.map((d) => getPhotoForItineraryDay(d.location, d.title, d.day))]))
+          {Array.from(new Set([...tour.galleryImages, ...tour.itinerary.map((d) => getPhotoForItineraryDay(d.location, d.title))]))
             .slice(0, 4)
             .map((src, i) => (
               <div key={src} className="relative h-28 sm:h-36 rounded-2xl overflow-hidden border-4 border-white shadow-lg bg-stone-200">
@@ -298,7 +298,7 @@ export default function OffersPage() {
               <li key={d.day} className="bg-white border border-[#E8DFD3] rounded-2xl overflow-hidden flex flex-col sm:flex-row">
                 <div className="relative sm:w-56 h-44 sm:h-auto shrink-0 bg-stone-200">
                   <Image
-                    src={getPhotoForItineraryDay(d.location, d.title, d.day)}
+                    src={getPhotoForItineraryDay(d.location, d.title)}
                     alt={`Day ${d.day}: ${d.title}`}
                     fill
                     sizes="(min-width: 640px) 224px, 100vw"

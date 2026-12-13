@@ -7,17 +7,15 @@ import type { TourPackage } from '../../types';
 const IMG = {
   taj: 'https://images.unsplash.com/photo-1564507592333-c60657eea523',
   tajDetail: 'https://images.unsplash.com/photo-1548013146-72479768bada',
-  agraFort: 'https://images.unsplash.com/photo-1592635196078-9fdc757f27f4',
+  tajSunrise: 'https://images.unsplash.com/photo-1592635196078-9fdc757f27f4',
   indiaGate: 'https://images.unsplash.com/photo-1587474260584-136574528ed5',
   hawaMahal: 'https://images.unsplash.com/photo-1603262110263-fb0112e7cc33',
   amber: 'https://images.unsplash.com/photo-1599661046827-dacff0c0f09a',
   jaipurOld: 'https://images.unsplash.com/photo-1599661046289-e31897846e41',
-  cityPalaceJaipur: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220',
-  mehrangarh: 'https://images.unsplash.com/photo-1589182373726-e4f658ab50f0',
-  jaswantThada: 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1',
-  jaisalmer: 'https://images.unsplash.com/photo-1509233725247-49e657c54213',
-  jaisalmerFort: 'https://images.unsplash.com/photo-1686825780583-8be7c349a4b4',
-  pichola: 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d',
+  mehrangarh: 'https://images.unsplash.com/photo-1566873535350-a3f5d4a804b7',
+  jaisalmer: 'https://images.unsplash.com/photo-1600871215197-c68059ada01a',
+  blueCity: 'https://images.unsplash.com/photo-1686825780583-8be7c349a4b4',
+  pichola: 'https://images.unsplash.com/photo-1633702738734-443da2c18f3c',
   cityPalaceUdaipur: 'https://images.unsplash.com/photo-1615836245337-f5b9b2303f10',
 };
 
@@ -67,7 +65,7 @@ export const MORE_TOURS_2027: TourPackage[] = [
     rating: 0,
     reviewsCount: 0,
     primaryImage: guestPhoto(10), // real guest photo: guests sharing a selfie with their driver
-    galleryImages: [small(IMG.taj), small(IMG.tajDetail), small(IMG.agraFort)],
+    galleryImages: [small(IMG.taj), small(IMG.tajDetail), small(IMG.tajSunrise)],
     route: 'Delhi ➔ Agra (Taj Mahal at sunrise, Agra Fort) ➔ Delhi',
     overview:
       'The Taj Mahal is at its most beautiful in the first hour of the day, when the marble turns from grey to pink to white and the gardens are still quiet. On this private sunrise tour your chauffeur collects you from your Delhi hotel in the small hours and drives the Yamuna Expressway to Agra in about 3.5 hours, so you reach the gates as they open. After the Taj you visit Agra Fort, stop for breakfast, and are back in Delhi by mid-afternoon with the rest of the day free. The Taj Mahal is closed on Fridays.',
@@ -119,7 +117,7 @@ export const MORE_TOURS_2027: TourPackage[] = [
     rating: 0,
     reviewsCount: 0,
     primaryImage: guestPhoto(19), // real guest photo: airport pickup
-    galleryImages: [small(IMG.tajDetail), small(IMG.taj), small(IMG.agraFort)],
+    galleryImages: [small(IMG.tajDetail), small(IMG.taj), small(IMG.tajSunrise)],
     route: 'Delhi IGI Airport ➔ Agra (Taj Mahal, Agra Fort) ➔ Agra hotel or back to Delhi / IGI Airport',
     overview:
       'Short on time in India, or arriving on an early flight? This private transfer-and-tour picks you up at the arrivals exit of Delhi’s Indira Gandhi International Airport, loads your luggage into a private air-conditioned car, and drives straight to Agra, about four hours away by the Yamuna Expressway. You visit the Taj Mahal and Agra Fort with your bags safely in the car, then either check in to an Agra hotel or ride back to Delhi or the airport for an onward flight. It suits long layovers, arrival days and travellers starting a Golden Triangle trip in Agra. The Taj Mahal is closed on Fridays.',
@@ -171,7 +169,7 @@ export const MORE_TOURS_2027: TourPackage[] = [
     rating: 0,
     reviewsCount: 0,
     primaryImage: guestPhoto(6), // real guest photo: guests with their driver at the start of a sightseeing day
-    galleryImages: [small(IMG.taj), small(IMG.agraFort), small(IMG.tajDetail)],
+    galleryImages: [small(IMG.taj), small(IMG.tajSunrise), small(IMG.tajDetail)],
     route: 'Delhi ➔ Agra (Mehtab Bagh, Taj Mahal, Agra Fort) ➔ Fatehpur Sikri ➔ Delhi',
     overview:
       'A same-day Agra trip means seven hours in a car for a few hours of sightseeing. Staying one night changes that. You drive to Agra at a relaxed hour, see Agra Fort in the afternoon and watch the sun set behind the Taj Mahal from Mehtab Bagh across the Yamuna river. Next morning you walk into the Taj as it opens around sunrise, when the light is softest and the crowds are thinnest, then visit the abandoned Mughal capital of Fatehpur Sikri before returning to Delhi. The Taj Mahal is closed on Fridays, so Friday is never your Taj morning.',
@@ -224,7 +222,7 @@ export const MORE_TOURS_2027: TourPackage[] = [
     rating: 0,
     reviewsCount: 0,
     primaryImage: JAIPUR_GUEST_HERO, // real guest photo at Amber Fort, Jaipur
-    galleryImages: [small(IMG.hawaMahal), small(IMG.amber), small(IMG.cityPalaceJaipur)],
+    galleryImages: [small(IMG.hawaMahal), small(IMG.amber), small(IMG.jaipurOld)],
     route: 'Delhi ➔ Jaipur (Amber Fort, City Palace, Hawa Mahal) ➔ Delhi',
     overview:
       'Jaipur is about four hours from Delhi on the Delhi-Mumbai Expressway, which makes a same-day trip possible but tiring. Two days lets you see the Pink City properly. Day one covers the old walled city, City Palace, the Jantar Mantar observatory and the facade of Hawa Mahal, with the evening free for the bazaars. Day two starts early at Amber Fort, before the heat and the tour buses, then Jal Mahal and a relaxed drive back to Delhi.',
@@ -276,7 +274,7 @@ export const MORE_TOURS_2027: TourPackage[] = [
     rating: 0,
     reviewsCount: 0,
     primaryImage: guestPhoto(3), // real guest photo: guests lined up with their driver before setting off
-    galleryImages: [small(IMG.jaisalmerFort), small(IMG.jaisalmer), small(IMG.mehrangarh), small(IMG.pichola)],
+    galleryImages: [small(IMG.blueCity), small(IMG.jaisalmer), small(IMG.mehrangarh), small(IMG.pichola)],
     route: 'Delhi ➔ Mandawa ➔ Bikaner ➔ Jaisalmer ➔ Jodhpur ➔ Ranakpur ➔ Udaipur',
     overview:
       'Hiring a private car and driver is the most flexible way to see Rajasthan, and this ten-day route shows why. You leave Delhi for the painted havelis of Mandawa in Shekhawati, cross to Bikaner’s Junagarh Fort, and continue deep into the Thar desert to the golden fort city of Jaisalmer and the Sam sand dunes. From there it is the Blue City of Jodhpur and Mehrangarh Fort, the carved Jain temple at Ranakpur, and finally three nights in Udaipur by Lake Pichola. The same chauffeur stays with you from the first day to the last, and you can stop wherever you like along the way. The trip ends at Udaipur airport for a short flight back to Delhi (flight not included), or we can drive you back on request.',

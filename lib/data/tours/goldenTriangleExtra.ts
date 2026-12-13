@@ -10,11 +10,8 @@ const IMG = {
   amber: 'https://images.unsplash.com/photo-1599661046289-e31897846e41',
   amberFort: 'https://images.unsplash.com/photo-1599661046827-dacff0c0f09a',
   hawaMahal: 'https://images.unsplash.com/photo-1603262110263-fb0112e7cc33',
-  humayun: 'https://images.unsplash.com/photo-1587474260584-136574528ed5',
-  agraFort: 'https://images.unsplash.com/photo-1592635196078-9fdc757f27f4',
-  cityPalaceJaipur: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220',
-  chandniChowk: 'https://images.unsplash.com/photo-1608958435020-e8a7109ba809',
-  rishikesh: 'https://images.unsplash.com/photo-1511754863001-18d44abd0a93',
+  humayun: 'https://images.unsplash.com/photo-1609670289875-590e8ec05c88',
+  tajSunrise: 'https://images.unsplash.com/photo-1592635196078-9fdc757f27f4',
 };
 const big = (u: string) => `${u}?auto=format&fit=crop&w=1200&q=80`;
 const small = (u: string) => `${u}?auto=format&fit=crop&w=800&q=80`;
@@ -123,7 +120,7 @@ export const GOLDEN_TRIANGLE_EXTRA_TOURS: TourPackage[] = [
     rating: 0,
     reviewsCount: 0,
     primaryImage: newGuestPhoto(14), // real guest photo: guests on a cycle rickshaw ride at Jama Masjid, Old Delhi
-    galleryImages: [small(IMG.amberFort), small(IMG.taj), small(IMG.chandniChowk), small(IMG.agraFort)],
+    galleryImages: [small(IMG.amberFort), small(IMG.taj), small(IMG.hawaMahal), small(IMG.tajSunrise)],
     route: 'Delhi ➔ Agra ➔ Fatehpur Sikri ➔ Jaipur ➔ Delhi',
     overview: 'Four days lets you see all three Golden Triangle cities properly without the rush of a 3-day trip. You get a full day for Old and New Delhi, a sunrise visit to the Taj Mahal, a stop at the red-sandstone ghost city of Fatehpur Sikri, and a whole day in Jaipur for Amber Fort, City Palace and the bazaars. One private car and English-speaking chauffeur stay with you from Delhi Airport to your final drop, so there are no trains, transfers or touts to deal with.',
     highlights: [
@@ -190,7 +187,7 @@ export const GOLDEN_TRIANGLE_EXTRA_TOURS: TourPackage[] = [
     rating: 0,
     reviewsCount: 0,
     primaryImage: guestPhoto(30), // real guest photo: group of guests sharing a selfie with their driver
-    galleryImages: [small(IMG.taj), small(IMG.amberFort), small(IMG.rishikesh), small(IMG.humayun)],
+    galleryImages: [small(IMG.taj), small(IMG.amberFort), small(IMG.humayun)],
     route: 'Delhi ➔ Jaipur ➔ Agra ➔ Lucknow ➔ Varanasi',
     overview: 'This tour adds India’s spiritual heart to the Golden Triangle, all by road with the same private car and chauffeur. After Delhi, Jaipur and the Taj Mahal, you drive east on the Agra–Lucknow Expressway, stop a night in Lucknow, and continue to Varanasi, one of the oldest living cities in the world. There you see the evening Ganga Aarti fire ceremony, take a sunrise boat ride past the bathing and cremation ghats, and visit Sarnath, where the Buddha gave his first sermon. The tour ends with a drop at Varanasi airport or railway station for your onward journey.',
     highlights: [
@@ -299,7 +296,7 @@ export const GOLDEN_TRIANGLE_EXTRA_TOURS: TourPackage[] = [
     rating: 0,
     reviewsCount: 0,
     primaryImage: guestPhoto(7), // real guest photo: guests at a Sikh gurdwara
-    galleryImages: [small(IMG.tajDetail), small(IMG.amber), small(IMG.humayun), small(IMG.agraFort)],
+    galleryImages: [small(IMG.tajDetail), small(IMG.amber), small(IMG.humayun), small(IMG.tajSunrise)],
     route: 'Delhi ➔ Amritsar ➔ Delhi ➔ Agra ➔ Jaipur ➔ Delhi',
     overview: 'This tour pairs the Golden Triangle with Amritsar, home of the Golden Temple, the holiest shrine of the Sikh faith, and travels the whole way by road with the same private car and chauffeur. You drive north from Delhi on the NH44, see the temple lit up at night and again at dawn, eat at the free community kitchen, and watch the flag-lowering ceremony at the Wagah-Attari border with Pakistan. Back in Delhi, the same chauffeur takes you on to the Taj Mahal and Jaipur.',
     highlights: [
@@ -405,7 +402,7 @@ export const GOLDEN_TRIANGLE_EXTRA_TOURS: TourPackage[] = [
     rating: 0,
     reviewsCount: 0,
     primaryImage: guestPhoto(14), // real guest photo: group of guests with their driver in front of the Tempo Traveller
-    galleryImages: [small(IMG.hawaMahal), small(IMG.taj), small(IMG.amberFort), small(IMG.cityPalaceJaipur)],
+    galleryImages: [small(IMG.hawaMahal), small(IMG.taj), small(IMG.amberFort), small(IMG.humayun)],
     route: 'Delhi ➔ Agra ➔ Jaipur ➔ Pushkar ➔ Delhi',
     overview: 'Pushkar is a small, relaxed pilgrimage town on a holy lake, about two and a half hours beyond Jaipur, and it makes a perfect slow ending to a Golden Triangle trip. After Delhi, the Taj Mahal and Jaipur, you spend two nights in Pushkar to walk the ghats, see the rare Brahma Temple and watch the sunset aarti over the lake. If you travel in October or November you may be able to catch the Pushkar Camel Fair; its dates follow the Hindu calendar, so ask us to confirm them before you book. The whole trip is by road with one private car and chauffeur.',
     highlights: [
@@ -496,7 +493,7 @@ export const GOLDEN_TRIANGLE_EXTRA_TOURS: TourPackage[] = [
     rating: 0,
     reviewsCount: 0,
     primaryImage: guestPhoto(5), // real guest photo: guests with their driver beside the tour minibus
-    galleryImages: [small(IMG.taj), small(IMG.agraFort), small(IMG.amberFort), small(IMG.humayun)],
+    galleryImages: [small(IMG.taj), small(IMG.tajSunrise), small(IMG.amberFort), small(IMG.humayun)],
     route: 'Delhi ➔ Vrindavan ➔ Mathura ➔ Agra ➔ Jaipur ➔ Delhi',
     overview: 'Mathura and Vrindavan sit right on the road between Delhi and Agra, so it is easy to add Lord Krishna’s birthplace to a Golden Triangle tour. You visit the Krishna Janmabhoomi temple complex in Mathura, the lively Banke Bihari temple, the ISKCON Krishna-Balaram Mandir and the illuminated white-marble Prem Mandir in Vrindavan, then continue to the Taj Mahal and Jaipur. It suits devotees, ISKCON members and anyone curious about living Hindu traditions. The festivals of Holi and Janmashtami are celebrated here on a huge scale; ask us about dates.',
     highlights: [
@@ -579,7 +576,7 @@ export const GOLDEN_TRIANGLE_EXTRA_TOURS: TourPackage[] = [
     rating: 0,
     reviewsCount: 0,
     primaryImage: guestPhoto(20), // real guest photo: group beside the Tempo Traveller
-    galleryImages: [small(IMG.amber), small(IMG.taj), small(IMG.humayun), small(IMG.cityPalaceJaipur)],
+    galleryImages: [small(IMG.amber), small(IMG.taj), small(IMG.humayun), small(IMG.hawaMahal)],
     route: 'Delhi ➔ Agra ➔ Fatehpur Sikri ➔ Jaipur ➔ Delhi',
     overview: 'Travelling as an extended family, a group of friends, a wedding party or a church or school group? This Golden Triangle tour keeps everyone together in one air-conditioned Tempo Traveller with pushback seats and space for luggage, driven by an experienced English-speaking chauffeur. The pace allows for elderly travellers and children, with comfort stops on the expressways. For larger groups we can run two vehicles or arrange a coach on request.',
     highlights: [

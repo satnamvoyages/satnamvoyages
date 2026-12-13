@@ -8,7 +8,7 @@ import { Search, MapPin, ArrowRight, Filter, Compass, Clock, CheckCircle2 } from
 import { ALL_TOURS } from '@/lib/data/toursData';
 import type { TourPackage } from '@/lib/types';
 import { useAppContext } from './Providers';
-import { TRIPADVISOR_URL, ADDRESS } from '@/lib/constants';
+import { TRIPADVISOR_URL, OFFICES } from '@/lib/constants';
 
 /** Shortcuts for the most common trip types, so visitors don't have to scan all tours. */
 const TOUR_PICKS: { label: string; slug: string }[] = [
@@ -154,7 +154,7 @@ export const ToursDirectoryClient: React.FC = () => {
               gets a free written quote for your dates.
             </p>
             <p className="mt-3 text-xs text-stone-400">
-              Run from our office at {ADDRESS.street}, {ADDRESS.locality} ·{' '}
+              Run by our own team, with offices in {OFFICES} ·{' '}
               <a href={TRIPADVISOR_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-amber-400 underline">
                 Read our guest reviews on Tripadvisor
               </a>

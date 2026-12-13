@@ -124,7 +124,7 @@ export const DESTINATIONS: Record<string, DestinationRegion> = {
       {
         name: 'Mussoorie',
         tagline: 'The Queen of Hills with Panoramic Valley Vistas',
-        image: 'https://images.unsplash.com/photo-1732607357417-5919e1e58eb9?auto=format&fit=crop&w=800&q=80',
+        image: 'https://images.unsplash.com/photo-1690702812077-cc5b8ee88b01?auto=format&fit=crop&w=800&q=80',
         attractions: ['Kempty Falls cascading waters', 'Mussoorie Mall Road & Kulri Bazaar stroll', 'Gun Hill cable car for Great Himalayan peaks view', 'Camel’s Back Road walking trail', 'Company Garden flower conservatory']
       }
     ],

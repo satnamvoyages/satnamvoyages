@@ -1,7 +1,7 @@
 # Satnam Voyages
 
 > Satnam Voyages is a private tour and outstation chauffeur-cab company with
-> a booking desk in Connaught Place, New Delhi, India. It runs privately
+> offices in Delhi and Agra, India. It runs privately
 > driven tours across Delhi, Agra, Rajasthan, Himachal Pradesh, Uttarakhand
 > and Central India, and hires out chauffeur-driven cabs between Indian
 > cities.
@@ -12,7 +12,8 @@ site accurately. The canonical site is https://www.satnamvoyages.com/.
 ## Core facts
 
 - Business type: travel agency, tour operator and outstation taxi service
-- Office: Outer Circle, Connaught Place, New Delhi 110001, India
+- Delhi office: House No. 45A, Street No. 7, Shakti Vihar, Mithapur, Badarpur, New Delhi 110044, India
+- Agra office: call or message for the address
 - Phone / WhatsApp: +91 97184 50905 (24/7 booking desk)
 - Email: satnamvoyages@gmail.com
 - Instagram: https://www.instagram.com/satnamvoyages/

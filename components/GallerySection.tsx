@@ -56,7 +56,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gal-4',
-    title: 'Lake Pichola & City Palace',
+    title: 'Lake Palace on Lake Pichola',
     location: 'Udaipur, Rajasthan',
     category: 'forts',
     categoryLabel: 'Royal Forts & Palaces',
@@ -122,18 +122,18 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gal-10',
-    title: 'Divine Evening Ganga Aarti',
-    location: 'Haridwar & Rishikesh, Uttarakhand',
+    title: 'Har Ki Pauri Ghat on the Ganges',
+    location: 'Haridwar, Uttarakhand',
     category: 'spiritual',
     categoryLabel: 'Spiritual & Sacred',
     image: 'https://images.unsplash.com/photo-1511754863001-18d44abd0a93?auto=format&fit=crop&w=1000&q=75',
-    caption: 'Thousands of floating brass oil lamps and Vedic chants harmonizing along sacred river ghats at dusk.',
+    caption: 'Pilgrims gather at this riverside ghat through the day, and for the Ganga Aarti at dusk.',
     tourSlug: 'rishikesh-haridwar-tour',
     tourName: 'Rishikesh • Haridwar Tour'
   },
   {
     id: 'gal-11',
-    title: 'Beatles Ashram & Suspension Bridge',
+    title: 'Riverside Temples of Rishikesh',
     location: 'Rishikesh, Uttarakhand',
     category: 'spiritual',
     categoryLabel: 'Spiritual & Sacred',
@@ -155,12 +155,12 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     id: 'gal-13',
-    title: 'Luxury Chauffeur Highway Cruising',
-    location: 'Yamuna & Delhi-Mumbai Expressways',
+    title: 'Our Own Tempo Traveller',
+    location: 'On tour in North India',
     category: 'fleet',
     categoryLabel: 'Chauffeur Fleet',
-    image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1000&q=75',
-    caption: 'Pristine, sanitized Toyota Innova Crysta cruising intercity expressways with English-speaking chauffeurs.',
+    image: '/client/client-new-6.jpeg',
+    caption: 'Our Force Urbania, parked on a forest road during a trip with an English-speaking driver.',
     tourSlug: 'cabs',
     tourName: 'Outstation Cabs Fleet'
   },

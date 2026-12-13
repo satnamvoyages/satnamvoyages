@@ -559,7 +559,7 @@ const RAW_POSTS: RawPost[] = [
           'What is the cancellation policy?',
         ],
         paragraphs: [
-          'We are a Delhi-based company with an office in Connaught Place, and we answer these questions in writing with every quote. Message us your route and dates on WhatsApp for a written quote.',
+          'We are a Delhi-based company with offices in Delhi and Agra, and we answer these questions in writing with every quote. Message us your route and dates on WhatsApp for a written quote.',
         ],
       },
     ],

@@ -17,7 +17,7 @@ import {
 
 const TITLE = 'Contact Us: Delhi Office, Phone & WhatsApp';
 const DESCRIPTION =
-  'Contact Satnam Voyages in Connaught Place, New Delhi. Call or WhatsApp +91 97184 50905, 24/7, for private tours, outstation cabs and airport transfers.';
+  'Contact Satnam Voyages, with offices in Delhi and Agra. Call or WhatsApp +91 97184 50905, 24/7, for private tours, outstation cabs and airport transfers.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -49,13 +49,13 @@ export default function ContactPage() {
       <InfoPage
         eyebrow="Contact"
         title="Contact Satnam Voyages"
-        intro="Our booking desk in Connaught Place, New Delhi answers calls and WhatsApp messages 24 hours a day, 7 days a week."
+        intro="Our booking desk in New Delhi answers calls and WhatsApp messages 24 hours a day, 7 days a week."
       >
         <div className="grid md:grid-cols-2 gap-8">
           <section className="orange-card rounded-2xl p-6 space-y-4">
             <h2>Office &amp; booking desk</h2>
             <div>
-              <h3>Address</h3>
+              <h3>Delhi office</h3>
               <address className="not-italic">
                 {SITE_NAME}
                 <br />
@@ -68,6 +68,10 @@ export default function ContactPage() {
               <a href={MAP_URL} target="_blank" rel="noopener noreferrer">
                 Open in Google Maps
               </a>
+            </div>
+            <div>
+              <h3>Agra office</h3>
+              <p>Call or message us for the address and directions.</p>
             </div>
             <div>
               <h3>Phone</h3>
@@ -108,7 +112,7 @@ export default function ContactPage() {
           <section className="rounded-2xl overflow-hidden border border-[#E8DFD3] bg-white min-h-[360px]">
             <iframe
               title={`Map of ${fullAddress}`}
-              src="https://www.google.com/maps?q=Connaught+Place,+New+Delhi+110001&output=embed"
+              src="https://www.google.com/maps?q=Shakti+Vihar,+Mithapur,+Badarpur,+New+Delhi+110044&output=embed"
               className="w-full h-full min-h-[360px] border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

@@ -12,7 +12,6 @@ import {
   PHONE_TEL,
   CONTACT_EMAIL,
   ADDRESS,
-  GEO,
   MAP_URL,
   SOCIAL_PROFILES,
   OG_IMAGE,
@@ -139,12 +138,7 @@ const organizationJsonLd = {
         postalCode: ADDRESS.postalCode,
         addressCountry: ADDRESS.country,
       },
-      // TODO (owner): verify these coordinates against the office's Google Maps pin.
-      geo: {
-        '@type': 'GeoCoordinates',
-        latitude: GEO.latitude,
-        longitude: GEO.longitude,
-      },
+      // TODO (owner): add geo coordinates from the Badarpur office's Google Maps pin.
       hasMap: MAP_URL,
       openingHoursSpecification: [
         {

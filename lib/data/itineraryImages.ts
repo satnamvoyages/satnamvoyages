@@ -1,117 +1,88 @@
-// High quality curated destination & day-by-day photos for all tour itineraries
+// One photo per place. Every photo below was opened and checked against its label
+// on 13 Dec 2026. Look at a photo before adding it: ids alone do not tell you the
+// place, and earlier ones showed Japan, Kashmir and tropical beaches.
 
-export const ITINERARY_DAY_PHOTOS: Record<string, string> = {
-  // Delhi
-  'delhi-arrival': 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=800&q=80', // India gate
-  'qutub-minar': 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=80', // Qutub Minar
-  'old-delhi': 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80', // Jama Masjid / Red Fort
-  'chandni-chowk': 'https://images.unsplash.com/photo-1608958435020-e8a7109ba809?auto=format&fit=crop&w=800&q=80',
+export const ITINERARY_DAY_PHOTOS = {
+  tajMahal: 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80', // Taj Mahal and reflecting pool
+  tajSunrise: 'https://images.unsplash.com/photo-1592635196078-9fdc757f27f4?auto=format&fit=crop&w=800&q=80', // Taj Mahal, pink sky
+  indiaGate: 'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=800&q=80', // India Gate, Delhi
+  humayun: 'https://images.unsplash.com/photo-1609670289875-590e8ec05c88?auto=format&fit=crop&w=800&q=80', // Humayun's Tomb, Delhi
+  amber: 'https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=800&q=80', // Amber Fort above Maota Lake, Jaipur
+  hawa: 'https://images.unsplash.com/photo-1603262110263-fb0112e7cc33?auto=format&fit=crop&w=800&q=80', // Hawa Mahal, Jaipur
+  mehrangarh: 'https://images.unsplash.com/photo-1566873535350-a3f5d4a804b7?auto=format&fit=crop&w=800&q=80', // Mehrangarh Fort, Jodhpur
+  gadisar: 'https://images.unsplash.com/photo-1600871215197-c68059ada01a?auto=format&fit=crop&w=800&q=80', // Gadisar Lake, Jaisalmer
+  dunes: 'https://images.unsplash.com/photo-1697464025977-cde058cfce42?auto=format&fit=crop&w=800&q=80', // Camel on Thar Desert dunes
+  lakePalace: 'https://images.unsplash.com/photo-1633702738734-443da2c18f3c?auto=format&fit=crop&w=800&q=80', // Lake Palace on Lake Pichola, Udaipur
+  tiger: 'https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=800&q=80', // Bengal tiger
+  shimla: 'https://images.unsplash.com/photo-1641735735000-c9719ac2740b?auto=format&fit=crop&w=800&q=80', // Christ Church, Shimla
+  manali: 'https://images.unsplash.com/photo-1706696435436-200ba23cda35?auto=format&fit=crop&w=800&q=80', // Manali valley
+  kasol: 'https://images.unsplash.com/photo-1652501834567-937de29c4533?auto=format&fit=crop&w=800&q=80', // River in the Parvati Valley
+  manikaran: 'https://images.unsplash.com/photo-1588500957263-d39151ba1a2b?auto=format&fit=crop&w=800&q=80', // Manikaran hot springs
+  rishikesh: 'https://images.unsplash.com/photo-1650341259809-9314b0de9268?auto=format&fit=crop&w=800&q=80', // Temple on the Ganges, Rishikesh
+  haridwar: 'https://images.unsplash.com/photo-1511754863001-18d44abd0a93?auto=format&fit=crop&w=800&q=80', // Har Ki Pauri, Haridwar
+  mussoorie: 'https://images.unsplash.com/photo-1690702812077-cc5b8ee88b01?auto=format&fit=crop&w=800&q=80', // Hills near Mussoorie
+  gwalior: 'https://images.unsplash.com/photo-1643269877099-ea5393b80320?auto=format&fit=crop&w=800&q=80', // Man Singh Palace, Gwalior Fort
+  khajuraho: 'https://images.unsplash.com/photo-1606298855672-3efb63017be8?auto=format&fit=crop&w=800&q=80', // Temple at Khajuraho
+  ranakpur: '/client/client(22).jpeg', // our guests at the Ranakpur Jain temple
+  oldDelhi: '/client/client-new-14.jpeg', // our guests on rickshaws outside Jama Masjid
+  onTheRoad: '/client/client-new-6.jpeg', // our own vehicle: for places we have no correct photo of
+} as const;
 
-  // Agra
-  'taj-mahal': 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80', // Taj Mahal
-  'agra-fort': 'https://images.unsplash.com/photo-1592635196078-9fdc757f27f4?auto=format&fit=crop&w=800&q=80', // Agra Fort
-  'fatehpur-sikri': 'https://images.unsplash.com/photo-1592635196078-9fdc757f27f4?auto=format&fit=crop&w=800&q=80', // Buland Darwaza
+type Place = keyof typeof ITINERARY_DAY_PHOTOS;
 
-  // Jaipur
-  'amber-fort': 'https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=800&q=80', // Amber Fort
-  'hawa-mahal': 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80', // Hawa Mahal
-  'jal-mahal': 'https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=800&q=80', // Jal Mahal
-  'city-palace-jaipur': 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80',
+// First match wins, so specific places come before the cities that contain them.
+const RULES: [RegExp, Place][] = [
+  [/taj mahal/, 'tajMahal'],
+  [/ranakpur/, 'ranakpur'],
+  [/mehrangarh/, 'mehrangarh'],
+  [/khajuraho (world|departure)|to khajuraho/, 'khajuraho'],
+  [/gwalior(?! to)/, 'gwalior'],
+  [/fatehpur|mathura|vrindavan|varanasi|sarnath|amritsar|wagah|pushkar|ajmer|bikaner(?! to jaisalmer)|mandawa|orchha|jhansi/, 'onTheRoad'],
+  [/agra/, 'tajMahal'],
+  [/old delhi|chandni chowk|jama masjid/, 'oldDelhi'],
+  [/humayun/, 'humayun'],
+  [/hawa mahal|city palace.*jaipur|jaipur.*city palace/, 'hawa'],
+  [/ranthambore|safari park|tiger/, 'tiger'],
+  [/dunes|desert camp|desert safari/, 'dunes'],
+  [/jaisalmer/, 'gadisar'],
+  [/jodhpur/, 'mehrangarh'],
+  [/pichola|udaipur/, 'lakePalace'],
+  [/amber|jaipur|nahargarh|jal mahal/, 'amber'],
+  [/manikaran/, 'manikaran'],
+  [/kasol|parvati/, 'kasol'],
+  [/shimla|kufri/, 'shimla'],
+  [/manali|solang|rohtang/, 'manali'],
+  [/haridwar|har ki pauri/, 'haridwar'],
+  [/rishikesh|ganga/, 'rishikesh'],
+  [/mussoorie|kempty/, 'mussoorie'],
+  [/gwalior/, 'gwalior'],
+  [/khajuraho/, 'khajuraho'],
+  [/delhi/, 'indiaGate'],
+];
 
-  // Jodhpur
-  'mehrangarh-fort': 'https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=800&q=80', // Mehrangarh
-  'jaswant-thada': 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=800&q=80',
-  'blue-city': 'https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=800&q=80',
-
-  // Jaisalmer
-  'jaisalmer-fort': 'https://images.unsplash.com/photo-1509233725247-49e657c54213?auto=format&fit=crop&w=800&q=80',
-  'sam-sand-dunes': 'https://images.unsplash.com/photo-1509233725247-49e657c54213?auto=format&fit=crop&w=800&q=80', // Dunes camel
-
-  // Udaipur
-  'lake-pichola': 'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=800&q=80', // Pichola
-  'city-palace-udaipur': 'https://images.unsplash.com/photo-1615836245337-f5b9b2303f10?auto=format&fit=crop&w=800&q=80',
-
-  // Ranthambore
-  'ranthambore-tiger': 'https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=800&q=80', // Tiger
-  'ranthambore-fort': 'https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=800&q=80',
-
-  // Himachal
-  'shimla-ridge': 'https://images.unsplash.com/photo-1597074866923-dc0589150358?auto=format&fit=crop&w=800&q=80', // Shimla Church
-  'kufri-snow': 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80', // Kufri
-  'manali-solang': 'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80', // Solang Valley
-  'rohtang-pass': 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80',
-  'kasol-parvati': 'https://images.unsplash.com/photo-1586500036706-41963de24d8b?auto=format&fit=crop&w=800&q=80', // Parvati River
-  'manikaran-springs': 'https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=800&q=80',
-
-  // Uttarakhand
-  'rishikesh-aarti': 'https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=800&q=80', // Ganga Aarti
-  'haridwar-ghats': 'https://images.unsplash.com/photo-1598890777032-bde835ba27c2?auto=format&fit=crop&w=800&q=80', // Har Ki Pauri
-  'mussoorie-hills': 'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80', // Hills
-
-  // Bundelkhand Heritage
-  'gwalior-fort': 'https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=800&q=80', // Gwalior
-  'orchha-palace': 'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80', // Orchha
-  'khajuraho-temples': 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=800&q=80', // Khajuraho
-
-  // General fallback
-  'default-heritage': 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80'
-};
-
-export function getPhotoForItineraryDay(location: string, title: string, dayNumber: number): string {
-  const text = `${location} ${title}`.toLowerCase();
-
-  if (text.includes('taj mahal') || text.includes('agra')) return ITINERARY_DAY_PHOTOS['taj-mahal'];
-  if (text.includes('qutub') || text.includes('delhi arrival')) return ITINERARY_DAY_PHOTOS['qutub-minar'];
-  if (text.includes('new delhi') || text.includes('arrival in delhi') || text.includes('india gate')) return ITINERARY_DAY_PHOTOS['delhi-arrival'];
-  if (text.includes('old delhi') || text.includes('chandni chowk') || text.includes('jama masjid')) return ITINERARY_DAY_PHOTOS['chandni-chowk'];
-  if (text.includes('fatehpur sikri')) return ITINERARY_DAY_PHOTOS['fatehpur-sikri'];
-  if (text.includes('amber fort')) return ITINERARY_DAY_PHOTOS['amber-fort'];
-  if (text.includes('hawa mahal') || text.includes('city palace') && text.includes('jaipur')) return ITINERARY_DAY_PHOTOS['hawa-mahal'];
-  if (text.includes('jal mahal') || text.includes('nahargarh')) return ITINERARY_DAY_PHOTOS['jal-mahal'];
-  if (text.includes('mehrangarh') || text.includes('jodhpur')) return ITINERARY_DAY_PHOTOS['mehrangarh-fort'];
-  if (text.includes('jaisalmer') || text.includes('sand dunes') || text.includes('sam')) return ITINERARY_DAY_PHOTOS['sam-sand-dunes'];
-  if (text.includes('pichola') || text.includes('udaipur')) return ITINERARY_DAY_PHOTOS['lake-pichola'];
-  if (text.includes('ranthambore') || text.includes('safari') || text.includes('tiger')) return ITINERARY_DAY_PHOTOS['ranthambore-tiger'];
-  if (text.includes('shimla') || text.includes('kufri')) return ITINERARY_DAY_PHOTOS['shimla-ridge'];
-  if (text.includes('manali') || text.includes('solang') || text.includes('rohtang')) return ITINERARY_DAY_PHOTOS['manali-solang'];
-  if (text.includes('kasol') || text.includes('manikaran') || text.includes('parvati')) return ITINERARY_DAY_PHOTOS['kasol-parvati'];
-  if (text.includes('rishikesh') || text.includes('ganga') || text.includes('aarti')) return ITINERARY_DAY_PHOTOS['rishikesh-aarti'];
-  if (text.includes('haridwar') || text.includes('har ki pauri')) return ITINERARY_DAY_PHOTOS['haridwar-ghats'];
-  if (text.includes('mussoorie') || text.includes('kempty')) return ITINERARY_DAY_PHOTOS['mussoorie-hills'];
-  if (text.includes('gwalior')) return ITINERARY_DAY_PHOTOS['gwalior-fort'];
-  if (text.includes('orchha')) return ITINERARY_DAY_PHOTOS['orchha-palace'];
-  if (text.includes('khajuraho')) return ITINERARY_DAY_PHOTOS['khajuraho-temples'];
-
-  // Fallback by day rotation
-  const fallbacks = [
-    ITINERARY_DAY_PHOTOS['taj-mahal'],
-    ITINERARY_DAY_PHOTOS['amber-fort'],
-    ITINERARY_DAY_PHOTOS['lake-pichola'],
-    ITINERARY_DAY_PHOTOS['shimla-ridge'],
-    ITINERARY_DAY_PHOTOS['rishikesh-aarti'],
-    ITINERARY_DAY_PHOTOS['hawa-mahal']
-  ];
-  return fallbacks[(dayNumber - 1) % fallbacks.length];
+export function getPhotoForItineraryDay(location: string, title: string): string {
+  // The title names the day's main sight; fall back to the location.
+  for (const text of [title.toLowerCase(), location.toLowerCase()]) {
+    const rule = RULES.find(([re]) => re.test(text));
+    if (rule) return ITINERARY_DAY_PHOTOS[rule[1]];
+  }
+  return ITINERARY_DAY_PHOTOS.onTheRoad;
 }
 
+// Real trip photos that fit any route, used to fill a gallery up to five photos.
+const GALLERY_BACKUPS = [
+  '/client/client-new-6.jpeg',
+  '/client/client(20).jpeg',
+  '/client/client-new-9.jpeg',
+  '/client/client(5).jpeg',
+  '/client/client-new-2.jpeg',
+];
+
 export function getBentoGalleryPhotos(primaryImage: string, galleryImages: string[]): string[] {
-  const set = new Set<string>();
-  if (primaryImage) set.add(primaryImage);
-  galleryImages.forEach(img => set.add(img));
-
-  // Add high quality contextual extras if less than 5
-  const backups = [
-    'https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1587474260584-136574528ed5?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=80'
-  ];
-
-  for (const b of backups) {
+  const set = new Set<string>([primaryImage, ...galleryImages].filter(Boolean));
+  for (const b of GALLERY_BACKUPS) {
     if (set.size >= 5) break;
     set.add(b);
   }
-
   return Array.from(set);
 }

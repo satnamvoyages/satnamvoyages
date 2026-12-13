@@ -189,7 +189,7 @@ export default async function CountryOfferPage({ params }: PageProps) {
               <Link href="/cancellation-policy" className="font-semibold underline text-[#C2410C]">Read the policy</Link>.
             </li>
             <li>
-              Our office is in Connaught Place, New Delhi.{' '}
+              We have offices in Delhi and Agra.{' '}
               <Link href="/contact" className="font-semibold underline text-[#C2410C]">Contact details</Link>.
             </li>
             <li>

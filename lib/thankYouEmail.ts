@@ -1,4 +1,4 @@
-import { ADDRESS, PHONE_DISPLAY, SITE_NAME } from '@/lib/constants';
+import { OFFICES, PHONE_DISPLAY, SITE_NAME } from '@/lib/constants';
 
 const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -37,7 +37,7 @@ export function buildThankYouEmail(d: {
     [`Thank you for contacting ${SITE_NAME}. We have your enquiry and will reply with a quote and a suggested itinerary.`],
     details,
     [`If you want to add anything, such as hotel preferences or places you would like to see, just reply to this email. You can also call or WhatsApp us on ${PHONE_DISPLAY}.`],
-    ['Kind regards,', SITE_NAME, `${ADDRESS.street}, ${ADDRESS.locality}`],
+    ['Kind regards,', SITE_NAME, OFFICES],
   ];
 
   return {

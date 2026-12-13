@@ -27,7 +27,7 @@ import { ItineraryBookingForm } from './ItineraryBookingForm';
 import { getPhotoForItineraryDay, getBentoGalleryPhotos } from '@/lib/data/itineraryImages';
 import { pickClientPhotos, tagsFromText, clientPhotoAlt } from '@/lib/data/clientPhotosData';
 import { DRIVE_LEGS, tourVisitsAgra, getRelatedTours } from '@/lib/data/toursData';
-import { PHONE_TEL, PHONE_DISPLAY, PHONE_WHATSAPP, TRIPADVISOR_URL, ADDRESS } from '@/lib/constants';
+import { PHONE_TEL, PHONE_DISPLAY, PHONE_WHATSAPP, TRIPADVISOR_URL, OFFICES } from '@/lib/constants';
 import { GOLDEN_TRIANGLE_LENGTHS, type Faq } from '@/lib/data/tourFaqs';
 
 const VEHICLE_OPTIONS = [
@@ -35,21 +35,21 @@ const VEHICLE_OPTIONS = [
     name: 'Sedan (Dzire / Etios)',
     capacity: 'Up to 3 Passengers + 2 Bags',
     ideal: 'Couples & Solo Travelers',
-    image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=600&q=80',
+    photo: '',
     features: ['AC', 'Mineral Water', 'Luggage Boot'],
   },
   {
     name: 'Toyota Innova Crysta SUV',
     capacity: 'Up to 6 Passengers + 4 Bags',
     ideal: 'Families & Small Groups (Most Popular)',
-    image: 'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=600&q=80',
+    photo: '/client/client-new-1.jpeg',
     features: ['Dual AC', 'Captain Seats', 'Highway Smooth'],
   },
   {
     name: 'Luxury Tempo Traveller',
     capacity: 'Sizes for every group, small or large',
     ideal: 'Large Family Groups & Friends',
-    image: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=600&q=80',
+    photo: '/client/client-new-6.jpeg',
     features: ['Pushback Seats', 'Individual AC Vents', 'Big Luggage Space'],
   },
 ];
@@ -140,7 +140,7 @@ export const TourDetailClient: React.FC<TourDetailProps> = ({ tour, guides = [],
               </div>
 
               <p className="text-xs text-stone-600 pt-1">
-                Run by our office at {ADDRESS.street}, {ADDRESS.locality} ·{' '}
+                Run by our own team, with offices in {OFFICES} ·{' '}
                 <a href={TRIPADVISOR_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#C2410C] underline">
                   Read our guest reviews on Tripadvisor
                 </a>
@@ -385,7 +385,7 @@ export const TourDetailClient: React.FC<TourDetailProps> = ({ tour, guides = [],
               <div className="space-y-5">
                 {tour.itinerary.map((day) => {
                   const isExpanded = openDays.has(day.day);
-                  const dayPhoto = getPhotoForItineraryDay(day.location, day.title, day.day);
+                  const dayPhoto = getPhotoForItineraryDay(day.location, day.title);
                   const leg = DRIVE_LEGS[day.location];
 
                   return (
@@ -544,11 +544,17 @@ export const TourDetailClient: React.FC<TourDetailProps> = ({ tour, guides = [],
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {VEHICLE_OPTIONS.map((v, i) => (
                   <div key={i} className="bg-[#FAF6F0] rounded-2xl border border-[#E8DFD3] overflow-hidden p-4 space-y-3 flex flex-col justify-between">
-                    {/* TODO(owner): replace with real photos of your own vehicles (stock photos showed the wrong models). */}
-                    <div className="h-32 rounded-xl bg-white border border-[#E8DFD3] flex flex-col items-center justify-center text-[#EA580C]">
-                      <Car className="w-10 h-10" aria-hidden="true" />
-                      <span className="mt-1 text-[11px] font-semibold text-stone-500">{v.capacity}</span>
-                    </div>
+                    {/* Real photos of our own vehicles. TODO(owner): add a photo of the sedan. */}
+                    {v.photo ? (
+                      <div className="relative h-32 rounded-xl overflow-hidden">
+                        <Image src={v.photo} alt={clientPhotoAlt(v.photo, v.name)} fill sizes="(min-width: 640px) 240px, 100vw" className="object-cover" />
+                      </div>
+                    ) : (
+                      <div className="h-32 rounded-xl bg-white border border-[#E8DFD3] flex flex-col items-center justify-center text-[#EA580C]">
+                        <Car className="w-10 h-10" aria-hidden="true" />
+                        <span className="mt-1 text-[11px] font-semibold text-stone-500">{v.capacity}</span>
+                      </div>
+                    )}
                     <div>
                       <h4 className="font-bold text-stone-900 text-sm font-headline uppercase">{v.name}</h4>
                       <p className="text-[11px] text-[#EA580C] font-semibold mt-0.5">{v.capacity}</p>
