@@ -94,20 +94,20 @@ export default async function BlogPostPage({ params }: PageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF6F0] pb-20 font-montserrat">
+    <div className="min-h-screen bg-[#F5F9FD] pb-20 font-montserrat">
       <JsonLd data={jsonLd} />
 
       {/* Header */}
-      <div className="bg-[#141210] text-white px-4 sm:px-6 lg:px-8 py-12 border-b border-stone-800">
+      <div className="bg-[#EAF2FB] text-[#0F2A52] px-4 sm:px-6 lg:px-8 py-12 ">
         <div className="max-w-7xl mx-auto"><div className="max-w-3xl">
-          <nav aria-label="Breadcrumb" className="text-xs text-stone-400 mb-4">
-            <Link href="/" className="hover:text-white">Home</Link>
+          <nav aria-label="Breadcrumb" className="text-xs text-stone-600 mb-4">
+            <Link href="/" className="hover:text-[#1F4BA5]">Home</Link>
             <span className="mx-2">/</span>
-            <Link href="/blog" className="hover:text-white">Blog</Link>
+            <Link href="/blog" className="hover:text-[#1F4BA5]">Blog</Link>
           </nav>
-          <h1 className="font-headline text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">{post.title}</h1>
-          <p className="mt-4 text-stone-300 text-sm sm:text-base leading-relaxed">{post.excerpt}</p>
-          <p className="mt-4 text-xs text-stone-500">
+          <h1 className="font-headline text-3xl sm:text-4xl font-extrabold leading-tight">{post.title}</h1>
+          <p className="mt-4 text-[#24416B] text-sm sm:text-base leading-relaxed">{post.excerpt}</p>
+          <p className="mt-4 text-xs text-stone-600">
             By {SITE_NAME} · <time dateTime={post.datePublished}>{formatDate(post.datePublished)}</time> · {post.readMinutes} min read
           </p>
         </div></div>
@@ -115,17 +115,17 @@ export default async function BlogPostPage({ params }: PageProps) {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-10 items-start">
       <article className="min-w-0 max-w-3xl">
-        <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-2xl bg-stone-200">
+        <div className="relative mb-10 aspect-[16/9] overflow-hidden rounded-2xl bg-[#D6E5F6]">
           <Image src={post.heroImage} alt={post.heroAlt} fill priority sizes="(min-width: 768px) 768px, 100vw" className="object-cover" />
         </div>
 
         {/* Table of contents */}
-        <nav aria-label="In this guide" className="mb-10 rounded-2xl border border-[#E8DFD3] bg-white p-5">
-          <p className="font-headline text-sm font-bold uppercase text-[#1C1917]">In this guide</p>
+        <nav aria-label="In this guide" className="mb-10 rounded-2xl border border-[#DCE6F2] bg-white p-5">
+          <p className="font-headline text-sm font-bold text-[#0F2A52]">In this guide</p>
           <ol className="mt-3 list-decimal space-y-1 pl-5 text-sm text-stone-700">
             {post.sections.map((s) => (
               <li key={s.heading}>
-                <a href={`#${slugify(s.heading)}`} className="hover:text-[#C2410C] hover:underline">{s.heading}</a>
+                <a href={`#${slugify(s.heading)}`} className="hover:text-[#0F2A52] hover:underline">{s.heading}</a>
               </li>
             ))}
           </ol>
@@ -136,8 +136,8 @@ export default async function BlogPostPage({ params }: PageProps) {
             <div key={s.heading} className="space-y-10">
             {/* Early enquiry box: on mobile the sidebar form only appears after the whole article. */}
             {idx === 2 && (
-              <aside className="rounded-2xl border-2 border-[#EA580C]/30 bg-white p-5 sm:p-6">
-                <p className="font-headline text-base sm:text-lg font-extrabold text-[#1C1917]">
+              <aside className="rounded-2xl border-2 border-[#1F4BA5] bg-white p-5 sm:p-6">
+                <p className="font-headline text-base sm:text-lg font-extrabold text-[#0F2A52]">
                   Want this planned for you?
                 </p>
                 <p className="mt-1 text-sm text-stone-600">
@@ -149,14 +149,14 @@ export default async function BlogPostPage({ params }: PageProps) {
                     href={`https://wa.me/${PHONE_WHATSAPP}?text=${waText}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-5 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-xs sm:text-sm uppercase tracking-wider"
+                    className="px-5 py-2.5 rounded-full bg-[#CC4A0A] hover:bg-[#A93C06] text-white font-bold text-sm"
                   >
                     Free quote on WhatsApp
                   </a>
                   {relatedTours[0] && (
                     <Link
                       href={`/tours/${relatedTours[0].slug}`}
-                      className="px-5 py-2.5 rounded-xl border border-[#E8DFD3] hover:border-[#EA580C] text-[#1C1917] font-bold text-xs sm:text-sm uppercase tracking-wider"
+                      className="px-5 py-2.5 rounded-xl border border-[#DCE6F2] hover:border-[#1F4BA5] text-[#0F2A52] font-bold text-sm"
                     >
                       {relatedTours[0].seoTitle ?? relatedTours[0].title}
                     </Link>
@@ -165,7 +165,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               </aside>
             )}
             <section aria-labelledby={slugify(s.heading)}>
-              <h2 id={slugify(s.heading)} className="scroll-mt-24 font-headline text-xl sm:text-2xl font-extrabold text-[#1C1917] mb-3">
+              <h2 id={slugify(s.heading)} className="scroll-mt-24 font-headline text-xl sm:text-2xl font-extrabold text-[#0F2A52] mb-3">
                 {s.heading}
               </h2>
               <div className="space-y-4 text-[15px] sm:text-base">
@@ -192,9 +192,9 @@ export default async function BlogPostPage({ params }: PageProps) {
         <GuestPhotos photos={guestPhotos} />
 
         {/* CTA */}
-        <div className="mt-12 rounded-2xl bg-[#141210] p-6 sm:p-8 text-white">
-          <h2 className="font-headline text-xl sm:text-2xl font-extrabold uppercase">Plan your private India tour</h2>
-          <p className="mt-2 text-sm text-stone-300 leading-relaxed">
+        <div className="mt-12 rounded-2xl bg-[#0F2A52] p-6 sm:p-8 text-white">
+          <h2 className="font-headline text-xl sm:text-2xl font-extrabold">Plan your private India tour</h2>
+          <p className="mt-2 text-sm text-white/85 leading-relaxed">
             Tell us your dates, the places you want to see and how many are travelling. We reply with a day-by-day plan and a
             written quote. Prices depend on season, vehicle and hotels, so every trip is quoted individually.
           </p>
@@ -203,13 +203,13 @@ export default async function BlogPostPage({ params }: PageProps) {
               href={`https://wa.me/${PHONE_WHATSAPP}?text=${waText}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-sm uppercase tracking-wider transition-all"
+              className="px-6 py-3 rounded-full bg-[#CC4A0A] hover:bg-[#A93C06] text-white font-bold text-sm transition-all"
             >
               Get a Free Quote on WhatsApp
             </a>
             <Link
               href="/tours"
-              className="px-6 py-3 rounded-xl border border-stone-700 bg-stone-900 hover:bg-black text-white font-bold text-sm uppercase tracking-wider transition-all"
+              className="px-6 py-3 rounded-full border border-white/40 bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition-all"
             >
               Browse All Tours
             </Link>
@@ -219,13 +219,13 @@ export default async function BlogPostPage({ params }: PageProps) {
         {/* FAQs: plain HTML, always visible */}
         {post.faqs.length > 0 && (
           <section aria-labelledby="faq" className="mt-12">
-            <h2 id="faq" className="font-headline text-xl sm:text-2xl font-extrabold text-[#1C1917] mb-4">
+            <h2 id="faq" className="font-headline text-xl sm:text-2xl font-extrabold text-[#0F2A52] mb-4">
               Frequently asked questions
             </h2>
             <div className="space-y-4">
               {post.faqs.map((f) => (
-                <div key={f.q} className="rounded-xl border border-[#E8DFD3] bg-white p-5">
-                  <h3 className="font-bold text-[#1C1917] text-sm sm:text-base">{f.q}</h3>
+                <div key={f.q} className="rounded-xl border border-[#DCE6F2] bg-white p-5">
+                  <h3 className="font-bold text-[#0F2A52] text-sm sm:text-base">{f.q}</h3>
                   <p className="mt-2 text-sm text-stone-700 leading-relaxed">{f.a}</p>
                 </div>
               ))}
@@ -236,7 +236,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         {/* Related tours */}
         {relatedTours.length > 0 && (
           <section aria-labelledby="related-tours" className="mt-12">
-            <h2 id="related-tours" className="font-headline text-xl sm:text-2xl font-extrabold text-[#1C1917] mb-4">
+            <h2 id="related-tours" className="font-headline text-xl sm:text-2xl font-extrabold text-[#0F2A52] mb-4">
               Related tours
             </h2>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -244,10 +244,10 @@ export default async function BlogPostPage({ params }: PageProps) {
                 <li key={t.slug}>
                   <Link
                     href={`/tours/${t.slug}`}
-                    className="block h-full rounded-xl border border-[#E8DFD3] bg-white px-4 py-3 transition-colors hover:border-[#EA580C]"
+                    className="block h-full rounded-xl border border-[#DCE6F2] bg-white px-4 py-3 transition-colors hover:border-[#1F4BA5]"
                   >
-                    <span className="block font-semibold text-[#1C1917] text-sm">{t.title}</span>
-                    <span className="block text-xs text-stone-500">{t.durationLabel}</span>
+                    <span className="block font-semibold text-[#0F2A52] text-sm">{t.title}</span>
+                    <span className="block text-xs text-stone-600">{t.durationLabel}</span>
                   </Link>
                 </li>
               ))}
@@ -256,18 +256,18 @@ export default async function BlogPostPage({ params }: PageProps) {
         )}
 
         <p className="mt-10 text-sm text-stone-700">
-          More ideas: see all <Link href="/tours" className="font-semibold text-[#C2410C] underline">private tour packages</Link>,{' '}
-          <Link href="/destinations/rajasthan" className="font-semibold text-[#C2410C] underline">Rajasthan tour packages</Link> and{' '}
-          <Link href="/cabs" className="font-semibold text-[#C2410C] underline">outstation cabs with driver</Link>.
+          More ideas: see all <Link href="/tours" className="font-semibold text-[#1F4BA5] underline">private tour packages</Link>,{' '}
+          <Link href="/destinations/rajasthan" className="font-semibold text-[#1F4BA5] underline">Rajasthan tour packages</Link> and{' '}
+          <Link href="/cabs" className="font-semibold text-[#1F4BA5] underline">outstation cabs with driver</Link>.
         </p>
 
         {/* More posts */}
-        <section aria-labelledby="more-posts" className="mt-12 border-t border-[#E8DFD3] pt-10">
-          <h2 id="more-posts" className="font-headline text-xl font-extrabold text-[#1C1917] mb-4">More travel guides</h2>
+        <section aria-labelledby="more-posts" className="mt-12 border-t border-[#DCE6F2] pt-10">
+          <h2 id="more-posts" className="font-headline text-xl font-extrabold text-[#0F2A52] mb-4">More travel guides</h2>
           <ul className="space-y-3">
             {otherPosts.map((p) => (
               <li key={p.slug}>
-                <Link href={`/blog/${p.slug}`} className="text-sm font-semibold text-[#C2410C] hover:underline">
+                <Link href={`/blog/${p.slug}`} className="text-sm font-semibold text-[#1F4BA5] hover:underline">
                   {p.title}
                 </Link>
               </li>

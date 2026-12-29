@@ -14,9 +14,15 @@ import { SITE_URL, CONTENT_UPDATED as CONTENT_UPDATED_ISO } from '@/lib/constant
 const CONTENT_UPDATED = new Date(CONTENT_UPDATED_ISO);
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  // Pages edited after the last site-wide content update.
+  const updated: Record<string, string> = {
+    '/': '2026-12-29',
+    '/travel-agents': '2026-12-29',
+    '/offers/india-tour-package-from-usa': '2026-12-29',
+  };
   const page = (path: string): MetadataRoute.Sitemap[number] => ({
     url: `${SITE_URL}${path}`,
-    lastModified: CONTENT_UPDATED,
+    lastModified: updated[path] ? new Date(updated[path]) : CONTENT_UPDATED,
   });
 
   const staticPaths = [
@@ -35,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...staticPaths.map(page),
+    page('/travel-agents'),
     ...ALL_TOURS.map((tour) => page(`/tours/${tour.slug}`)),
     ...Object.values(DESTINATIONS).map((dest) => page(`/destinations/${dest.slug}`)),
     ...POPULAR_CAB_ROUTES.map((route) => page(`/cabs/${route.slug}`)),

@@ -1,33 +1,23 @@
 "use client";
 
-import { clientPhotoAlt } from '@/lib/data/clientPhotosData';
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import {
-  Car,
-  ShieldCheck,
-  MapPin,
-  ArrowRight,
-  CheckCircle2,
-  ChevronRight,
-  Users,
-  Luggage,
-  ChevronDown,
-  MessageSquare,
-} from "lucide-react";
-import { ALL_TOURS } from "@/lib/data/toursData";
+import { BadgeCheck, Car, ChevronDown, Droplets, Fuel, MessageCircle, PlaneLanding } from "lucide-react";
 import { CAB_FLEET } from "@/lib/data/cabsData";
 import { GLOBAL_FAQS } from "@/lib/data/faqsData";
-import { GallerySection } from "./GallerySection";
-import { ClientPhotoScroller } from "./ClientPhotoScroller";
+import { GuestPhotoWall } from "./GuestPhotoWall";
+import { MeetYourDriver } from "./MeetYourDriver";
+import { TourCarousel } from "./TourCarousel";
+import { TripPlanner } from "./TripPlanner";
+import { WhatsAppIcon } from "./WhatsAppIcon";
 import { useAppContext } from "./Providers";
 import { PHONE_WHATSAPP, TRIPADVISOR_URL } from "@/lib/constants";
 
 const REGION_CARDS = [
   {
     slug: "rajasthan",
-    title: "Rajasthan — The Land of Kings",
+    title: "Rajasthan: The Land of Kings",
     blurb: "Jaipur, Jodhpur, Jaisalmer, Udaipur & Ranthambore Tiger Reserve.",
     image:
       "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=800&q=80",
@@ -35,7 +25,7 @@ const REGION_CARDS = [
   },
   {
     slug: "himachal",
-    title: "Himachal — Abode of Snow",
+    title: "Himachal: Abode of Snow",
     blurb:
       "Shimla colonial promenades, Manali Solang snow adventures & Kasol Parvati Valley.",
     image:
@@ -44,7 +34,7 @@ const REGION_CARDS = [
   },
   {
     slug: "uttarakhand",
-    title: "Uttarakhand — Devbhoomi",
+    title: "Uttarakhand: Devbhoomi",
     blurb:
       "Divine Ganga Aarti at Haridwar & Rishikesh, yoga sanctuaries & misty Mussoorie hills.",
     image:
@@ -52,431 +42,184 @@ const REGION_CARDS = [
     tourCount: "3 Tours Available",
   },
 ];
+// Plain list, not an import of offersData, which would ship every country page's text to the browser.
+const COUNTRY_LINKS = [
+  { href: '/offers/india-tour-package-from-usa', label: 'India travel packages from the USA' },
+  { href: '/offers/india-tour-package-from-uk', label: 'India tours from the UK' },
+  { href: '/offers/india-tour-package-from-australia', label: 'India tours from Australia' },
+  { href: '/offers/india-tour-package-from-canada', label: 'India tours from Canada' },
+  { href: '/offers/india-tour-package-from-south-africa', label: 'India tours from South Africa' },
+];
+
 const HERO_IMAGE = 'https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1920&q=85';
-const HERO_VIDEO = '/assets/hero.mp4';
+const WHATSAPP_HREF = `https://wa.me/${PHONE_WHATSAPP}?text=${encodeURIComponent("Hello Satnam Voyages, I would like help planning a trip to India.")}`;
+
+/** Only things listed under "Included" on our tour pages. */
+const INCLUDED = [
+  { icon: Car, text: "Private air-conditioned car" },
+  { icon: BadgeCheck, text: "English-speaking driver" },
+  { icon: PlaneLanding, text: "Delhi airport pickup" },
+  { icon: Fuel, text: "Fuel, tolls and parking" },
+  { icon: Droplets, text: "Bottled water in the car" },
+  { icon: MessageCircle, text: "24/7 help on WhatsApp" },
+];
+
+const STEPS = [
+  { title: "Tell us your dates", text: "Use the trip planner or WhatsApp. It takes about a minute." },
+  { title: "Get your route and quote", text: "We write a day-by-day plan with every charge listed. Change anything you like." },
+  { title: "Pay a deposit to book", text: "20 to 25% confirms the trip. You pay the balance when you arrive in India." },
+];
+
+const VEHICLES = [
+  { name: "Toyota Innova Crysta", text: "For couples and families of up to 6, with room for bags.", image: "/client/client-new-1.jpeg", alt: "A guest couple with garlands beside their white Innova Crysta", position: "50% 62%" },
+  { name: "Tempo Traveller", text: "For groups of up to 12, with reclining leather seats.", image: "/client/client-new-6.jpeg", alt: "The Satnam Voyages Tempo Traveller parked on a forest road", position: "50% 65%" },
+];
+/** Everything except the two vehicles shown with photos above. */
+const OTHER_VEHICLES = CAB_FLEET.filter((v) => !/Innova|Tempo/.test(v.name));
+
 export const HomeClient: React.FC = () => {
   const { openInquiry } = useAppContext();
-  const [selectedTourCategory, setSelectedTourCategory] = useState<string>("All");
-  const [videoReady, setVideoReady] = useState(false);
-  const [videoErrored, setVideoErrored] = useState(false);
-  // The hero video is decorative. Only load it on tablet/desktop screens and
-  // never when the visitor has Data Saver on; the poster image stays the LCP element.
-  const [allowVideo, setAllowVideo] = useState(false);
-
-  useEffect(() => {
-    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    const saveData = connection?.saveData === true;
-    const wideScreen = window.matchMedia("(min-width: 768px)").matches;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setAllowVideo(wideScreen && !saveData && !reducedMotion);
-  }, []);
-
-  const filterCategories = [
-    "All",
-    "Golden Triangle",
-    "Rajasthan",
-    "Himachal",
-    "Uttarakhand",
-    "Same Day",
-  ];
-  const filteredTours = ALL_TOURS.filter((tour) => {
-    if (selectedTourCategory === "All") return true;
-    return tour.category === selectedTourCategory;
-  }).slice(0, 6);
 
   return (
-    <div className="min-h-screen bg-[#FAF6F0] pb-16">
-      {/* 1. HERO SECTION */}
-      <section className="relative min-h-[580px] lg:min-h-[680px] flex items-center justify-center bg-[#141210] text-white overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          {/* Poster image: always rendered first (SSR'd, crawlable, LCP-friendly),
-        fades out once the video has buffered enough to play smoothly. */}
-          <Image
-            src={HERO_IMAGE}
-            alt="Taj Mahal Agra Sunrise - Satnam Voyages Tour"
-            fill
-            priority
-            sizes="100vw"
-            className={`object-cover object-center transition-opacity duration-700 ${
-              videoReady && !videoErrored ? "opacity-0" : "opacity-75"
-            }`}
-          />
-
-          {allowVideo && !videoErrored && (
-            <video
-              className={`absolute inset-0 w-full h-full object-cover object-center transition-opacity duration-700 ${
-                videoReady ? "opacity-75" : "opacity-0"
-              }`}
-              src={HERO_VIDEO}
-              poster={HERO_IMAGE}
-              autoPlay
-              muted
-              loop
-              playsInline
-              preload="metadata"
-              aria-hidden="true"
-              onCanPlay={() => setVideoReady(true)}
-              onError={() => setVideoErrored(true)}
-            />
-          )}
-        </div>
-
-        <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-32 md:py-40 text-center">
-          <h1 className="font-headline text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white uppercase leading-tight drop-shadow-[0_8px_32px_rgba(0,0,0,0.9)] max-w-4xl mx-auto">
-            Private India Tours &amp; Golden Triangle Tour Packages
-          </h1>
-
-          <p className="mt-4 sm:mt-6 font-headline text-lg sm:text-2xl md:text-3xl font-bold text-white uppercase tracking-wide drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)] max-w-3xl mx-auto">
-            Delhi &bull; Agra &bull; Jaipur &bull; Rajasthan &mdash; with your own English-speaking chauffeur
-          </p>
-
-          <div className="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-4">
-            <button
-              onClick={() => openInquiry("Custom India Tour")}
-              id="hero-banner-btn"
-              className="px-8 py-4 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-2xl shadow-orange-600/50 hover:shadow-orange-600/70 transform hover:-translate-y-0.5 transition-all flex items-center justify-center space-x-2.5 font-headline border border-orange-400/30"
-            >
-              <span>Book Your Journey</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* GOLDEN TRIANGLE 4N/5D OFFER STRIP */}
-      <section aria-labelledby="gt-offer" className="bg-[#141210] text-white border-b border-stone-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-orange-400 block mb-1 font-headline">2027 Season Offer</span>
-            <h2 id="gt-offer" className="font-headline uppercase text-xl sm:text-2xl font-extrabold">
-              Golden Triangle Tour: 4 Nights / 5 Days
-            </h2>
-            <p className="text-sm text-stone-300 mt-1 max-w-2xl">
-              Delhi, Agra (Taj Mahal at sunrise) and Jaipur with your own car and English-speaking chauffeur, airport pickup to airport drop.
+    <div className="min-h-screen bg-white font-montserrat">
+      {/* HERO: the Taj in daylight, with the trip planner over its lower edge */}
+      <section className="relative bg-[#EAF2FB]">
+        <div className="relative h-[400px] sm:h-[430px] overflow-hidden">
+          <Image src={HERO_IMAGE} alt="The Taj Mahal in Agra under a clear sky" fill priority sizes="100vw" className="hero-settle object-cover object-[62%_38%] lg:object-[50%_36%] lg:!left-[22%] lg:!w-[78%]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-white via-white/70 to-transparent lg:bg-gradient-to-r lg:from-white lg:from-[24%] lg:via-white/75 lg:via-[42%] lg:to-transparent lg:to-[62%]" aria-hidden="true" />
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-12 lg:pt-14">
+            <h1 className="max-w-[24ch] text-[2rem] sm:text-[2.6rem] lg:text-5xl font-extrabold tracking-tight leading-[1.08] text-[#0F2A52]">
+              Private India tours and Golden Triangle packages
+            </h1>
+            <p className="mt-4 max-w-md text-base sm:text-lg text-[#24416B] font-medium leading-relaxed">
+              See Delhi, Agra, Jaipur and Rajasthan with your own car and English-speaking driver.
             </p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="h-12 px-6 rounded-full bg-[#128C4A] hover:bg-[#0E7440] text-white font-bold text-base inline-flex items-center gap-2 transition-colors">
+                <WhatsAppIcon className="w-5 h-5" /> Ask on WhatsApp
+              </a>
+              <a href={TRIPADVISOR_URL} target="_blank" rel="noopener noreferrer" className="hidden sm:inline text-base font-bold text-[#0F2A52] underline underline-offset-4 hover:text-[#1F4BA5]">
+                Read our Tripadvisor reviews
+              </a>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <Link
-              href="/offers/golden-triangle-4-nights-5-days"
-              className="px-6 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-xs uppercase tracking-wider font-headline"
-            >
-              See the Offer
-            </Link>
-            <Link
-              href="/blog"
-              className="px-6 py-3 rounded-xl border border-stone-600 hover:bg-stone-800 text-white font-bold text-xs uppercase tracking-wider font-headline"
-            >
-              2027 Travel Guides
-            </Link>
-          </div>
+        </div>
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 lg:max-[1419px]:pr-24 -mt-20 sm:-mt-12 pb-10">
+          <TripPlanner />
+          <ul aria-label="Included with every tour" className="mt-8 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-4 gap-y-4">
+            {INCLUDED.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex items-center gap-2.5 text-sm font-semibold text-[#0F2A52] leading-tight">
+                <Icon className="w-5 h-5 shrink-0 text-[#1F4BA5]" aria-hidden="true" /> {text}
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      {/* 2. REGIONAL DESTINATIONS GRID */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C] block mb-1">
-              Iconic Circuits &amp; Terrains
-            </span>
-            <h2 className="font-headline uppercase text-2xl sm:text-3xl font-extrabold text-[#1C1917]">
-              Explore India by Region
-            </h2>
-          </div>
-          <p className="text-sm text-[#57534E] max-w-md mt-2 md:mt-0 font-montserrat">
-            Handcrafted travel routes and dedicated outstation cab networks
-            connecting Delhi to North India&rsquo;s greatest treasures.
-          </p>
-        </div>
+      <TourCarousel />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {REGION_CARDS.map((r) => (
-            <Link
-              key={r.slug}
-              href={`/destinations/${r.slug}`}
-              className="group relative rounded-2xl overflow-hidden shadow-md cursor-pointer border border-[#E8DFD3] hover:shadow-xl transition-all block"
-            >
-              <div className="h-64 overflow-hidden relative">
-                <Image
-                  src={r.image}
-                  alt={`${r.title} - Satnam Voyages`}
-                  fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#141210]/95 via-[#141210]/40 to-transparent"></div>
-                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-[#EA580C] text-white text-xs font-bold shadow">
-                  {r.tourCount}
-                </span>
-              </div>
-              <div className="absolute bottom-0 inset-x-0 p-5 text-white">
-                <h3 className="font-headline uppercase text-lg font-bold group-hover:text-amber-300 transition-colors">
-                  {r.title}
-                </h3>
-                <p className="text-xs text-stone-300 mt-1 line-clamp-2 font-montserrat">
-                  {r.blurb}
-                </p>
-                <div className="mt-3 flex items-center text-amber-400 text-xs font-bold uppercase tracking-wider">
-                  <span>View Circuit &amp; Cabs</span>
-                  <ChevronRight className="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" />
-                </div>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <MeetYourDriver />
 
-      {/* 3. FEATURED TOUR PACKAGES GRID */}
-      <section className="py-16 bg-[#F5EFEB] border-t border-[#E8DFD3]">
+      {/* HOW BOOKING WORKS */}
+      <section aria-labelledby="how" className="bg-[#0F2A52] text-white py-14 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C] block mb-1">
-                Curated Private Itineraries
-              </span>
-              <h2 className="font-headline uppercase text-2xl sm:text-3xl font-extrabold text-[#1C1917]">
-                Featured Tour Packages
-              </h2>
-            </div>
-            <Link
-              href="/tours"
-              className="inline-flex items-center text-[#EA580C] hover:text-[#C2410C] font-bold text-xs uppercase tracking-wider mt-3 md:mt-0"
-            >
-              <span>View All {ALL_TOURS.length} India Tour Packages</span>
-              <ArrowRight className="w-4 h-4 ml-1.5" />
-            </Link>
-          </div>
-
-          {/* Filter Pills */}
-          <div className="flex items-center space-x-2 overflow-x-auto pb-4 mb-6 no-scrollbar">
-            {filterCategories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedTourCategory(cat)}
-                className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
-                  selectedTourCategory === cat
-                    ? "bg-[#EA580C] text-white shadow-md font-bold"
-                    : "bg-white text-[#57534E] hover:text-[#EA580C] hover:bg-stone-50 border border-[#E8DFD3]"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
-
-          {/* Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredTours.map((tour) => (
-              <div
-                key={tour.id}
-                id={`featured-tour-card-${tour.slug}`}
-                className="bg-white rounded-2xl overflow-hidden border border-[#E8DFD3] shadow-sm hover:shadow-xl hover:border-[#EA580C]/40 transition-all flex flex-col group"
-              >
-                <Link
-                  href={`/tours/${tour.slug}`}
-                  className="relative h-56 overflow-hidden block"
-                >
-                  <Image
-                    src={tour.primaryImage}
-                    alt={clientPhotoAlt(tour.primaryImage, tour.title)}
-                    fill
-                    sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#141210]/85 backdrop-blur text-white text-xs font-semibold">
-                    {tour.durationLabel}
-                  </div>
-                  <div className="absolute bottom-2 left-2 px-2.5 py-0.5 rounded bg-[#EA580C]/90 text-white text-[11px] font-bold uppercase tracking-wider">
-                    {tour.category}
-                  </div>
-                </Link>
-
-                <div className="p-5 flex-1 flex flex-col justify-between">
-                  <div>
-                    <Link href={`/tours/${tour.slug}`}>
-                      <h3 className="text-base font-bold text-[#1C1917] group-hover:text-[#EA580C] transition-colors leading-snug font-headline">
-                        {tour.title}
-                      </h3>
-                    </Link>
-                    <p className="text-xs text-[#78716C] mt-1 font-medium flex items-center">
-                      <MapPin className="w-3 h-3 text-[#EA580C] mr-1 shrink-0" />
-                      <span className="truncate">{tour.route}</span>
-                    </p>
-                    <p className="text-xs text-[#57534E] mt-2 line-clamp-2 font-montserrat">
-                      {tour.overview}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 pt-4 border-t border-stone-100 flex items-center justify-between">
-                    <div className="flex items-center space-x-2">
-                      <Link
-                        href={`/tours/${tour.slug}`}
-                        className="px-3.5 py-2 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-sm"
-                      >
-                        View Itinerary
-                      </Link>
-                    </div>
-                  </div>
+          <h2 id="how" className="text-3xl sm:text-4xl font-extrabold tracking-tight">How to book your trip</h2>
+          <ol className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-8">
+            {STEPS.map((s, i) => (
+              <li key={s.title} className="flex md:block gap-4">
+                <span className="grid place-items-center w-12 h-12 shrink-0 rounded-full bg-white text-[#0F2A52] text-xl font-extrabold">{i + 1}</span>
+                <div>
+                  <h3 className="md:mt-4 text-xl font-bold">{s.title}</h3>
+                  <p className="mt-1.5 text-base text-white/85 max-w-sm">{s.text}</p>
                 </div>
-              </div>
+              </li>
             ))}
-          </div>
-
-          <div className="text-center mt-10">
-            <Link
-              href="/tours"
-              className="px-8 py-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-orange-600/20 transition-all inline-flex items-center space-x-2"
-            >
-              <span>See All {ALL_TOURS.length} Private India Tour Packages</span>
-              <ArrowRight className="w-4 h-4 text-amber-200" />
-            </Link>
+          </ol>
+          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <a href="#plan" className="h-12 px-7 rounded-full bg-[#CC4A0A] hover:bg-[#A93C06] text-white font-bold text-base inline-flex items-center transition-colors">Plan my trip</a>
+            <Link href="/cancellation-policy" className="text-base font-semibold underline underline-offset-4 hover:text-[#FDBA74]">Read the cancellation policy</Link>
           </div>
         </div>
       </section>
 
-      {/* 4. VISUAL GALLERY SECTION */}
-      <GallerySection />
+      <GuestPhotoWall />
 
-      {/* 4b. CLIENT PHOTO SCROLLER */}
-      <ClientPhotoScroller />
-
-      {/* 5. CAB FLEET SECTION */}
-      <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C] block mb-1">
-              Sanitized Private Fleet
-            </span>
-            <h2 className="font-headline uppercase text-2xl sm:text-3xl font-extrabold text-[#1C1917]">
-              Outstation Cabs &amp; Chauffeur Hire
-            </h2>
-          </div>
-          <Link
-            href="/cabs"
-            className="inline-flex items-center text-[#EA580C] hover:text-[#C2410C] font-bold text-xs uppercase tracking-wider mt-2 md:mt-0"
-          >
-            <span>View Full Fleet &amp; Rates</span>
-            <ArrowRight className="w-4 h-4 ml-1.5" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {CAB_FLEET.slice(0, 3).map((vehicle) => (
-            <div
-              key={vehicle.id}
-              className="bg-white rounded-2xl border border-[#E8DFD3] overflow-hidden shadow-sm hover:shadow-xl hover:border-[#EA580C]/40 transition-all flex flex-col justify-between"
-            >
-              <div>
-                <div className="relative h-48 overflow-hidden bg-stone-100">
-                  {/* Fleet illustrations are SVGs, so next/image optimisation adds nothing here. */}
-                  <img
-                    src={vehicle.image}
-                    alt={`${vehicle.name} (${vehicle.models})`}
-                    width={640}
-                    height={384}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-[#141210]/85 backdrop-blur text-amber-300 text-xs font-bold uppercase tracking-wider">
-                    {vehicle.category}
-                  </div>
-                </div>
-
-                <div className="p-5">
-                  <h3 className="text-base font-bold text-[#1C1917] font-headline uppercase">
-                    {vehicle.name}
-                  </h3>
-                  <p className="text-xs text-[#78716C] font-medium mb-3">
-                    {vehicle.models}
-                  </p>
-
-                  <div className="flex items-center space-x-4 text-xs text-[#57534E] mb-4 pb-3 border-b border-stone-100 font-montserrat">
-                    <span className="flex items-center">
-                      <Users className="w-4 h-4 text-[#EA580C] mr-1.5" />{" "}
-                      {vehicle.seats} Pax
-                    </span>
-                    <span className="flex items-center">
-                      <Luggage className="w-4 h-4 text-[#EA580C] mr-1.5" />{" "}
-                      {vehicle.luggageCount} Bags
-                    </span>
-                    <span className="flex items-center">
-                      <ShieldCheck className="w-4 h-4 text-[#EA580C] mr-1.5" />{" "}
-                      Sanitized
-                    </span>
-                  </div>
-
-                  <ul className="space-y-1.5 text-xs text-[#57534E] font-montserrat">
-                    {vehicle.features.slice(0, 3).map((f, i) => (
-                      <li key={i} className="flex items-start">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#EA580C] mr-1.5 shrink-0 mt-0.5" />
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="p-5 pt-0">
-                <button
-                  onClick={() =>
-                    openInquiry(`Outstation Cab - ${vehicle.name}`)
-                  }
-                  className="w-full py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-colors flex items-center justify-center space-x-1.5"
-                >
-                  <Car className="w-4 h-4" />
-                  <span>Book on WhatsApp</span>
-                </button>
-              </div>
-            </div>
+      {/* REGIONS */}
+      <section aria-labelledby="regions" className="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <h2 id="regions" className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F2A52]">Explore India by region</h2>
+        <div className="mt-7 grid grid-cols-1 md:grid-cols-3 gap-5">
+          {REGION_CARDS.map((r) => (
+            <Link key={r.slug} href={`/destinations/${r.slug}`} className="group relative block h-72 rounded-3xl overflow-hidden bg-[#D6E5F6]">
+              <Image src={r.image} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span className="absolute inset-0 bg-gradient-to-t from-[#0A1E3D]/95 via-[#0A1E3D]/30 to-transparent" />
+              <span className="absolute inset-x-5 bottom-5 text-white">
+                <span className="block text-xl font-bold">{r.title}</span>
+                <span className="block mt-1 text-sm text-white/90">{r.blurb}</span>
+              </span>
+            </Link>
           ))}
         </div>
+
+        <h2 className="mt-12 text-xl font-extrabold text-[#0F2A52]">Where are you travelling from?</h2>
+        <ul className="mt-3 flex flex-wrap gap-2 text-sm">
+          {COUNTRY_LINKS.map((c) => (
+            <li key={c.href}>
+              <Link href={c.href} className="inline-block px-5 py-3 rounded-full bg-[#EAF2FB] hover:bg-[#D6E5F6] font-bold text-[#0F2A52] transition-colors">{c.label}</Link>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6 text-base text-stone-700">
+          Coming for a festival? See our{' '}
+          <Link href="/offers/holi-festival-tour-2027" className="font-bold text-[#1F4BA5] underline underline-offset-4">Holi 2027 tour</Link>, the{' '}
+          <Link href="/offers/golden-triangle-4-nights-5-days" className="font-bold text-[#1F4BA5] underline underline-offset-4">5-day Golden Triangle offer</Link>{' '}
+          or our <Link href="/blog" className="font-bold text-[#1F4BA5] underline underline-offset-4">India travel guides</Link>.
+        </p>
       </section>
 
-      {/* 6. REAL TRAVELLERS (links to genuine client photos instead of testimonials) */}
-      <section className="py-14 bg-[#141210] text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <span className="text-xs font-bold uppercase tracking-wider text-amber-400 block mb-1">
-            Real Travellers, Real Journeys
-          </span>
-          <h2 className="font-headline uppercase text-2xl sm:text-3xl font-extrabold text-white">
-            See Our Travellers on the Road
-          </h2>
-          <p className="text-stone-300 text-sm mt-2 font-montserrat max-w-2xl mx-auto">
-            Photos shared by guests who have travelled with Satnam Voyages, from the Taj Mahal
-            to Rajasthan&rsquo;s forts and the Himalayan hill stations.
-          </p>
-          <Link
-            href="/gallery"
-            className="mt-6 inline-flex items-center px-7 py-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-xs uppercase tracking-wider shadow-lg transition-all"
-          >
-            <span>See Our Travellers</span>
-            <ArrowRight className="w-4 h-4 ml-2" />
-          </Link>
-          <a
-            href={TRIPADVISOR_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 sm:ml-3 inline-flex items-center px-7 py-3.5 rounded-xl border border-stone-600 hover:border-amber-400 text-white font-bold text-xs uppercase tracking-wider transition-all"
-          >
-            <span>Read Our Tripadvisor Reviews</span>
-            <ArrowRight className="w-4 h-4 ml-2" />
-          </a>
+      {/* VEHICLES: our own photos where we have them */}
+      <section aria-labelledby="vehicles" className="bg-[#EAF2FB] py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 id="vehicles" className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F2A52]">Choose your vehicle</h2>
+          <div className="mt-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {VEHICLES.map((v) => (
+              <div key={v.name} className="rounded-3xl bg-white overflow-hidden flex flex-col">
+                <div className="relative h-60">
+                  <Image src={v.image} alt={v.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover" style={{ objectPosition: v.position }} />
+                </div>
+                <div className="p-5 flex-1 flex flex-col">
+                  <h3 className="text-xl font-bold text-[#0F2A52]">{v.name}</h3>
+                  <p className="mt-1 mb-5 text-base text-stone-600">{v.text}</p>
+                  <button type="button" onClick={() => openInquiry(`Private vehicle: ${v.name}`)} className="mt-auto h-11 rounded-full bg-[#CC4A0A] hover:bg-[#A93C06] text-white text-sm font-bold transition-colors">
+                    Get a quote
+                  </button>
+                </div>
+              </div>
+            ))}
+            <div className="rounded-3xl bg-white p-6 flex flex-col md:col-span-2 lg:col-span-1">
+              <h3 className="text-xl font-bold text-[#0F2A52]">Other sizes</h3>
+              <ul className="mt-3 mb-5 divide-y divide-[#DCE6F2] text-base">
+                {OTHER_VEHICLES.map((v) => (
+                  <li key={v.name} className="py-3.5">
+                    <span className="block font-bold text-[#0F2A52]">{v.name}</span>
+                    <span className="block text-sm text-stone-600 mt-0.5">Up to {v.seats} seats. {v.models}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link href="/cabs" className="mt-auto h-11 grid place-items-center rounded-full border border-[#1F4BA5] text-[#1F4BA5] hover:bg-[#EAF2FB] text-sm font-bold transition-colors">See all vehicles</Link>
+            </div>
+          </div>
         </div>
       </section>
 
+      <div className="pt-14 sm:pt-20">
       {/* 7. AEO FAQ SECTION (VOICE SEARCH / ANSWER ENGINE OPTIMIZED) */}
-      <section className="py-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="pb-14 sm:pb-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C] block mb-1">
-            Answers for Travellers
-          </span>
-          <h2 className="font-headline uppercase text-2xl sm:text-3xl font-extrabold text-[#1C1917]">
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F2A52]">
             Frequently Asked Questions
           </h2>
-          <p className="text-xs sm:text-sm text-[#57534E] mt-2 font-montserrat">
-            Straight answers about private chauffeur
-            travel, pricing, permits, and tour arrangements in India.
+          <p className="text-base text-stone-600 mt-2 font-montserrat">
+            About drivers, prices, payment and the best time to come.
           </p>
         </div>
 
@@ -485,13 +228,13 @@ export const HomeClient: React.FC = () => {
             <details
               key={faq.id}
               open={idx === 0}
-              className="group rounded-xl border border-[#E8DFD3] bg-white overflow-hidden shadow-sm"
+              className="group rounded-xl border border-[#DCE6F2] bg-white overflow-hidden shadow-sm"
             >
-              <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer w-full text-left px-5 py-4 flex items-center justify-between font-bold text-[#1C1917] text-sm sm:text-base hover:text-[#EA580C] transition-colors">
-                <h3 className="font-headline text-sm uppercase">{faq.question}</h3>
-                <ChevronDown className="w-5 h-5 text-[#EA580C] shrink-0 ml-3 transition-transform group-open:rotate-180" />
+              <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer w-full text-left px-5 py-4 flex items-center justify-between font-bold text-[#0F2A52] text-sm sm:text-base hover:text-[#1F4BA5] transition-colors">
+                <h3 className="text-base">{faq.question}</h3>
+                <ChevronDown className="w-5 h-5 text-[#1F4BA5] shrink-0 ml-3 transition-transform group-open:rotate-180" />
               </summary>
-              <div className="px-5 pb-5 text-xs sm:text-sm text-[#57534E] leading-relaxed border-t border-[#E8DFD3]/60 pt-3 font-montserrat">
+              <div className="px-5 pb-5 text-base text-stone-600 leading-relaxed border-t border-[#DCE6F2]/60 pt-3 font-montserrat">
                 <p>{faq.answer}</p>
               </div>
             </details>
@@ -499,31 +242,19 @@ export const HomeClient: React.FC = () => {
         </div>
       </section>
 
-      {/* Bottom CTA Banner */}
-      <section className="bg-gradient-to-r from-[#EA580C] via-[#E05A1B] to-[#C2410C] py-14 text-white shadow-xl">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h3 className="font-headline uppercase text-2xl sm:text-4xl font-extrabold mb-2 text-white tracking-tight">
-            Ready to Experience the Wonders of India?
-          </h3>
-          <p className="text-orange-100 font-medium text-sm sm:text-base max-w-xl mx-auto mb-8 font-montserrat">
-            Get an instant custom itinerary quote with your preferred vehicle
-            and budget within minutes.
-          </p>
-          <div className="flex flex-wrap justify-center gap-3">
-            <button
-              onClick={() => openInquiry()}
-              className="px-7 py-3.5 rounded-xl bg-white hover:bg-stone-50 text-[#EA580C] font-bold text-xs uppercase tracking-wider shadow-lg transition-all"
-            >
-              Request Custom Itinerary Quote
-            </button>
-            <a
-              href={`https://wa.me/${PHONE_WHATSAPP}?text=Hello%20Satnam%20Voyages%2C%20I%20would%20like%20to%20speak%20with%20a%20tour%20consultant.`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-7 py-3.5 rounded-xl bg-[#141210] hover:bg-black text-white font-bold text-xs uppercase tracking-wider shadow-lg transition-all flex items-center border border-white/20"
-            >
-              <MessageSquare className="w-4 h-4 mr-2 text-emerald-400" />
-              Chat on WhatsApp
+      </div>
+
+      {/* LAST CHANCE TO ASK */}
+      <section className="relative overflow-hidden bg-[#0A1E3D] text-white">
+        <Image src="https://images.unsplash.com/photo-1592635196078-9fdc757f27f4?auto=format&fit=crop&w=1600&q=75" alt="" fill sizes="100vw" className="object-cover object-[50%_35%]" />
+        <div className="absolute inset-0 bg-[#0A1E3D]/70" />
+        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center">
+          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight">When are you coming to India?</h2>
+          <p className="mt-4 text-lg text-white/90">Tell us your dates and we will send a route and a free quote.</p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <button type="button" onClick={() => openInquiry()} className="h-12 px-7 rounded-full bg-[#CC4A0A] hover:bg-[#A93C06] font-bold text-base transition-colors">Get my free quote</button>
+            <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="h-12 px-7 rounded-full bg-white hover:bg-[#EAF2FB] text-[#0F2A52] font-bold text-base inline-flex items-center gap-2 transition-colors">
+              <WhatsAppIcon className="w-5 h-5 text-[#128C4A]" /> Ask on WhatsApp
             </a>
           </div>
         </div>

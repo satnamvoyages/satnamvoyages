@@ -45,8 +45,8 @@ const MEALS = ['Breakfast only', 'Breakfast + dinner', 'All meals', 'Vegetarian'
 const LANGUAGES = ['English', 'French', 'German', 'Spanish', 'Italian', 'Portuguese', 'Russian', 'Japanese', 'Chinese (Mandarin)', 'Other'];
 
 const field =
-  'w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E8DFD3] text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white';
-const lbl = 'block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1.5';
+  'w-full px-3.5 py-2.5 rounded-xl bg-[#F5F9FD] border border-[#DCE6F2] text-[#0F2A52] text-sm focus:outline-none focus:ring-2 focus:ring-[#1F4BA5] focus:bg-white';
+const lbl = 'block text-xs font-bold text-stone-700 mb-1.5';
 
 export const CustomTripForm: React.FC<{ packageTitle: string; source: string; defaultCountry?: string; phoneExample?: string }> = ({
   packageTitle,
@@ -165,19 +165,19 @@ export const CustomTripForm: React.FC<{ packageTitle: string; source: string; de
 
   if (status === 'done') {
     return (
-      <div className="bg-white rounded-2xl border border-[#E8DFD3] p-6 sm:p-8 text-center space-y-4">
+      <div className="bg-white rounded-2xl border border-[#DCE6F2] p-6 sm:p-8 text-center space-y-4">
         {sent && <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />}
-        <h3 className="font-headline text-xl font-extrabold uppercase text-[#1C1917]">
+        <h3 className="font-headline text-xl font-extrabold text-[#0F2A52]">
           {sent ? `Thank you, ${f.name}!` : 'One more step'}
         </h3>
         {sent ? (
           <p className="text-sm text-stone-600" role="status">
-            Your request <strong className="text-[#EA580C] font-mono">#{ref}</strong> has reached our team. We&apos;ll reply with a
+            Your request <strong className="text-[#1F4BA5] font-mono">#{ref}</strong> has reached our team. We&apos;ll reply with a
             written quote and itinerary. For a faster reply, send it on WhatsApp too.
           </p>
         ) : (
           <p className="text-sm text-stone-600" role="status">
-            Your request <strong className="text-[#EA580C] font-mono">#{ref}</strong> could not be sent from the website. Please
+            Your request <strong className="text-[#1F4BA5] font-mono">#{ref}</strong> could not be sent from the website. Please
             send it to us on WhatsApp so we don&apos;t miss it.
           </p>
         )}
@@ -185,7 +185,7 @@ export const CustomTripForm: React.FC<{ packageTitle: string; source: string; de
           href={`https://wa.me/${PHONE_WHATSAPP}?text=${waText()}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center px-6 py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebd5a] text-white font-bold text-xs uppercase tracking-wider"
+          className="inline-flex items-center px-6 py-3 rounded-full bg-[#128C4A] hover:bg-[#0E7440] text-white font-bold text-sm"
         >
           <MessageSquare className="w-4 h-4 mr-2" /> Send on WhatsApp
         </a>
@@ -194,7 +194,7 @@ export const CustomTripForm: React.FC<{ packageTitle: string; source: string; de
   }
 
   return (
-    <form onSubmit={submit} className="bg-white rounded-2xl border border-[#E8DFD3] shadow-sm p-5 sm:p-8 space-y-6 font-montserrat">
+    <form onSubmit={submit} className="bg-white rounded-2xl border border-[#DCE6F2] p-5 sm:p-8 space-y-6 font-montserrat">
       {/* Services */}
       <fieldset>
         <legend className={lbl}>What would you like us to arrange?</legend>
@@ -203,11 +203,11 @@ export const CustomTripForm: React.FC<{ packageTitle: string; source: string; de
             <label
               key={key}
               className={`flex items-center gap-2.5 p-3 rounded-xl border cursor-pointer text-sm transition-colors ${
-                services[key] ? 'border-[#EA580C] bg-orange-50 text-[#1C1917] font-semibold' : 'border-[#E8DFD3] text-stone-700 hover:bg-[#FAF6F0]'
-              }`}
+ services[key] ? 'border-[#1F4BA5] bg-[#EAF2FB] text-[#0F2A52] font-semibold' : 'border-[#DCE6F2] text-stone-700 hover:bg-[#F5F9FD]'
+ }`}
             >
-              <input type="checkbox" checked={services[key]} onChange={() => toggle(key)} className="accent-[#EA580C] w-4 h-4" />
-              <Icon className="w-4 h-4 text-[#EA580C] shrink-0" aria-hidden="true" />
+              <input type="checkbox" checked={services[key]} onChange={() => toggle(key)} className="accent-[#1F4BA5] w-4 h-4" />
+              <Icon className="w-4 h-4 text-[#1F4BA5] shrink-0" aria-hidden="true" />
               {label}
             </label>
           ))}
@@ -218,8 +218,8 @@ export const CustomTripForm: React.FC<{ packageTitle: string; source: string; de
       {(services.arrival || services.departure) && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {services.arrival && (
-            <div className="p-4 rounded-xl bg-[#FAF6F0] border border-[#E8DFD3] space-y-3">
-              <p className="text-xs font-bold uppercase text-[#EA580C] flex items-center"><PlaneLanding className="w-4 h-4 mr-1.5" /> Arrival</p>
+            <div className="p-4 rounded-xl bg-[#F5F9FD] border border-[#DCE6F2] space-y-3">
+              <p className="text-xs font-bold text-[#1F4BA5] flex items-center"><PlaneLanding className="w-4 h-4 mr-1.5" /> Arrival</p>
               <div className="grid grid-cols-2 gap-3">
                 <div><label className={lbl} htmlFor="ctf-ad">Date</label><input id="ctf-ad" type="date" value={f.arrivalDate} onChange={set('arrivalDate')} className={field} /></div>
                 <div><label className={lbl} htmlFor="ctf-af">Flight no.</label><input id="ctf-af" value={f.arrivalFlight} onChange={set('arrivalFlight')} placeholder="e.g. BA143" className={field} /></div>
@@ -228,8 +228,8 @@ export const CustomTripForm: React.FC<{ packageTitle: string; source: string; de
             </div>
           )}
           {services.departure && (
-            <div className="p-4 rounded-xl bg-[#FAF6F0] border border-[#E8DFD3] space-y-3">
-              <p className="text-xs font-bold uppercase text-[#EA580C] flex items-center"><PlaneTakeoff className="w-4 h-4 mr-1.5" /> Departure</p>
+            <div className="p-4 rounded-xl bg-[#F5F9FD] border border-[#DCE6F2] space-y-3">
+              <p className="text-xs font-bold text-[#1F4BA5] flex items-center"><PlaneTakeoff className="w-4 h-4 mr-1.5" /> Departure</p>
               <div className="grid grid-cols-2 gap-3">
                 <div><label className={lbl} htmlFor="ctf-dd">Date</label><input id="ctf-dd" type="date" value={f.departureDate} onChange={set('departureDate')} className={field} /></div>
                 <div><label className={lbl} htmlFor="ctf-df">Flight no.</label><input id="ctf-df" value={f.departureFlight} onChange={set('departureFlight')} placeholder="e.g. AI101" className={field} /></div>
@@ -272,11 +272,11 @@ export const CustomTripForm: React.FC<{ packageTitle: string; source: string; de
 
       {error && <p className="text-sm text-rose-600" role="alert">{error}</p>}
       <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
-        <p className="text-xs text-stone-500">Free, no-obligation quote. We confirm every service and price in writing before you pay anything.</p>
+        <p className="text-xs text-stone-600">Free, no-obligation quote. We confirm every service and price in writing before you pay anything.</p>
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="px-8 py-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] disabled:bg-orange-400 text-white font-bold text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 font-headline"
+          className="px-8 py-3.5 rounded-full bg-[#CC4A0A] hover:bg-[#A93C06] disabled:opacity-60 text-white font-bold text-sm flex items-center justify-center gap-2 font-headline"
         >
           {status === 'sending' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
           {status === 'sending' ? 'Sending…' : 'Get My Free Quote'}

@@ -833,8 +833,8 @@ export const TourDetailClient: React.FC<TourDetailProps> = ({ tour, guides = [],
         </div>
       )}
 
-      {/* Sticky Mobile Bottom CTA Bar */}
-      <div className="lg:hidden fixed bottom-14 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E8DFD3] px-4 py-2.5 shadow-lg flex items-center justify-between font-montserrat">
+      {/* Tablet booking bar. Phones use the site-wide bottom bar, which jumps to this form. */}
+      <div className="hidden md:flex lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E8DFD3] px-4 py-2.5 shadow-lg items-center justify-between font-montserrat">
         <div>
           <span className="text-[10px] text-stone-400 uppercase font-bold block font-headline">Private tour</span>
           <span className="text-base font-extrabold text-[#1C1917] font-headline">Free Quote</span>

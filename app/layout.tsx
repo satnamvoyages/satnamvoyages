@@ -199,7 +199,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <style dangerouslySetInnerHTML={{ __html: fontClassOverrides }} />
       </head>
       <body
-        className="bg-[#FAF6F0] text-[#1C1917] antialiased selection:bg-[#EA580C] selection:text-white font-montserrat"
+        className="bg-[#F5F9FD] text-[#0F2A52] antialiased selection:bg-[#CC4A0A] selection:text-white font-montserrat"
       >
         {/* Google Tag Manager */}
         <Script id="gtm-init" strategy="afterInteractive">

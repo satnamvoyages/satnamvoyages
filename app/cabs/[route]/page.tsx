@@ -100,24 +100,24 @@ export default async function CabRoutePage({ params }: PageProps) {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF6F0] pb-20 font-montserrat">
+    <div className="min-h-screen bg-[#F5F9FD] pb-20 font-montserrat">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Header */}
-      <div className="bg-[#141210] text-white py-12 px-4 sm:px-6 lg:px-8 border-b border-stone-800">
+      <div className="bg-[#EAF2FB] text-[#0F2A52] py-12 px-4 sm:px-6 lg:px-8 ">
         <div className="max-w-5xl mx-auto">
-          <nav aria-label="Breadcrumb" className="text-xs text-stone-400 mb-4">
-            <Link href="/" className="hover:text-white">Home</Link>
+          <nav aria-label="Breadcrumb" className="text-xs text-stone-600 mb-4">
+            <Link href="/" className="hover:text-[#1F4BA5]">Home</Link>
             <span className="mx-2">/</span>
-            <Link href="/cabs" className="hover:text-white">Outstation Cabs</Link>
+            <Link href="/cabs" className="hover:text-[#1F4BA5]">Outstation Cabs</Link>
             <span className="mx-2">/</span>
-            <span className="text-stone-200">{name}</span>
+            <span className="text-[#24416B]">{name}</span>
           </nav>
-          <h1 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight uppercase">{name}</h1>
-          <p className="mt-3 text-stone-300 text-sm sm:text-base">
+          <h1 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-extrabold">{name}</h1>
+          <p className="mt-3 text-[#24416B] text-sm sm:text-base">
             {r.distanceKm} km · about {r.driveTime} · via {r.highway}
           </p>
-          <p className="mt-2 text-lg font-bold text-orange-400 font-headline">
+          <p className="mt-2 text-lg font-bold text-[#1F4BA5] font-headline">
             One-way, round trip or multi-day hire. Message us for today&apos;s fare.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
@@ -125,13 +125,13 @@ export default async function CabRoutePage({ params }: PageProps) {
               href={`https://wa.me/${PHONE_WHATSAPP}?text=${waText}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-sm uppercase tracking-wider shadow-lg transition-all"
+              className="px-6 py-3 rounded-full bg-[#CC4A0A] hover:bg-[#A93C06] text-white font-bold text-sm transition-all"
             >
               Book on WhatsApp
             </a>
             <a
               href={`tel:${PHONE_TEL}`}
-              className="px-6 py-3 rounded-xl bg-stone-900 hover:bg-black text-white font-bold text-sm uppercase tracking-wider border border-stone-700 transition-all"
+              className="px-6 py-3 rounded-full bg-white hover:bg-[#EAF2FB] text-[#1F4BA5] font-bold text-sm transition-all border border-[#1F4BA5]"
             >
               Call {PHONE_DISPLAY}
             </a>
@@ -142,12 +142,12 @@ export default async function CabRoutePage({ params }: PageProps) {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
         {/* Vehicle options (no fixed fares: quoted per trip) */}
         <section aria-labelledby="vehicles">
-          <h2 id="vehicles" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-4">
+          <h2 id="vehicles" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-4">
             Vehicles for {r.from} to {r.to}
           </h2>
-          <div className="overflow-x-auto bg-white rounded-2xl border border-[#E8DFD3]">
+          <div className="overflow-x-auto bg-white rounded-2xl border border-[#DCE6F2]">
             <table className="w-full text-sm text-left">
-              <thead className="bg-stone-50 text-stone-600 text-xs uppercase">
+              <thead className="bg-[#F5F9FD] text-stone-600 text-xs">
                 <tr>
                   <th scope="col" className="px-4 py-3">Vehicle</th>
                   <th scope="col" className="px-4 py-3">Seats</th>
@@ -156,10 +156,10 @@ export default async function CabRoutePage({ params }: PageProps) {
               </thead>
               <tbody>
                 {vehicles.map((v) => (
-                  <tr key={v.label} className="border-t border-stone-100">
-                    <th scope="row" className="px-4 py-3 font-semibold text-[#1C1917]">
+                  <tr key={v.label} className="border-t border-[#DCE6F2]">
+                    <th scope="row" className="px-4 py-3 font-semibold text-[#0F2A52]">
                       {v.label}
-                      {v.vehicle && <span className="block text-xs font-normal text-stone-500">{v.vehicle.models}</span>}
+                      {v.vehicle && <span className="block text-xs font-normal text-stone-600">{v.vehicle.models}</span>}
                     </th>
                     <td className="px-4 py-3">{v.vehicle?.seats ?? '—'}</td>
                     <td className="px-4 py-3">{v.vehicle ? `${v.vehicle.luggageCount} bags` : '—'}</td>
@@ -177,7 +177,7 @@ export default async function CabRoutePage({ params }: PageProps) {
             href={`https://wa.me/${PHONE_WHATSAPP}?text=${waText}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-block px-6 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-sm uppercase tracking-wider transition-all"
+            className="mt-4 inline-block px-6 py-3 rounded-full bg-[#CC4A0A] hover:bg-[#A93C06] text-white font-bold text-sm transition-all"
           >
             Get Today&apos;s Fare on WhatsApp
           </a>
@@ -185,28 +185,28 @@ export default async function CabRoutePage({ params }: PageProps) {
 
         {/* Route */}
         <section aria-labelledby="route">
-          <h2 id="route" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-3">The Route</h2>
+          <h2 id="route" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-3">The Route</h2>
           <p className="text-sm sm:text-base text-stone-700 leading-relaxed">{r.description}</p>
-          <h3 className="mt-6 font-headline text-lg font-bold text-[#1C1917] uppercase">Tolls, taxes &amp; permits</h3>
+          <h3 className="mt-6 font-headline text-lg font-bold text-[#0F2A52]">Tolls, taxes &amp; permits</h3>
           <p className="text-sm sm:text-base text-stone-700 leading-relaxed">{r.tollsNote}</p>
-          <h3 className="mt-6 font-headline text-lg font-bold text-[#1C1917] uppercase">Best time to travel</h3>
+          <h3 className="mt-6 font-headline text-lg font-bold text-[#0F2A52]">Best time to travel</h3>
           <p className="text-sm sm:text-base text-stone-700 leading-relaxed">{r.bestTime}</p>
         </section>
 
         {/* Attractions */}
         <section aria-labelledby="see">
-          <h2 id="see" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-3">
+          <h2 id="see" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-3">
             What to see in and around {r.to}
           </h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-stone-700">
             {r.attractions.map((a) => (
-              <li key={a} className="bg-white border border-[#E8DFD3] rounded-xl px-4 py-2">{a}</li>
+              <li key={a} className="bg-white border border-[#DCE6F2] rounded-xl px-4 py-2">{a}</li>
             ))}
           </ul>
           {relatedTour && (
             <p className="mt-4 text-sm text-stone-700">
               Want a planned itinerary with hotels and guides instead of a point-to-point drop? See our{' '}
-              <Link href={`/tours/${relatedTour.slug}`} className="font-semibold underline text-[#C2410C]">
+              <Link href={`/tours/${relatedTour.slug}`} className="font-semibold underline text-[#1F4BA5]">
                 {relatedTour.title}
               </Link>
               .
@@ -227,13 +227,13 @@ export default async function CabRoutePage({ params }: PageProps) {
 
         {/* FAQs — rendered in HTML, not click-to-reveal */}
         <section aria-labelledby="faq">
-          <h2 id="faq" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-4">
+          <h2 id="faq" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-4">
             {r.from} to {r.to} Taxi: Common Questions
           </h2>
           <div className="space-y-4">
             {r.faqs.map((f) => (
-              <div key={f.q} className="bg-white border border-[#E8DFD3] rounded-xl p-5">
-                <h3 className="font-bold text-[#1C1917] text-sm sm:text-base">{f.q}</h3>
+              <div key={f.q} className="bg-white border border-[#DCE6F2] rounded-xl p-5">
+                <h3 className="font-bold text-[#0F2A52] text-sm sm:text-base">{f.q}</h3>
                 <p className="mt-2 text-sm text-stone-700 leading-relaxed">{f.a}</p>
               </div>
             ))}
@@ -242,16 +242,16 @@ export default async function CabRoutePage({ params }: PageProps) {
 
         {/* Other routes */}
         <section aria-labelledby="more">
-          <h2 id="more" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-4">Other Popular Routes</h2>
+          <h2 id="more" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-4">Other Popular Routes</h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {otherRoutes.map((o) => (
               <li key={o.slug}>
                 <Link
                   href={`/cabs/${o.slug}`}
-                  className="block bg-white border border-[#E8DFD3] rounded-xl px-4 py-3 hover:border-[#EA580C] transition-colors"
+                  className="block bg-white border border-[#DCE6F2] rounded-xl px-4 py-3 hover:border-[#1F4BA5] transition-colors"
                 >
-                  <span className="block font-semibold text-[#1C1917] text-sm">{routeName(o)}</span>
-                  <span className="block text-xs text-stone-500">
+                  <span className="block font-semibold text-[#0F2A52] text-sm">{routeName(o)}</span>
+                  <span className="block text-xs text-stone-600">
                     {o.distanceKm} km · about {o.driveTime.split(' (')[0]}
                   </span>
                 </Link>

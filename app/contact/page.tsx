@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { InfoPage, JsonLd, breadcrumbJsonLd } from '../_components/InfoPage';
 import { SimpleEnquiryForm } from '@/components/SimpleEnquiryForm';
 import {
@@ -109,7 +110,7 @@ export default function ContactPage() {
             </div>
           </section>
 
-          <section className="rounded-2xl overflow-hidden border border-[#E8DFD3] bg-white min-h-[360px]">
+          <section className="rounded-2xl overflow-hidden border border-[#DCE6F2] bg-white min-h-[360px]">
             <iframe
               title={`Map of ${fullAddress}`}
               src="https://www.google.com/maps?q=Shakti+Vihar,+Mithapur,+Badarpur,+New+Delhi+110044&output=embed"
@@ -136,6 +137,9 @@ export default function ContactPage() {
               <li>Preferred vehicle: sedan, Innova Crysta or Tempo Traveller</li>
             </ul>
             <p>We reply with an itemised quote. No payment is needed to ask for a quote.</p>
+            <p className="mt-3">
+              Do you work for a travel agency? See <Link href="/travel-agents">how we work with agencies</Link>.
+            </p>
           </section>
         </div>
       </InfoPage>

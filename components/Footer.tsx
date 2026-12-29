@@ -78,6 +78,7 @@ const cabLinks = [
 const companyLinks = [
   { href: '/about', label: 'About Us' },
   { href: '/contact', label: 'Contact' },
+  { href: '/travel-agents', label: 'For Travel Agencies' },
   { href: '/tours', label: 'All Tours' },
   { href: '/blog', label: 'India Travel Blog' },
   { href: '/offers/india-tour-package-from-uk', label: 'India Tours from the UK' },
@@ -95,16 +96,16 @@ export const Footer: React.FC = () => {
   const { openInquiry } = useAppContext();
 
   return (
-    <footer className="bg-[#141210] text-stone-300 pt-16 pb-24 md:pb-12 border-t border-stone-800 font-montserrat">
+    <footer className="bg-[#0F2A52] text-white/85 pt-16 pb-24 md:pb-12 border-t border-white/20 font-montserrat">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-stone-800/80 text-sm">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/20 text-sm">
           {/* Column 1: Brand & Bio */}
           <div className="space-y-4">
             <Link href="/" className="flex items-center space-x-3 cursor-pointer group">
               <Image src="/assets/logo_ft.png" alt="Satnam Voyages" width={160} height={96} className="h-24 w-auto" />
             </Link>
 
-            <p className="text-xs text-stone-400 leading-relaxed font-montserrat">
+            <p className="text-xs text-white/85 leading-relaxed font-montserrat">
               Delhi-based private tours and outstation chauffeur cabs. Golden Triangle, Rajasthan, Himachal, Uttarakhand and Khajuraho circuits in a private air-conditioned vehicle with your own driver.
             </p>
 
@@ -112,7 +113,7 @@ export const Footer: React.FC = () => {
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center text-xs text-stone-300 hover:text-[#EA580C] transition-colors"
+              className="inline-flex items-center text-xs text-white/85 hover:text-[#FDBA74] transition-colors"
             >
               <Instagram className="w-4 h-4 mr-2" /> @satnamvoyages on Instagram
             </a>
@@ -121,15 +122,15 @@ export const Footer: React.FC = () => {
               href={TRIPADVISOR_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center text-xs text-stone-300 hover:text-[#EA580C] transition-colors"
+              className="flex items-center text-xs text-white/85 hover:text-[#FDBA74] transition-colors"
             >
               <Star className="w-4 h-4 mr-2" /> Read our reviews on Tripadvisor
             </a>
 
-            <ul className="pt-2 space-y-1.5 text-xs text-stone-400">
+            <ul className="pt-2 space-y-1.5 text-xs text-white/85">
               {companyLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:text-[#EA580C] transition-colors">
+                  <Link href={l.href} className="hover:text-[#FDBA74] transition-colors">
                     {l.label}
                   </Link>
                 </li>
@@ -139,16 +140,16 @@ export const Footer: React.FC = () => {
 
           {/* Column 2: Tour packages, grouped by region */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider font-headline">
+            <h4 className="text-xs font-bold text-white font-headline">
               Private Tour Packages
             </h4>
             {tourGroups.map((group) => (
               <div key={group.heading} className="space-y-1.5">
-                <p className="text-[11px] font-semibold text-stone-500 uppercase tracking-wider">{group.heading}</p>
-                <ul className="space-y-1.5 text-xs text-stone-400">
+                <p className="text-xs font-semibold text-white/85">{group.heading}</p>
+                <ul className="space-y-1.5 text-xs text-white/85">
                   {group.links.map((l) => (
                     <li key={l.href}>
-                      <Link href={l.href} className="hover:text-[#EA580C] transition-colors text-left">
+                      <Link href={l.href} className="hover:text-[#FDBA74] transition-colors text-left">
                         {l.label}
                       </Link>
                     </li>
@@ -160,13 +161,13 @@ export const Footer: React.FC = () => {
 
           {/* Column 3: Outstation Cabs & Fleets */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider font-headline">
+            <h4 className="text-xs font-bold text-white font-headline">
               Outstation Cabs &amp; Fleets
             </h4>
-            <ul className="space-y-2 text-xs text-stone-400">
+            <ul className="space-y-2 text-xs text-white/85">
               {cabLinks.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:text-[#EA580C] transition-colors text-left">
+                  <Link href={l.href} className="hover:text-[#FDBA74] transition-colors text-left">
                     {l.label}
                   </Link>
                 </li>
@@ -176,25 +177,25 @@ export const Footer: React.FC = () => {
 
           {/* Column 4: 24/7 Booking Desk */}
           <div className="space-y-3">
-            <h4 className="text-xs font-bold text-white uppercase tracking-wider font-headline">
+            <h4 className="text-xs font-bold text-white font-headline">
               24/7 Booking Desk
             </h4>
-            <div className="space-y-2 text-xs text-stone-300 font-montserrat">
+            <div className="space-y-2 text-xs text-white/85 font-montserrat">
               <p className="flex items-start">
-                <MapPin className="w-4 h-4 text-[#EA580C] mr-2 shrink-0 mt-0.5" />
-                <Link href="/contact" className="hover:text-[#EA580C]">
+                <MapPin className="w-4 h-4 text-[#FDBA74] mr-2 shrink-0 mt-0.5" />
+                <Link href="/contact" className="hover:text-[#FDBA74]">
                   {ADDRESS.street}, {ADDRESS.locality}, {ADDRESS.postalCode}, India
                 </Link>
               </p>
               <p className="flex items-center">
-                <Phone className="w-4 h-4 text-[#EA580C] mr-2 shrink-0" />
-                <a href={`tel:${PHONE_TEL}`} className="hover:text-[#EA580C] font-bold">
+                <Phone className="w-4 h-4 text-[#FDBA74] mr-2 shrink-0" />
+                <a href={`tel:${PHONE_TEL}`} className="hover:text-[#FDBA74] font-bold">
                   {PHONE_DISPLAY}
                 </a>
               </p>
               <p className="flex items-center">
-                <Mail className="w-4 h-4 text-[#EA580C] mr-2 shrink-0" />
-                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-[#EA580C]">
+                <Mail className="w-4 h-4 text-[#FDBA74] mr-2 shrink-0" />
+                <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-[#FDBA74]">
                   {CONTACT_EMAIL}
                 </a>
               </p>
@@ -205,7 +206,7 @@ export const Footer: React.FC = () => {
                 href={`https://wa.me/${PHONE_WHATSAPP}?text=Hello%20Satnam%20Voyages%2C%20I%20would%20like%20to%20plan%20a%20tour%20in%20India.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center px-4 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-xs uppercase tracking-wider shadow transition-colors"
+                className="inline-flex items-center px-4 py-2.5 rounded-full bg-[#CC4A0A] hover:bg-[#A93C06] text-white font-bold text-sm transition-colors"
               >
                 <MessageSquare className="w-4 h-4 mr-2" />
                 Instant WhatsApp Booking
@@ -215,25 +216,25 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4 font-montserrat">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-white/85 gap-4 font-montserrat">
           <div>
             © {new Date().getFullYear()} Satnam Voyages (www.satnamvoyages.com). All rights reserved.
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            <Link href="/privacy-policy" className="hover:text-[#EA580C] transition-colors">
+            <Link href="/privacy-policy" className="hover:text-[#FDBA74] transition-colors">
               Privacy
             </Link>
             <span aria-hidden="true">•</span>
-            <Link href="/terms" className="hover:text-[#EA580C] transition-colors">
+            <Link href="/terms" className="hover:text-[#FDBA74] transition-colors">
               Terms
             </Link>
             <span aria-hidden="true">•</span>
-            <Link href="/sitemap.xml" className="hover:text-[#EA580C] transition-colors">
+            <Link href="/sitemap.xml" className="hover:text-[#FDBA74] transition-colors">
               XML Sitemap
             </Link>
             <span aria-hidden="true">•</span>
-            <button onClick={() => openInquiry()} className="hover:text-[#EA580C] transition-colors">
+            <button onClick={() => openInquiry()} className="hover:text-[#FDBA74] transition-colors">
               Request Custom Itinerary
             </button>
           </div>

@@ -104,20 +104,20 @@ export default async function DestinationPage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(destinationJsonLd) }} />
       <DestinationClient destination={destination} />
 
-      <div className="bg-[#FAF6F0] pb-16 font-montserrat">
+      <div className="bg-[#F5F9FD] pb-16 font-montserrat">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {driveLegs.length > 0 && (
             <section aria-labelledby="drive-times">
-              <h2 id="drive-times" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-2">
+              <h2 id="drive-times" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-2">
                 Drive times in {regionName}
               </h2>
               <p className="text-sm text-stone-600 mb-4">
                 Approximate road distances and driving times on our {regionName} routes. Traffic and sightseeing stops change them.
               </p>
-              <div className="overflow-x-auto rounded-2xl border border-[#E8DFD3] bg-white">
+              <div className="overflow-x-auto rounded-2xl border border-[#DCE6F2] bg-white">
                 <table className="w-full text-left text-sm">
                   <thead>
-                    <tr className="border-b border-[#E8DFD3] text-xs uppercase tracking-wider text-stone-500">
+                    <tr className="border-b border-[#DCE6F2] text-xs text-stone-600">
                       <th className="px-4 py-3">Route</th>
                       <th className="px-4 py-3">Distance</th>
                       <th className="px-4 py-3">Driving time</th>
@@ -125,8 +125,8 @@ export default async function DestinationPage({ params }: PageProps) {
                   </thead>
                   <tbody>
                     {driveLegs.map((l) => (
-                      <tr key={l.name} className="border-b border-[#E8DFD3]/60 last:border-0">
-                        <td className="px-4 py-3 font-semibold text-[#1C1917]">{l.name}</td>
+                      <tr key={l.name} className="border-b border-[#DCE6F2] last:border-0">
+                        <td className="px-4 py-3 font-semibold text-[#0F2A52]">{l.name}</td>
                         <td className="px-4 py-3 text-stone-700">about {l.km} km</td>
                         <td className="px-4 py-3 text-stone-700">{l.time}</td>
                       </tr>
@@ -138,13 +138,13 @@ export default async function DestinationPage({ params }: PageProps) {
           )}
 
           <section aria-labelledby="region-faq">
-            <h2 id="region-faq" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-4">
+            <h2 id="region-faq" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-4">
               {regionName} tours: frequently asked questions
             </h2>
             <div className="space-y-4">
               {faqs.map((f) => (
-                <div key={f.q} className="rounded-2xl border border-[#E8DFD3] bg-white p-5">
-                  <h3 className="font-bold text-[#1C1917] text-sm sm:text-base">{f.q}</h3>
+                <div key={f.q} className="rounded-2xl border border-[#DCE6F2] bg-white p-5">
+                  <h3 className="font-bold text-[#0F2A52] text-sm sm:text-base">{f.q}</h3>
                   <p className="mt-1.5 text-sm text-stone-700 leading-relaxed">{f.a}</p>
                 </div>
               ))}
@@ -152,7 +152,7 @@ export default async function DestinationPage({ params }: PageProps) {
             {destination.slug === 'rajasthan' && (
               <p className="mt-4 text-sm text-stone-700">
                 Still choosing a route? See our guide to{' '}
-                <Link href="/blog/rajasthan-tour-packages-2027" className="font-semibold text-[#C2410C] underline">
+                <Link href="/blog/rajasthan-tour-packages-2027" className="font-semibold text-[#1F4BA5] underline">
                   planning your Rajasthan itinerary
                 </Link>
                 .

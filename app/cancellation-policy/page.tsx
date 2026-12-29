@@ -34,18 +34,18 @@ export default function CancellationPolicyPage() {
             on how much notice you give before the scheduled pickup time:
           </p>
           <div className="overflow-x-auto">
-            <table className="w-full text-sm border border-[#E8DFD3] bg-white rounded-xl">
-              <thead className="bg-[#FFF7ED] text-stone-900">
+            <table className="w-full text-sm border border-[#DCE6F2] bg-white rounded-xl">
+              <thead className="bg-[#EAF2FB] text-[#0F2A52]">
                 <tr>
-                  <th className="text-left p-3 border-b border-[#E8DFD3]">Notice given</th>
-                  <th className="text-left p-3 border-b border-[#E8DFD3]">Refund</th>
+                  <th className="text-left p-3 border-b border-[#DCE6F2]">Notice given</th>
+                  <th className="text-left p-3 border-b border-[#DCE6F2]">Refund</th>
                 </tr>
               </thead>
               <tbody>
                 {REFUND_TABLE.map((row) => (
                   <tr key={row.when}>
-                    <td className="p-3 border-b border-[#E8DFD3]">{row.when}</td>
-                    <td className="p-3 border-b border-[#E8DFD3]">{row.refund}</td>
+                    <td className="p-3 border-b border-[#DCE6F2]">{row.when}</td>
+                    <td className="p-3 border-b border-[#DCE6F2]">{row.refund}</td>
                   </tr>
                 ))}
               </tbody>

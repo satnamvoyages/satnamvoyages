@@ -1,29 +1,16 @@
 @import "tailwindcss";
 
 @layer base {
-  :root {
-    --brand-orange: #EA580C;
-    --brand-orange-hover: #C2410C;
-    --brand-orange-light: #FFF7ED;
-    --brand-cream: #FAF6F0;
-    --brand-white: #FFFFFF;
-    --brand-beige: #F5EFEB;
-    --brand-border: #E8DFD3;
-    --brand-charcoal: #1C1917;
-    --brand-charcoal-dark: #141210;
-  }
-
   body {
-    background-color: #FAF6F0;
-    color: #1C1917;
+    background-color: #FFFFFF;
+    color: #0F2A52;
   }
 }
 
-/* Luxury travel typography classes */
+/* Headings: bold Montserrat in normal sentence case */
 .font-headline {
   font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: -0.015em;
 }
 
 .font-accent {
@@ -89,4 +76,25 @@
 @media (prefers-reduced-motion: reduce) {
   .marquee-track { animation: none; }
   .marquee { overflow-x: auto; }
+}
+
+/* Motion that answers a tap: the next planner question, the quote pop-up, the reminder. */
+@keyframes enter-step {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes enter-dialog {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+/* Homepage only, once per load: the Taj settles into place. */
+@keyframes hero-settle {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+.enter-step { animation: enter-step 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.enter-dialog { animation: enter-dialog 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+.hero-settle { animation: hero-settle 2.4s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .enter-step, .enter-dialog, .hero-settle { animation: none; }
 }

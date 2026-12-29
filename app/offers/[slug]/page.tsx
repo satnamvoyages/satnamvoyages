@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
-import { clientPhotoAlt } from '@/lib/data/clientPhotosData';
+import { clientPhotoAlt, pickClientPhotos } from '@/lib/data/clientPhotosData';
 import Link from 'next/link';
 import Image from 'next/image';
 import { CustomTripForm } from '@/components/CustomTripForm';
 import { SimpleEnquiryForm } from '@/components/SimpleEnquiryForm';
 import { notFound } from 'next/navigation';
+import { GuestPhotos } from '@/app/_components/GuestPhotos';
 import { COUNTRY_OFFERS, getCountryOffer } from '@/lib/data/offersData';
 import { ALL_TOURS } from '@/lib/data/toursData';
 import { SEASONAL_OFFERS, getSeasonalOffer } from '@/lib/data/seasonalOffersData';
@@ -111,57 +112,57 @@ export default async function CountryOfferPage({ params }: PageProps) {
     ],
   };
 
-  const h2 = 'font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-3';
+  const h2 = 'font-headline text-2xl font-extrabold text-[#0F2A52] mb-3';
   const p = 'text-sm sm:text-base text-stone-700 leading-relaxed';
 
   return (
-    <div className="min-h-screen bg-[#FAF6F0] pb-20 font-montserrat">
+    <div className="min-h-screen bg-[#F5F9FD] pb-20 font-montserrat">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Hero */}
-      <div className="relative bg-[#141210] text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-stone-800 overflow-hidden">
+      <div className="relative bg-[#0F2A52] text-white py-16 px-4 sm:px-6 lg:px-8 border-b border-white/20 overflow-hidden">
         {tours[0] && (
-          <Image
+          <><Image
             src={tours[0].primaryImage}
             alt={clientPhotoAlt(tours[0].primaryImage, `${tours[0].title} for travellers ${o.label.toLowerCase()}`)}
             fill
             priority
             sizes="100vw"
-            className="object-cover opacity-35"
-          />
+            className="object-cover"
+          /><div className="absolute inset-0 bg-gradient-to-r from-[#0A1E3D]/95 via-[#0A1E3D]/75 to-[#0A1E3D]/30" aria-hidden="true" /></>
         )}
         <div className="relative max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] gap-8 lg:gap-12 items-center">
           <div>
-          <nav aria-label="Breadcrumb" className="text-xs text-stone-400 mb-4">
+          <nav aria-label="Breadcrumb" className="text-xs text-white/85 mb-4">
             <Link href="/" className="hover:text-white">Home</Link>
             <span className="mx-2">/</span>
             <Link href="/offers" className="hover:text-white">Offers</Link>
             <span className="mx-2">/</span>
-            <span className="text-stone-200">{o.label}</span>
+            <span className="text-white">{o.label}</span>
           </nav>
-          <span className="text-xs font-bold uppercase tracking-wider text-orange-400 block mb-2 font-headline">
+          <span className="text-xs font-bold text-[#FDBA74] block mb-2 font-headline">
             2027 Offer · Travellers {o.label.toLowerCase()}
           </span>
-          <h1 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight uppercase">{o.h1}</h1>
-          <p className="mt-4 text-stone-300 text-sm sm:text-base max-w-3xl leading-relaxed">{o.intro}</p>
+          <h1 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-extrabold">{o.h1}</h1>
+          <p className="mt-4 text-white/85 text-sm sm:text-base max-w-3xl leading-relaxed">{o.intro}</p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-sm uppercase tracking-wider shadow-lg transition-all"
+              className="px-6 py-3 rounded-full bg-[#CC4A0A] hover:bg-[#A93C06] text-white font-bold text-sm transition-all"
             >
               Get a Free Quote on WhatsApp
             </a>
             <a
               href={`tel:${PHONE_TEL}`}
-              className="px-6 py-3 rounded-xl bg-stone-900/80 hover:bg-black text-white font-bold text-sm uppercase tracking-wider border border-stone-600 transition-all"
+              className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/40 transition-all"
             >
               Call {PHONE_DISPLAY}
             </a>
             <a
               href="#build-trip"
-              className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm uppercase tracking-wider border border-stone-500 transition-all"
+              className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/40 transition-all"
             >
               Customise Your Trip
             </a>
@@ -179,27 +180,52 @@ export default async function CountryOfferPage({ params }: PageProps) {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
         {/* Booking with confidence: policy facts only, matching /cancellation-policy */}
-        <section aria-labelledby="confidence" className="bg-white border border-[#E8DFD3] rounded-2xl p-6">
+        <section aria-labelledby="confidence" className="bg-white border border-[#DCE6F2] rounded-2xl p-6">
           <h2 id="confidence" className={h2}>Book with Confidence</h2>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-sm text-stone-700 list-disc pl-5 marker:text-[#EA580C]">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-sm text-stone-700 list-disc pl-5 marker:text-[#1F4BA5]">
             <li>A quote is free. You pay nothing until you have agreed a written itinerary.</li>
             <li>A 20–25% deposit confirms the trip; the balance is paid on arrival in India.</li>
             <li>
               Cancel more than 48 hours before the trip starts and we refund your deposit, less any non-refundable hotel, safari or ticket costs listed in your quote.{' '}
-              <Link href="/cancellation-policy" className="font-semibold underline text-[#C2410C]">Read the policy</Link>.
+              <Link href="/cancellation-policy" className="font-semibold underline text-[#1F4BA5]">Read the policy</Link>.
             </li>
             <li>
               We have offices in Delhi and Agra.{' '}
-              <Link href="/contact" className="font-semibold underline text-[#C2410C]">Contact details</Link>.
+              <Link href="/contact" className="font-semibold underline text-[#1F4BA5]">Contact details</Link>.
             </li>
             <li>
-              <a href={TRIPADVISOR_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline text-[#C2410C]">
+              <a href={TRIPADVISOR_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline text-[#1F4BA5]">
                 Read our guest reviews on Tripadvisor
               </a>.
             </li>
             <li>We arrange the trip in India. International flights and travel insurance are not included, so book those yourself.</li>
           </ul>
         </section>
+
+        {/* How many days (only for countries that define it) */}
+        {o.tripLengths && (
+          <section aria-labelledby="trip-length">
+            <h2 id="trip-length" className={h2}>{o.tripLengths.heading}</h2>
+            <p className={`${p} mb-4`}>{o.tripLengths.intro}</p>
+            <ul className="bg-white border border-[#DCE6F2] rounded-2xl divide-y divide-[#DCE6F2]">
+              {o.tripLengths.options.map((x) => {
+                const tour = ALL_TOURS.find((t) => t.slug === x.tourSlug);
+                if (!tour) return null;
+                return (
+                  <li key={x.tourSlug} className="p-5 grid grid-cols-1 sm:grid-cols-[150px_minmax(0,1fr)] gap-1 sm:gap-6">
+                    <span className="font-bold text-[#1F4BA5] text-sm sm:text-base">{tour.durationLabel}</span>
+                    <span>
+                      <Link href={`/tours/${tour.slug}`} className="font-bold text-[#0F2A52] underline underline-offset-4 hover:text-[#0F2A52]">
+                        {x.name}
+                      </Link>
+                      <span className="block mt-1 text-sm text-stone-700">{x.bestFor}</span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
 
         {/* Recommended tours */}
         {tours.length > 0 && (
@@ -213,17 +239,17 @@ export default async function CountryOfferPage({ params }: PageProps) {
                 <li key={t.slug}>
                   <Link
                     href={`/tours/${t.slug}`}
-                    className="block h-full bg-white border border-[#E8DFD3] rounded-2xl overflow-hidden hover:border-[#EA580C] hover:shadow-md transition-all"
+                    className="block h-full bg-white border border-[#DCE6F2] rounded-2xl overflow-hidden hover:border-[#1F4BA5] transition-all"
                   >
-                    <span className="relative block h-44 bg-stone-200">
+                    <span className="relative block h-44 bg-[#D6E5F6]">
                       <Image src={t.primaryImage} alt={clientPhotoAlt(t.primaryImage, t.title)} fill sizes="(min-width: 640px) 50vw, 100vw" className="object-cover" />
-                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#141210]/85 text-white text-xs font-bold">{t.durationLabel}</span>
+                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#0F2A52]/85 text-white text-xs font-bold">{t.durationLabel}</span>
                     </span>
                     <span className="block p-5">
-                    <span className="block font-headline font-bold text-[#1C1917] uppercase leading-snug">{t.title}</span>
-                    <span className="block text-xs text-stone-500 mt-1">{t.durationLabel}</span>
+                    <span className="block font-headline font-bold text-[#0F2A52] leading-snug">{t.title}</span>
+                    <span className="block text-xs text-stone-600 mt-1">{t.durationLabel}</span>
                     <span className="block text-xs text-stone-600 mt-2 line-clamp-2">{t.route}</span>
-                    <span className="block mt-3 text-sm font-semibold text-[#EA580C]">View itinerary &rarr;</span>
+                    <span className="block mt-3 text-sm font-semibold text-[#1F4BA5]">View itinerary</span>
                     </span>
                   </Link>
                 </li>
@@ -234,6 +260,14 @@ export default async function CountryOfferPage({ params }: PageProps) {
               on request. Prices are quoted for your dates.
             </p>
           </section>
+        )}
+
+        {o.photoTags && (
+          <GuestPhotos
+            photos={pickClientPhotos(o.photoTags, o.slug, 3, 3)}
+            heading="Our drivers and guests"
+            intro="Real photos from our trips."
+          />
         )}
 
         {/* Flights */}
@@ -247,14 +281,14 @@ export default async function CountryOfferPage({ params }: PageProps) {
         </section>
 
         {/* Time zone + day 1 */}
-        <section aria-labelledby="timezone" className="bg-white border border-[#E8DFD3] rounded-2xl p-6">
+        <section aria-labelledby="timezone" className="bg-white border border-[#DCE6F2] rounded-2xl p-6">
           <h2 id="timezone" className={h2}>{o.timeZone.heading}</h2>
           <div className="space-y-3">
             {o.timeZone.paragraphs.map((t) => (
               <p key={t} className={p}>{t}</p>
             ))}
           </div>
-          <h3 className="mt-5 font-headline text-lg font-bold text-[#1C1917] uppercase">Your Day 1 plan</h3>
+          <h3 className="mt-5 font-headline text-lg font-bold text-[#0F2A52]">Your Day 1 plan</h3>
           <ol className="mt-2 list-decimal pl-5 space-y-1.5 text-sm text-stone-700">
             {o.timeZone.dayOnePlan.map((t) => (
               <li key={t}>{t}</li>
@@ -287,8 +321,8 @@ export default async function CountryOfferPage({ params }: PageProps) {
           <h2 id="practical" className={h2}>Practical Tips</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {o.practical.map((x) => (
-              <div key={x.title} className="bg-white border border-[#E8DFD3] rounded-2xl p-5">
-                <h3 className="font-bold text-[#1C1917] text-sm sm:text-base">{x.title}</h3>
+              <div key={x.title} className="bg-white border border-[#DCE6F2] rounded-2xl p-5">
+                <h3 className="font-bold text-[#0F2A52] text-sm sm:text-base">{x.title}</h3>
                 <p className="mt-2 text-sm text-stone-700 leading-relaxed">{x.text}</p>
               </div>
             ))}
@@ -306,7 +340,7 @@ export default async function CountryOfferPage({ params }: PageProps) {
         </section>
 
         {/* How booking works */}
-        <section aria-labelledby="booking" className="bg-white border border-[#E8DFD3] rounded-2xl p-6">
+        <section aria-labelledby="booking" className="bg-white border border-[#DCE6F2] rounded-2xl p-6">
           <h2 id="booking" className={h2}>How Booking Works</h2>
           <ol className="list-decimal pl-5 space-y-2 text-sm text-stone-700">
             <li>Message us on WhatsApp or email with your dates, number of travellers and hotel preference.</li>
@@ -319,13 +353,13 @@ export default async function CountryOfferPage({ params }: PageProps) {
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-sm uppercase tracking-wider transition-all"
+              className="px-6 py-3 rounded-full bg-[#CC4A0A] hover:bg-[#A93C06] text-white font-bold text-sm transition-all"
             >
               WhatsApp {PHONE_DISPLAY}
             </a>
             <a
               href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`India tour quote (${o.label})`)}`}
-              className="px-6 py-3 rounded-xl bg-stone-900 hover:bg-black text-white font-bold text-sm uppercase tracking-wider transition-all"
+              className="px-6 py-3 rounded-full bg-white hover:bg-[#EAF2FB] text-[#1F4BA5] font-bold text-sm transition-all border border-[#1F4BA5]"
             >
               Email {CONTACT_EMAIL}
             </a>
@@ -334,13 +368,13 @@ export default async function CountryOfferPage({ params }: PageProps) {
 
         {/* FAQs */}
         <section aria-labelledby="faq">
-          <h2 id="faq" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-4">
+          <h2 id="faq" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-4">
             Questions from Travellers {o.label}
           </h2>
           <div className="space-y-4">
             {o.faqs.map((f) => (
-              <div key={f.q} className="bg-white border border-[#E8DFD3] rounded-xl p-5">
-                <h3 className="font-bold text-[#1C1917] text-sm sm:text-base">{f.q}</h3>
+              <div key={f.q} className="bg-white border border-[#DCE6F2] rounded-xl p-5">
+                <h3 className="font-bold text-[#0F2A52] text-sm sm:text-base">{f.q}</h3>
                 <p className="mt-2 text-sm text-stone-700 leading-relaxed">{f.a}</p>
               </div>
             ))}
@@ -349,10 +383,10 @@ export default async function CountryOfferPage({ params }: PageProps) {
 
         {/* Other offers + internal links */}
         <section aria-labelledby="more" className="text-sm text-stone-700">
-          <h2 id="more" className="font-headline text-xl font-extrabold text-[#1C1917] uppercase mb-3">More 2027 Offers</h2>
+          <h2 id="more" className="font-headline text-xl font-extrabold text-[#0F2A52] mb-3">More 2027 Offers</h2>
           <ul className="flex flex-wrap gap-3">
             <li>
-              <Link href="/offers/golden-triangle-4-nights-5-days" className="inline-block px-4 py-2 rounded-xl bg-white border border-[#E8DFD3] hover:border-[#EA580C] font-semibold">
+              <Link href="/offers/golden-triangle-4-nights-5-days" className="inline-block px-4 py-2 rounded-xl bg-white border border-[#DCE6F2] hover:border-[#1F4BA5] font-semibold">
                 Golden Triangle 4 Nights / 5 Days
               </Link>
             </li>
@@ -360,7 +394,7 @@ export default async function CountryOfferPage({ params }: PageProps) {
               <li key={x.slug}>
                 <Link
                   href={`/offers/${x.slug}`}
-                  className="inline-block px-4 py-2 rounded-xl bg-white border border-[#E8DFD3] hover:border-[#EA580C] font-semibold"
+                  className="inline-block px-4 py-2 rounded-xl bg-white border border-[#DCE6F2] hover:border-[#1F4BA5] font-semibold"
                 >
                   India tours {x.label.toLowerCase()}
                 </Link>
@@ -368,9 +402,9 @@ export default async function CountryOfferPage({ params }: PageProps) {
             ))}
           </ul>
           <p className="mt-4">
-            Browse <Link href="/tours" className="font-semibold underline text-[#C2410C]">all tour packages</Link>, our{' '}
-            <Link href="/destinations/rajasthan" className="font-semibold underline text-[#C2410C]">Rajasthan tours</Link>, or
-            read the <Link href="/blog" className="font-semibold underline text-[#C2410C]">{SITE_NAME} travel blog</Link>.
+            Browse <Link href="/tours" className="font-semibold underline text-[#1F4BA5]">all tour packages</Link>, our{' '}
+            <Link href="/destinations/rajasthan" className="font-semibold underline text-[#1F4BA5]">Rajasthan tours</Link>, or
+            read the <Link href="/blog" className="font-semibold underline text-[#1F4BA5]">{SITE_NAME} travel blog</Link>.
           </p>
         </section>
       </div>

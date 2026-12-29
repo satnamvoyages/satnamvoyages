@@ -100,42 +100,42 @@ export default function ToursPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <ToursDirectoryClient />
 
-      <div className="bg-[#FAF6F0] pb-20 font-montserrat">
+      <div className="bg-[#F5F9FD] pb-20 font-montserrat">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           <section aria-labelledby="how-booking-works">
-            <h2 id="how-booking-works" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-4">
+            <h2 id="how-booking-works" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-4">
               How booking works
             </h2>
             <ol className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm text-stone-700">
-              <li className="rounded-2xl border border-[#E8DFD3] bg-white p-5">
-                <strong className="block text-[#1C1917] mb-1">1. Tell us your plans</strong>
+              <li className="rounded-2xl border border-[#DCE6F2] bg-white p-5">
+                <strong className="block text-[#0F2A52] mb-1">1. Tell us your plans</strong>
                 Send your dates, group size and the places you want to see on WhatsApp or through the form.
               </li>
-              <li className="rounded-2xl border border-[#E8DFD3] bg-white p-5">
-                <strong className="block text-[#1C1917] mb-1">2. Get your plan and quote</strong>
+              <li className="rounded-2xl border border-[#DCE6F2] bg-white p-5">
+                <strong className="block text-[#0F2A52] mb-1">2. Get your plan and quote</strong>
                 We reply with a day-by-day itinerary and an itemised quote showing what is and is not included.
               </li>
-              <li className="rounded-2xl border border-[#E8DFD3] bg-white p-5">
-                <strong className="block text-[#1C1917] mb-1">3. Travel with your chauffeur</strong>
+              <li className="rounded-2xl border border-[#DCE6F2] bg-white p-5">
+                <strong className="block text-[#0F2A52] mb-1">3. Travel with your chauffeur</strong>
                 A deposit confirms the booking. Your chauffeur meets you on arrival and stays with you for the whole trip.
               </li>
             </ol>
           </section>
 
           <section aria-labelledby="tours-faq">
-            <h2 id="tours-faq" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-4">
+            <h2 id="tours-faq" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-4">
               Frequently asked questions
             </h2>
             <div className="space-y-4">
               {FAQS.map((f) => (
-                <div key={f.q} className="rounded-2xl border border-[#E8DFD3] bg-white p-5">
-                  <h3 className="font-bold text-[#1C1917] text-sm sm:text-base">{f.q}</h3>
+                <div key={f.q} className="rounded-2xl border border-[#DCE6F2] bg-white p-5">
+                  <h3 className="font-bold text-[#0F2A52] text-sm sm:text-base">{f.q}</h3>
                   <p className="mt-1.5 text-sm text-stone-700 leading-relaxed">
                     {f.a}
                     {f.link && (
                       <>
                         {' '}
-                        <Link href={f.link.href} className="font-semibold text-[#C2410C] underline">
+                        <Link href={f.link.href} className="font-semibold text-[#1F4BA5] underline">
                           {f.link.label}
                         </Link>
                       </>

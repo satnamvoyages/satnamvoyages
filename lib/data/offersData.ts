@@ -3,6 +3,8 @@
 // individually and confirmed in writing.
 // Flight and time-zone notes describe typical patterns only; airlines change schedules.
 
+import type { PhotoTag } from './clientPhotosData';
+
 export interface CountryOffer {
   slug: string;
   country: string;
@@ -25,6 +27,10 @@ export interface CountryOffer {
   /** Recommended tour slugs; only those that exist in ALL_TOURS are rendered */
   recommendedTourSlugs: string[];
   recommendationNote: string;
+  /** Optional "how many days" guide; the length shown comes from the tour itself */
+  tripLengths?: { heading: string; intro: string; options: { tourSlug: string; name: string; bestFor: string }[] };
+  /** Optional guest photos matching these tags */
+  photoTags?: PhotoTag[];
   faqs: { q: string; a: string }[];
   waText: string;
 }
@@ -141,13 +147,14 @@ export const COUNTRY_OFFERS: CountryOffer[] = [
     country: 'United States',
     label: 'From the USA',
     phoneExample: '+1 212 555 0123',
-    seoTitle: 'India Tour Package from the USA 2027',
+    seoTitle: 'India Travel Packages from USA 2027',
     metaDescription:
-      'Private India tour packages for US travellers in 2027: Golden Triangle and Rajasthan with a chauffeur from Delhi Airport, plus jet-lag and e-Visa tips.',
-    h1: 'India Tour Package from the USA: Private Tours for 2027',
+      'Private India travel packages from the USA for 2027. Choose 5 to 12 days with your own car and English-speaking driver from Delhi Airport. Get a free quote.',
+    h1: 'India Travel Packages from the USA: Private Tours for 2027',
     intro:
-      'India is a long trip from the United States, so it pays to make the most of it. We plan private tours that start at Delhi Airport with your own car and English-speaking chauffeur, build in a gentle first day for jet lag, and pace the Golden Triangle and Rajasthan so you are not rushing between monuments.',
+      'Our India travel packages start when you land in Delhi. Your own English-speaking driver meets you at the airport and stays with you for the whole trip. We keep the first day easy for jet lag, then plan the Golden Triangle and Rajasthan at your pace. You book your own flights, and we take care of the rest in India.',
     keywords: [
+      'india travel packages from usa',
       'india tour package from usa',
       'best india tour packages from usa',
       'luxury india tour packages from usa',
@@ -211,9 +218,25 @@ export const COUNTRY_OFFERS: CountryOffer[] = [
       'luxury-rajasthan-tour',
       'rajasthan-heritage-tour',
     ],
+    tripLengths: {
+      heading: 'How Many Days Do You Need?',
+      intro:
+        'These are days on the ground in India. Allow about two more days for flights, and an extra rest day in Delhi if you can.',
+      options: [
+        { tourSlug: 'golden-triangle-tour-5-days', name: 'Golden Triangle, short trip', bestFor: 'You have one week off work and want the Taj Mahal, Delhi and Jaipur.' },
+        { tourSlug: 'golden-triangle-ranthambore', name: 'Golden Triangle and Ranthambore', bestFor: 'You want the famous monuments and a tiger safari.' },
+        { tourSlug: 'delhi-agra-jaipur-udaipur-tour', name: 'Golden Triangle and Udaipur', bestFor: 'You want lakes and palaces after the Golden Triangle.' },
+        { tourSlug: 'rajasthan-heritage-tour', name: 'Rajasthan Heritage Tour', bestFor: 'You have two weeks off and want forts, old cities and the desert.' },
+      ],
+    },
+    photoTags: ['airport'],
     recommendationNote:
       'Because the flight is long, most US travellers choose 8 to 14 days: the Golden Triangle plus Varanasi, Ranthambore, Udaipur or a longer Rajasthan circuit.',
     faqs: [
+      {
+        q: 'Do your India travel packages include flights from the USA?',
+        a: 'No. You book your own flights to Delhi, so you can use your own airline, miles and dates. We arrange everything on the ground: airport pickup, private car, driver, and hotels and guides if you want them.',
+      },
       {
         q: 'Our flight lands in Delhi after midnight. Is that a problem?',
         a: 'No. Late-night arrivals are common from the US. Your chauffeur meets you whatever the time, and we can request early check-in at your hotel so you can sleep straight away.',

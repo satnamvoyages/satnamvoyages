@@ -1,7 +1,8 @@
 'use client';
 
 import React from 'react';
-import { MessageSquare, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { PHONE_TEL, PHONE_DISPLAY, PHONE_WHATSAPP } from '@/lib/constants';
 
 export const FloatingActions: React.FC = () => {
@@ -12,7 +13,7 @@ export const FloatingActions: React.FC = () => {
       <a
         href={`tel:${PHONE_TEL}`}
         id="floating-call-btn"
-        className="w-13 h-13 rounded-full bg-[#141210] text-[#EA580C] flex items-center justify-center shadow-xl hover:bg-black transition-all hover:scale-105 group border-2 border-[#EA580C]/40"
+        className="w-13 h-13 rounded-full bg-[#0F2A52] text-white flex items-center justify-center shadow-xl hover:bg-[#1F4BA5] transition-all hover:scale-105 group border-2 border-white"
         title={`Call Satnam Voyages (${PHONE_DISPLAY})`}
         aria-label="Call Satnam Voyages"
       >
@@ -24,11 +25,11 @@ export const FloatingActions: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
         id="floating-whatsapp-btn"
-        className="relative w-14 h-14 rounded-full bg-[#EA580C] text-white flex items-center justify-center shadow-2xl hover:bg-[#C2410C] transition-all hover:scale-110 group border-2 border-white"
+        className="relative w-14 h-14 rounded-full bg-[#128C4A] text-white flex items-center justify-center shadow-2xl hover:bg-[#0E7440] transition-all hover:scale-110 group border-2 border-white"
         title="Chat on WhatsApp with Satnam Voyages"
         aria-label="Chat on WhatsApp"
       >
-        <MessageSquare className="w-7 h-7" />
+        <WhatsAppIcon className="w-8 h-8" />
       </a>
     </div>
   );

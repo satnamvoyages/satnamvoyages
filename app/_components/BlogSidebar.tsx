@@ -18,7 +18,7 @@ function PhotoRow({ photos, reverse = false }: { photos: ClientMoment[]; reverse
             <Link
               href="/gallery"
               tabIndex={i >= photos.length ? -1 : undefined}
-              className="relative block h-36 w-28 overflow-hidden rounded-xl border border-[#E8DFD3] bg-stone-200"
+              className="relative block h-36 w-28 overflow-hidden rounded-xl border border-[#DCE6F2] bg-[#D6E5F6]"
             >
               <Image
                 src={p.image}
@@ -45,20 +45,20 @@ export function BlogSidebar({ topic = 'India travel blog', showForm = true }: { 
     <aside className="space-y-6">
       {showForm && <SimpleEnquiryForm topic={topic} source={`Blog enquiry form (${topic})`} formName="blog_enquiry_form" />}
 
-      <section aria-labelledby="sidebar-guest-photos" className="rounded-2xl border border-[#E8DFD3] bg-white p-5 shadow-sm">
-        <span className="block text-[10px] font-bold uppercase tracking-wider text-[#EA580C]">Moments from the road</span>
+      <section aria-labelledby="sidebar-guest-photos" className="rounded-2xl border border-[#DCE6F2] bg-white p-5">
+        <span className="block text-xs font-bold text-[#1F4BA5]">Moments from the road</span>
         <h2
           id="sidebar-guest-photos"
-          className="mt-1 flex items-center gap-2 font-headline text-base font-extrabold uppercase text-[#1C1917]"
+          className="mt-1 flex items-center gap-2 font-headline text-base font-extrabold text-[#0F2A52]"
         >
-          <Camera className="h-4 w-4 text-[#EA580C]" />
+          <Camera className="h-4 w-4 text-[#1F4BA5]" />
           Our guests in India
         </h2>
         <div className="-mx-5 mt-4 space-y-3">
           <PhotoRow photos={photos.slice(0, half)} />
           <PhotoRow photos={photos.slice(half)} reverse />
         </div>
-        <Link href="/gallery" className="mt-4 inline-block text-xs font-bold uppercase tracking-wider text-[#C2410C] hover:underline">
+        <Link href="/gallery" className="mt-4 inline-block text-xs font-bold text-[#1F4BA5] hover:underline">
           See all guest photos &rarr;
         </Link>
       </section>

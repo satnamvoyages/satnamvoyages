@@ -6,8 +6,8 @@ import { trackLead } from '@/lib/analytics';
 import { PHONE_WHATSAPP } from '@/lib/constants';
 
 const field =
-  'w-full px-3.5 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E8DFD3] text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white transition-all';
-const lbl = 'block text-xs font-bold text-stone-700 uppercase tracking-wide mb-1';
+  'w-full px-3.5 py-2.5 rounded-xl bg-[#F5F9FD] border border-[#DCE6F2] text-[#0F2A52] text-sm focus:outline-none focus:ring-2 focus:ring-[#1F4BA5] focus:bg-white transition-all';
+const lbl = 'block text-xs font-bold text-stone-700 mb-1';
 
 /** Short enquiry form: name, a phone/WhatsApp number or an email, and a message. */
 export const SimpleEnquiryForm: React.FC<{
@@ -18,8 +18,13 @@ export const SimpleEnquiryForm: React.FC<{
   source: string;
   formName?: string;
   phoneExample?: string;
-}> = ({ heading = 'Plan your India trip', topic, source, formName = 'simple_enquiry_form', phoneExample = '+44 7700 900123' }) => {
-  const [form, setForm] = useState({ name: '', phone: '', email: '', message: '' });
+  /** 'agency' asks for a company name and uses trade wording (net rate instead of quote). */
+  variant?: 'guest' | 'agency';
+  /** Shorter layout for the homepage hero: phone and email side by side. */
+  compact?: boolean;
+}> = ({ heading = 'Plan your India trip', topic, source, formName = 'simple_enquiry_form', phoneExample = '+44 7700 900123', variant = 'guest', compact = false }) => {
+  const isAgency = variant === 'agency';
+  const [form, setForm] = useState({ name: '', company: '', phone: '', email: '', message: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'done'>('idle');
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
@@ -46,6 +51,9 @@ export const SimpleEnquiryForm: React.FC<{
           notes: form.message.trim(),
           tourTitle: topic,
           source,
+          ...(isAgency
+            ? { travelers: 'As in your message', serviceDetails: [{ label: 'Travel agency', value: form.company.trim() }] }
+            : {}),
         }),
       });
       const data = await res.json().catch(() => ({}));
@@ -60,23 +68,26 @@ export const SimpleEnquiryForm: React.FC<{
   };
 
   if (status === 'done') {
-    const wa = encodeURIComponent(`Hello, I'm ${form.name}. I'd like help planning my India trip (${topic}).${form.message ? `\n\n${form.message}` : ''}`);
+    const intro = isAgency
+      ? `Hello, I'm ${form.name} from ${form.company}. I'd like a net rate for a North India trip.`
+      : `Hello, I'm ${form.name}. I'd like help planning my India trip (${topic}).`;
+    const wa = encodeURIComponent(`${intro}${form.message ? `\n\n${form.message}` : ''}`);
     return (
-      <div className="bg-white rounded-2xl border border-[#E8DFD3] shadow-md p-6 text-center space-y-3 font-montserrat">
+      <div className="bg-white rounded-2xl border border-[#DCE6F2] p-6 text-center space-y-3 font-montserrat">
         {sent && <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />}
-        <h3 className="font-headline text-lg font-extrabold uppercase text-[#1C1917]">
+        <h3 className="font-headline text-lg font-extrabold text-[#0F2A52]">
           {sent ? `Thank you, ${form.name}!` : 'One more step'}
         </h3>
         <p className="text-sm text-stone-600" role="status">
           {sent
-            ? "We'll reply soon with ideas and a free quote. If you gave an email, check your spam folder for our reply. For a faster answer, message us on WhatsApp."
+            ? `We'll reply soon with ${isAgency ? 'a net rate' : 'ideas and a free quote'}. If you gave an email, check your spam folder for our reply. For a faster answer, message us on WhatsApp.`
             : "Your message could not be sent from the website. Please send it to us on WhatsApp so we don't miss it."}
         </p>
         <a
           href={`https://wa.me/${PHONE_WHATSAPP}?text=${wa}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="block w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebe5b] text-white font-bold text-sm uppercase tracking-wider"
+          className="block w-full py-3 rounded-full bg-[#128C4A] hover:bg-[#0E7440] text-white font-bold text-sm"
         >
           Chat on WhatsApp
         </a>
@@ -85,26 +96,39 @@ export const SimpleEnquiryForm: React.FC<{
   }
 
   return (
-    <form onSubmit={submit} className="bg-white rounded-2xl border border-[#E8DFD3] shadow-md p-5 space-y-4 font-montserrat">
+    <form onSubmit={submit} className="bg-white rounded-2xl border border-[#DCE6F2] p-5 space-y-4 font-montserrat">
       <div>
-        <h3 className="font-headline text-lg font-extrabold uppercase text-[#1C1917]">{heading}</h3>
-        <p className="text-xs text-stone-500 mt-1">Tell us a little and we&apos;ll send a free, no-obligation quote.</p>
+        <h3 className="font-headline text-lg font-extrabold text-[#0F2A52]">{heading}</h3>
+        <p className="text-xs text-stone-600 mt-1">
+          {isAgency
+            ? "Send us an itinerary and we'll reply with a net rate. No obligation."
+            : "Tell us a little and we'll send a free, no-obligation quote."}
+        </p>
       </div>
       <div>
         <label htmlFor="se-name" className={lbl}>
-          Name <span className="text-[#EA580C]">*</span>
+          Name <span className="text-[#1F4BA5]">*</span>
         </label>
         <input id="se-name" required autoComplete="name" value={form.name} onChange={set('name')} className={field} />
       </div>
+      {isAgency && (
+        <div>
+          <label htmlFor="se-company" className={lbl}>
+            Travel agency <span className="text-[#1F4BA5]">*</span>
+          </label>
+          <input id="se-company" required autoComplete="organization" value={form.company} onChange={set('company')} className={field} />
+        </div>
+      )}
+      <div className={compact ? 'grid grid-cols-1 sm:grid-cols-2 gap-4' : 'space-y-4'}>
       <div>
         <label htmlFor="se-phone" className={lbl}>
-          Phone / WhatsApp <span className="normal-case font-normal text-stone-500">(or email below)</span>
+          Phone / WhatsApp {!compact && <span className="font-normal text-stone-600">(or email below)</span>}
         </label>
         <input
           id="se-phone"
           type="tel"
           autoComplete="tel"
-          placeholder={`With country code, e.g. ${phoneExample}`}
+          placeholder={compact ? phoneExample : `With country code, e.g. ${phoneExample}`}
           value={form.phone}
           onChange={set('phone')}
           className={field}
@@ -112,18 +136,19 @@ export const SimpleEnquiryForm: React.FC<{
       </div>
       <div>
         <label htmlFor="se-email" className={lbl}>
-          Email
+          {compact ? 'Or email' : 'Email'}
         </label>
         <input id="se-email" type="email" autoComplete="email" value={form.email} onChange={set('email')} className={field} />
       </div>
+      </div>
       <div>
         <label htmlFor="se-msg" className={lbl}>
-          Your trip
+          {isAgency ? 'Itinerary to quote' : 'Your trip'}
         </label>
         <textarea
           id="se-msg"
-          rows={3}
-          placeholder="Dates, number of travellers, places you'd like to see"
+          rows={compact ? 2 : 3}
+          placeholder={isAgency ? 'Route, dates or season, group size, hotels needed or not' : "Dates, number of travellers, places you'd like to see"}
           value={form.message}
           onChange={set('message')}
           className={`${field} resize-none`}
@@ -133,10 +158,10 @@ export const SimpleEnquiryForm: React.FC<{
       <button
         type="submit"
         disabled={status === 'sending'}
-        className="w-full py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] disabled:opacity-60 text-white font-bold text-sm uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors"
+        className="w-full py-3 rounded-full bg-[#CC4A0A] hover:bg-[#A93C06] disabled:opacity-60 text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors"
       >
         {status === 'sending' ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
-        Get a Free Quote
+        {isAgency ? 'Request a Net Rate' : 'Get a Free Quote'}
       </button>
     </form>
   );

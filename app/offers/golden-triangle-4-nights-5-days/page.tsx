@@ -171,57 +171,57 @@ export default function OffersPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF6F0] pb-20 font-montserrat">
+    <div className="min-h-screen bg-[#F5F9FD] pb-20 font-montserrat">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Hero */}
-      <div className="relative bg-[#141210] text-white border-b border-stone-800 overflow-hidden">
-        <Image
+      <div className="relative bg-[#0F2A52] text-white border-b border-white/20 overflow-hidden">
+        <><Image
           src={tour.primaryImage}
           alt={clientPhotoAlt(tour.primaryImage, "The Taj Mahal in Agra at sunrise")}
           fill
           priority
           sizes="100vw"
-          className="object-cover opacity-35"
-        />
+          className="object-cover"
+        /><div className="absolute inset-0 bg-gradient-to-r from-[#0A1E3D]/95 via-[#0A1E3D]/75 to-[#0A1E3D]/30" aria-hidden="true" /></>
         <div className="relative max-w-5xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="text-xs text-stone-300 mb-4">
+          <nav aria-label="Breadcrumb" className="text-xs text-white/85 mb-4">
             <Link href="/" className="hover:text-white">Home</Link>
             <span className="mx-2">/</span>
             <Link href="/offers" className="hover:text-white">Offers</Link>
             <span className="mx-2">/</span>
-            <span className="text-stone-100">Golden Triangle Tour Offer</span>
+            <span className="text-white">Golden Triangle Tour Offer</span>
           </nav>
-          <span className="text-orange-400 text-xs font-bold uppercase tracking-wider block mb-2 font-headline">
+          <span className="text-[#FDBA74] text-xs font-bold block mb-2 font-headline">
             2027 Season · Private Tour for International Travellers
           </span>
-          <h1 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight uppercase">
+          <h1 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-extrabold">
             Golden Triangle Tour Offer 2027: 4 Nights / 5 Days
           </h1>
-          <p className="mt-4 max-w-2xl text-stone-200 text-sm sm:text-base leading-relaxed">
+          <p className="mt-4 max-w-2xl text-white text-sm sm:text-base leading-relaxed">
             Delhi, the Taj Mahal at sunrise, Fatehpur Sikri and Jaipur in five days, with your own private car and
             English-speaking chauffeur from airport pickup to airport drop. The car, chauffeur, fuel, tolls and permits
             are all listed in one written quote.
           </p>
-          <p className="mt-3 text-sm text-stone-300">{tour.route}</p>
+          <p className="mt-3 text-sm text-white/85">{tour.route}</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <a
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-sm uppercase tracking-wider shadow-lg transition-all"
+              className="px-6 py-3 rounded-full bg-[#CC4A0A] hover:bg-[#A93C06] text-white font-bold text-sm transition-all"
             >
               Get a Free Quote on WhatsApp
             </a>
             <a
               href={`tel:${PHONE_TEL}`}
-              className="px-6 py-3 rounded-xl bg-stone-900/80 hover:bg-black text-white font-bold text-sm uppercase tracking-wider border border-stone-600 transition-all"
+              className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/40 transition-all"
             >
               Call {PHONE_DISPLAY}
             </a>
             <a
               href="#build-trip"
-              className="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm uppercase tracking-wider border border-stone-500 transition-all"
+              className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm border border-white/40 transition-all"
             >
               Customise &amp; Get a Quote
             </a>
@@ -235,7 +235,7 @@ export default function OffersPage() {
           {Array.from(new Set([...tour.galleryImages, ...tour.itinerary.map((d) => getPhotoForItineraryDay(d.location, d.title))]))
             .slice(0, 4)
             .map((src, i) => (
-              <div key={src} className="relative h-28 sm:h-36 rounded-2xl overflow-hidden border-4 border-white shadow-lg bg-stone-200">
+              <div key={src} className="relative h-28 sm:h-36 rounded-2xl overflow-hidden border-4 border-white bg-[#D6E5F6]">
                 <Image src={src} alt={`Golden Triangle tour photo ${i + 1}`} fill sizes="(min-width: 640px) 25vw, 50vw" className="object-cover" />
               </div>
             ))}
@@ -245,8 +245,8 @@ export default function OffersPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
         {/* Seasonal perks (owner-supplied only) */}
         {OFFER_PERKS.length > 0 && (
-          <section aria-labelledby="perks" className="bg-orange-50 border border-orange-200 rounded-2xl p-6">
-            <h2 id="perks" className="font-headline text-xl font-extrabold text-[#1C1917] uppercase mb-3">
+          <section aria-labelledby="perks" className="bg-[#EAF2FB] border border-[#C9D6E8] rounded-2xl p-6">
+            <h2 id="perks" className="font-headline text-xl font-extrabold text-[#0F2A52] mb-3">
               2027 Season Extras
             </h2>
             <ul className="list-disc pl-5 space-y-1 text-sm text-stone-700">
@@ -259,27 +259,27 @@ export default function OffersPage() {
 
         {/* Included */}
         <section aria-labelledby="included">
-          <h2 id="included" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-4">
+          <h2 id="included" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-4">
             What&apos;s Included in Your Quote
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-white border border-[#E8DFD3] rounded-2xl p-6">
-              <h3 className="font-bold text-[#1C1917] mb-3">Included</h3>
+            <div className="bg-white border border-[#DCE6F2] rounded-2xl p-6">
+              <h3 className="font-bold text-[#0F2A52] mb-3">Included</h3>
               <ul className="space-y-2 text-sm text-stone-700">
                 {tour.inclusions.map((i) => (
                   <li key={i} className="flex items-start">
-                    <span aria-hidden="true" className="text-[#EA580C] mr-2 font-bold">✓</span>
+                    <span aria-hidden="true" className="text-[#1F4BA5] mr-2 font-bold">✓</span>
                     <span>{i}</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="bg-white border border-[#E8DFD3] rounded-2xl p-6">
-              <h3 className="font-bold text-[#1C1917] mb-3">Not included (available on request)</h3>
+            <div className="bg-white border border-[#DCE6F2] rounded-2xl p-6">
+              <h3 className="font-bold text-[#0F2A52] mb-3">Not included (available on request)</h3>
               <ul className="space-y-2 text-sm text-stone-700">
                 {tour.exclusions.map((e) => (
                   <li key={e} className="flex items-start">
-                    <span aria-hidden="true" className="text-stone-400 mr-2 font-bold">–</span>
+                    <span aria-hidden="true" className="text-stone-600 mr-2 font-bold">–</span>
                     <span>{e}</span>
                   </li>
                 ))}
@@ -290,13 +290,13 @@ export default function OffersPage() {
 
         {/* Itinerary */}
         <section aria-labelledby="itinerary">
-          <h2 id="itinerary" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-4">
+          <h2 id="itinerary" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-4">
             Day-by-Day Itinerary
           </h2>
           <ol className="space-y-4">
             {tour.itinerary.map((d) => (
-              <li key={d.day} className="bg-white border border-[#E8DFD3] rounded-2xl overflow-hidden flex flex-col sm:flex-row">
-                <div className="relative sm:w-56 h-44 sm:h-auto shrink-0 bg-stone-200">
+              <li key={d.day} className="bg-white border border-[#DCE6F2] rounded-2xl overflow-hidden flex flex-col sm:flex-row">
+                <div className="relative sm:w-56 h-44 sm:h-auto shrink-0 bg-[#D6E5F6]">
                   <Image
                     src={getPhotoForItineraryDay(d.location, d.title)}
                     alt={`Day ${d.day}: ${d.title}`}
@@ -304,17 +304,17 @@ export default function OffersPage() {
                     sizes="(min-width: 640px) 224px, 100vw"
                     className="object-cover"
                   />
-                  <span className="absolute top-3 left-3 w-11 h-11 rounded-xl bg-[#EA580C] text-white font-headline font-extrabold flex items-center justify-center shadow">
+                  <span className="absolute top-3 left-3 w-11 h-11 rounded-xl bg-[#CC4A0A] text-white font-headline font-extrabold flex items-center justify-center shadow">
                     D{d.day}
                   </span>
                 </div>
                 <div className="p-5">
-                  <h3 className="font-bold text-[#1C1917]">
+                  <h3 className="font-bold text-[#0F2A52]">
                     Day {d.day}: {d.title}
                   </h3>
                   <p className="mt-1 text-sm text-stone-700 leading-relaxed">{d.description}</p>
                   {d.stayCity && d.stayCity !== 'Departure' && (
-                    <p className="mt-2 text-xs text-stone-500">Overnight: {d.stayCity}</p>
+                    <p className="mt-2 text-xs text-stone-600">Overnight: {d.stayCity}</p>
                   )}
                 </div>
               </li>
@@ -322,7 +322,7 @@ export default function OffersPage() {
           </ol>
           <p className="mt-4 text-sm text-stone-700">
             The Taj Mahal is closed on Fridays. We plan your dates so your Agra day never lands on a Friday.{' '}
-            <Link href={`/tours/${tour.slug}`} className="font-semibold underline text-[#C2410C]">
+            <Link href={`/tours/${tour.slug}`} className="font-semibold underline text-[#1F4BA5]">
               See the full tour page
             </Link>
             .
@@ -331,7 +331,7 @@ export default function OffersPage() {
 
         {/* Build your trip form */}
         <section aria-labelledby="build-trip-h" id="build-trip" className="scroll-mt-28">
-          <h2 id="build-trip-h" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-2">
+          <h2 id="build-trip-h" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-2">
             Build Your Trip &amp; Get a Free Quote
           </h2>
           <p className="text-sm text-stone-700 mb-4">
@@ -343,13 +343,13 @@ export default function OffersPage() {
 
         {/* Why private */}
         <section aria-labelledby="why">
-          <h2 id="why" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-4">
+          <h2 id="why" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-4">
             Why a Private Golden Triangle Tour
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {WHY_PRIVATE.map((w) => (
-              <div key={w.title} className="bg-white border border-[#E8DFD3] rounded-2xl p-5">
-                <h3 className="font-bold text-[#1C1917]">{w.title}</h3>
+              <div key={w.title} className="bg-white border border-[#DCE6F2] rounded-2xl p-5">
+                <h3 className="font-bold text-[#0F2A52]">{w.title}</h3>
                 <p className="mt-2 text-sm text-stone-700 leading-relaxed">{w.text}</p>
               </div>
             ))}
@@ -358,26 +358,26 @@ export default function OffersPage() {
 
         {/* Who it suits */}
         <section aria-labelledby="suits">
-          <h2 id="suits" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-4">
+          <h2 id="suits" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-4">
             Who This Tour Suits
           </h2>
           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-stone-700">
             {SUITS.map((s) => (
-              <li key={s} className="bg-white border border-[#E8DFD3] rounded-xl px-4 py-3">{s}</li>
+              <li key={s} className="bg-white border border-[#DCE6F2] rounded-xl px-4 py-3">{s}</li>
             ))}
           </ul>
         </section>
 
         {/* How to book */}
         <section aria-labelledby="book">
-          <h2 id="book" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-4">
+          <h2 id="book" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-4">
             How to Book
           </h2>
           <ol className="grid grid-cols-1 md:grid-cols-4 gap-4">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="bg-white border border-[#E8DFD3] rounded-2xl p-5">
-                <span className="block font-headline text-3xl font-extrabold text-[#EA580C]">{i + 1}</span>
-                <h3 className="mt-1 font-bold text-[#1C1917] text-sm">{s.title}</h3>
+              <li key={s.title} className="bg-white border border-[#DCE6F2] rounded-2xl p-5">
+                <span className="block font-headline text-3xl font-extrabold text-[#1F4BA5]">{i + 1}</span>
+                <h3 className="mt-1 font-bold text-[#0F2A52] text-sm">{s.title}</h3>
                 <p className="mt-2 text-sm text-stone-700 leading-relaxed">{s.text}</p>
               </li>
             ))}
@@ -387,13 +387,13 @@ export default function OffersPage() {
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-sm uppercase tracking-wider transition-all"
+              className="px-6 py-3 rounded-full bg-[#CC4A0A] hover:bg-[#A93C06] text-white font-bold text-sm transition-all"
             >
               Get a Free Quote on WhatsApp
             </a>
             <a
               href={`tel:${PHONE_TEL}`}
-              className="px-6 py-3 rounded-xl bg-stone-900 hover:bg-black text-white font-bold text-sm uppercase tracking-wider transition-all"
+              className="px-6 py-3 rounded-full bg-white hover:bg-[#EAF2FB] text-[#1F4BA5] font-bold text-sm transition-all border border-[#1F4BA5]"
             >
               Call {PHONE_DISPLAY}
             </a>
@@ -405,13 +405,13 @@ export default function OffersPage() {
 
         {/* FAQs: rendered in HTML, not click-to-reveal */}
         <section aria-labelledby="faq">
-          <h2 id="faq" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-4">
+          <h2 id="faq" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-4">
             Golden Triangle Tour: Common Questions
           </h2>
           <div className="space-y-4">
             {FAQS.map((f) => (
-              <div key={f.q} className="bg-white border border-[#E8DFD3] rounded-xl p-5">
-                <h3 className="font-bold text-[#1C1917] text-sm sm:text-base">{f.q}</h3>
+              <div key={f.q} className="bg-white border border-[#DCE6F2] rounded-xl p-5">
+                <h3 className="font-bold text-[#0F2A52] text-sm sm:text-base">{f.q}</h3>
                 <p className="mt-2 text-sm text-stone-700 leading-relaxed">{f.a}</p>
               </div>
             ))}
@@ -420,20 +420,20 @@ export default function OffersPage() {
 
         {/* Related */}
         <section aria-labelledby="more" className="text-sm text-stone-700">
-          <h2 id="more" className="font-headline text-xl font-extrabold text-[#1C1917] uppercase mb-3">
+          <h2 id="more" className="font-headline text-xl font-extrabold text-[#0F2A52] mb-3">
             Want a Longer Trip?
           </h2>
           <p>
             See the{' '}
-            <Link href="/tours/golden-triangle-tour" className="font-semibold underline text-[#C2410C]">
+            <Link href="/tours/golden-triangle-tour" className="font-semibold underline text-[#1F4BA5]">
               6-day Golden Triangle tour
             </Link>
             , the{' '}
-            <Link href="/tours/golden-triangle-ranthambore" className="font-semibold underline text-[#C2410C]">
+            <Link href="/tours/golden-triangle-ranthambore" className="font-semibold underline text-[#1F4BA5]">
               Golden Triangle with Ranthambore tiger safari
             </Link>
             , or{' '}
-            <Link href="/tours/delhi-agra-jaipur-udaipur-tour" className="font-semibold underline text-[#C2410C]">
+            <Link href="/tours/delhi-agra-jaipur-udaipur-tour" className="font-semibold underline text-[#1F4BA5]">
               the Golden Triangle with Udaipur
             </Link>
             .
@@ -442,7 +442,7 @@ export default function OffersPage() {
 
         {/* Country offers */}
         <section aria-labelledby="country-offers">
-          <h2 id="country-offers" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-4">
+          <h2 id="country-offers" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-4">
             2027 Country Offers
           </h2>
           <p className="text-sm text-stone-700 mb-4">
@@ -453,9 +453,9 @@ export default function OffersPage() {
               <li key={c.slug}>
                 <Link
                   href={`/offers/${c.slug}`}
-                  className="block h-full bg-white border border-[#E8DFD3] rounded-2xl overflow-hidden hover:border-[#EA580C] hover:shadow-md transition-all"
+                  className="block h-full bg-white border border-[#DCE6F2] rounded-2xl overflow-hidden hover:border-[#1F4BA5] transition-all"
                 >
-                  <div className="relative h-40 bg-stone-200">
+                  <div className="relative h-40 bg-[#D6E5F6]">
                     <Image
                       src={
                         Array.from(new Set(c.recommendedTourSlugs.map((sl) => ALL_TOURS.find((t) => t.slug === sl)?.primaryImage).filter(Boolean)))[ci] ??
@@ -468,9 +468,9 @@ export default function OffersPage() {
                     />
                   </div>
                   <div className="p-5">
-                  <span className="block font-headline font-bold text-[#1C1917] uppercase">India Tours {c.label}</span>
+                  <span className="block font-headline font-bold text-[#0F2A52]">India Tours {c.label}</span>
                   <span className="block text-xs text-stone-600 mt-1">{c.metaDescription}</span>
-                  <span className="block mt-3 text-sm font-semibold text-[#EA580C]">See the offer &rarr;</span>
+                  <span className="block mt-3 text-sm font-semibold text-[#1F4BA5]">See the offer</span>
                   </div>
                 </Link>
               </li>
@@ -480,26 +480,26 @@ export default function OffersPage() {
 
         {/* All packages */}
         <section aria-labelledby="all-packages">
-          <h2 id="all-packages" className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase mb-4">
+          <h2 id="all-packages" className="font-headline text-2xl font-extrabold text-[#0F2A52] mb-4">
             All 2027 Tour Packages
           </h2>
           <div className="space-y-8">
             {PACKAGE_GROUPS.map((g) => (
               <div key={g.category}>
-                <h3 className="font-headline text-lg font-bold text-[#1C1917] uppercase mb-3">{g.heading}</h3>
+                <h3 className="font-headline text-lg font-bold text-[#0F2A52] mb-3">{g.heading}</h3>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {g.tours.map((t) => (
                     <li key={t.slug}>
                       <Link
                         href={`/tours/${t.slug}`}
-                        className="flex gap-3 items-center h-full bg-white border border-[#E8DFD3] rounded-xl p-2.5 hover:border-[#EA580C] transition-colors"
+                        className="flex gap-3 items-center h-full bg-white border border-[#DCE6F2] rounded-xl p-2.5 hover:border-[#1F4BA5] transition-colors"
                       >
-                        <span className="relative w-20 h-16 rounded-lg overflow-hidden shrink-0 bg-stone-200">
+                        <span className="relative w-20 h-16 rounded-lg overflow-hidden shrink-0 bg-[#D6E5F6]">
                           <Image src={t.primaryImage} alt={clientPhotoAlt(t.primaryImage, t.title)} fill sizes="80px" className="object-cover" />
                         </span>
                         <span className="min-w-0">
-                          <span className="block font-semibold text-[#1C1917] text-sm leading-snug">{t.title}</span>
-                          <span className="block text-xs text-stone-500 mt-0.5">{t.durationLabel}</span>
+                          <span className="block font-semibold text-[#0F2A52] text-sm leading-snug">{t.title}</span>
+                          <span className="block text-xs text-stone-600 mt-0.5">{t.durationLabel}</span>
                         </span>
                       </Link>
                     </li>
