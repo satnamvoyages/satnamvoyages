@@ -66,11 +66,11 @@ export const CAB_FLEET: CabVehicle[] = [
     minKmPerDay: 250,
     image: '/assets/fleet/luxury-suv.svg',
     features: [
-      'VIP protocol appearance & tinted privacy glass',
+      'Spacious premium cabin',
       'High ground clearance for rugged terrain & wildlife safaris',
       'Premium surround sound system',
       'Complimentary onboard refreshments & Wi-Fi',
-      'Elite senior concierge driver in suit'
+      'Experienced English-speaking driver'
     ],
     idealFor: 'Delegates, corporate leadership, luxury seekers, and VIP diplomatic tours'
   },

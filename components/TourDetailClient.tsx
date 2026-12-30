@@ -1,58 +1,37 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import {
-  Calendar,
-  Clock,
-  MapPin,
-  CheckCircle2,
-  XCircle,
-  Car,
-  Hotel,
-  MessageSquare,
-  ShieldCheck,
-  ChevronDown,
-  Camera,
-  X,
-  Sparkles,
-  Phone,
-  AlertTriangle,
-  Route,
-  Sun,
-} from 'lucide-react';
+import { AlertTriangle, BadgeCheck, CalendarX, Camera, Check, ChevronDown, ChevronLeft, ChevronRight, PlaneLanding, Route, X } from 'lucide-react';
 import type { TourPackage } from '@/lib/types';
-import { ItineraryBookingForm } from './ItineraryBookingForm';
+import { QuoteForm } from './QuoteForm';
+import { TourCard, plainRoute, plainTitle } from './TourCard';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { getPhotoForItineraryDay, getBentoGalleryPhotos } from '@/lib/data/itineraryImages';
 import { pickClientPhotos, tagsFromText, clientPhotoAlt } from '@/lib/data/clientPhotosData';
 import { DRIVE_LEGS, tourVisitsAgra, getRelatedTours } from '@/lib/data/toursData';
-import { PHONE_TEL, PHONE_DISPLAY, PHONE_WHATSAPP, TRIPADVISOR_URL, OFFICES } from '@/lib/constants';
+import { PHONE_TEL, PHONE_DISPLAY, PHONE_WHATSAPP, TRIPADVISOR_URL, OFFICE_LINE } from '@/lib/constants';
 import { GOLDEN_TRIANGLE_LENGTHS, type Faq } from '@/lib/data/tourFaqs';
 
+/** The site-wide phone bar scrolls to this id, so keep it in step with MobileBottomNav. */
+const FORM_ID = 'itinerary-booking-form-section';
+
 const VEHICLE_OPTIONS = [
-  {
-    name: 'Sedan (Dzire / Etios)',
-    capacity: 'Up to 3 Passengers + 2 Bags',
-    ideal: 'Couples & Solo Travelers',
-    photo: '',
-    features: ['AC', 'Mineral Water', 'Luggage Boot'],
-  },
-  {
-    name: 'Toyota Innova Crysta SUV',
-    capacity: 'Up to 6 Passengers + 4 Bags',
-    ideal: 'Families & Small Groups (Most Popular)',
-    photo: '/client/client-new-1.jpeg',
-    features: ['Dual AC', 'Captain Seats', 'Highway Smooth'],
-  },
-  {
-    name: 'Luxury Tempo Traveller',
-    capacity: 'Sizes for every group, small or large',
-    ideal: 'Large Family Groups & Friends',
-    photo: '/client/client-new-6.jpeg',
-    features: ['Pushback Seats', 'Individual AC Vents', 'Big Luggage Space'],
-  },
+  { name: 'Sedan', text: 'Dzire or Etios. For up to 3 people and 2 bags.', photo: '/assets/fleet/sedan.svg', alt: 'Drawing of a sedan', position: '50% 50%' },
+  { name: 'Toyota Innova Crysta', text: 'For up to 6 people and 4 bags.', photo: '/client/client-new-1.jpeg', alt: '', position: '50% 62%' },
+  { name: 'Tempo Traveller', text: 'For larger families and groups, with reclining seats.', photo: '/client/client-new-6.jpeg', alt: '', position: '50% 65%' },
 ];
+
+const FACTS = [
+  { icon: BadgeCheck, title: 'English-speaking driver', text: 'The same driver for your whole trip' },
+  { icon: PlaneLanding, title: 'Pickup in Delhi', text: 'From the airport or your hotel' },
+  { icon: Route, title: 'Change anything', text: 'Add days, places or hotels' },
+  { icon: CalendarX, title: 'Cancel up to 48 hours before', text: 'See the cancellation policy', href: '/cancellation-policy' },
+];
+
+const h2 = 'text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F2A52]';
+const link = 'font-bold text-[#1F4BA5] underline underline-offset-4';
 
 interface TourDetailProps {
   tour: TourPackage;
@@ -69,790 +48,341 @@ interface TourDetailProps {
 export const TourDetailClient: React.FC<TourDetailProps> = ({ tour, guides = [], region, faqs = [], lastUpdated }) => {
   const [openDays, setOpenDays] = useState<Set<number>>(() => new Set([1]));
   const allDaysOpen = openDays.size === tour.itinerary.length;
-  const [selectedTier, setSelectedTier] = useState<'Standard' | 'Deluxe' | 'Luxury'>('Deluxe');
-  const [selectedVehicle, setSelectedVehicle] = useState<'Sedan' | 'Innova Crysta' | 'Tempo Traveller'>('Innova Crysta');
-  const [activePhotoModalIndex, setActivePhotoModalIndex] = useState<number | null>(null);
+  const [photoIndex, setPhotoIndex] = useState<number | null>(null);
 
-  const bentoPhotos = useMemo(() => getBentoGalleryPhotos(tour.primaryImage, tour.galleryImages), [tour]);
-
-  const visitsAgra = useMemo(() => tourVisitsAgra(tour), [tour]);
+  const title = plainTitle(tour.title);
+  const photos = useMemo(() => getBentoGalleryPhotos(tour.primaryImage, tour.galleryImages), [tour]);
   const relatedTours = useMemo(() => getRelatedTours(tour.slug, 4), [tour.slug]);
-
-  const scrollToBookingForm = () => {
-    const el = document.getElementById('itinerary-booking-form-section');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  const whatsappInquiryUrl = `https://wa.me/${PHONE_WHATSAPP}?text=${encodeURIComponent(
-    `Hello Satnam Voyages! I am interested in booking "${tour.title}" (${tour.durationLabel}) with a ${selectedVehicle} (hotel preference: ${selectedTier}). Please share availability and a quote.`
-  )}`;
-
-  const relevantMoments = useMemo(
+  const guestPhotos = useMemo(
     () =>
-      // Skip the hero image so the same photo isn't shown twice on the page.
+      // Skip photos already in the gallery so none is shown twice.
       pickClientPhotos(
         tagsFromText(`${tour.slug} ${tour.title} ${tour.route} ${tour.itinerary.map((d) => d.location).join(' ')}`),
         tour.slug,
-        4
+        8
       )
-        .filter((m) => m.image !== tour.primaryImage)
+        .filter((m) => !photos.includes(m.image))
         .slice(0, 3),
-    [tour]
+    [tour, photos]
   );
 
+  const viewerOpen = photoIndex !== null;
+  useEffect(() => {
+    if (!viewerOpen) return;
+    const step = (n: number) => setPhotoIndex((i) => (i === null ? i : (i + n + photos.length) % photos.length));
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setPhotoIndex(null);
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    };
+    document.addEventListener('keydown', onKeyDown);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = overflow;
+    };
+  }, [viewerOpen, photos.length]);
+
+  const whatsappHref = `https://wa.me/${PHONE_WHATSAPP}?text=${encodeURIComponent(
+    `Hello Satnam Voyages, I would like a quote for "${title}" (${tour.durationLabel}).`
+  )}`;
+
   return (
-    <div className="min-h-screen bg-[#FAF6F0] pb-28 font-montserrat">
-      {/* Main Title & Key Specs Header */}
-      <div className="bg-white border-b border-[#E8DFD3] pt-6 pb-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-[#EA580C] font-bold text-xs uppercase tracking-wider font-headline">
-                  {tour.category}
-                </span>
-                <span className="px-3 py-1 rounded-full bg-[#FAF6F0] border border-[#E8DFD3] text-stone-700 text-xs font-semibold flex items-center">
-                  <Clock className="w-3.5 h-3.5 mr-1 text-[#EA580C]" />
-                  {tour.durationLabel}
-                </span>
-                {tour.bestSeason && (
-                  <span className="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-semibold flex items-center">
-                    <Sun className="w-3.5 h-3.5 mr-1 text-amber-500" />
-                    Best season: {tour.bestSeason}
-                  </span>
-                )}
-                <span className="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold flex items-center">
-                  <ShieldCheck className="w-3.5 h-3.5 mr-1 text-emerald-600" />
-                  100% Private Group Tour
-                </span>
-              </div>
-
-              <h1 className="font-headline text-2xl sm:text-4xl font-extrabold tracking-tight text-[#1C1917] uppercase leading-tight">
-                {tour.title}
-              </h1>
-
-              <p className="text-stone-600 text-sm sm:text-base leading-relaxed max-w-4xl">{tour.subtitle}</p>
-
-              <div className="flex items-center text-xs text-stone-600 pt-1">
-                <MapPin className="w-4 h-4 text-[#EA580C] mr-1.5 shrink-0" />
-                <span className="font-semibold text-stone-900 mr-1">Route:</span>
-                <span className="break-words">{tour.route}</span>
-              </div>
-
-              <p className="text-xs text-stone-600 pt-1">
-                Run by our own team, with offices in {OFFICES} ·{' '}
-                <a href={TRIPADVISOR_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#C2410C] underline">
-                  Read our guest reviews on Tripadvisor
-                </a>
-              </p>
-            </div>
-
-            <div className="flex items-center sm:items-end lg:flex-col lg:items-end justify-between gap-3 bg-[#FAF6F0] p-4 rounded-2xl border border-[#E8DFD3] shrink-0">
-              <div className="lg:text-right">
-                <span className="text-[10px] text-stone-500 uppercase font-bold block font-headline tracking-wider">Private tour</span>
-                <span className="text-xl sm:text-2xl font-extrabold text-[#1C1917] font-headline">Free Custom Quote</span>
-                <span className="text-[10px] text-stone-400 block">Car, chauffeur, fuel &amp; tolls included. Hotels on request.</span>
-              </div>
-              <button
-                onClick={scrollToBookingForm}
-                className="px-6 py-2.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-xs uppercase tracking-wider shadow-md shadow-orange-600/20 transition-all font-headline"
-              >
-                Fill Booking Form ↓
-              </button>
-            </div>
-          </div>
+    <div className="bg-white pb-28 lg:pb-20 font-montserrat">
+      {/* TITLE */}
+      <header className="bg-[#EAF2FB]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 sm:pb-28">
+          <nav aria-label="Breadcrumb" className="text-sm text-[#24416B]">
+            <Link href="/" className="hover:underline">Home</Link>
+            <span className="mx-2">/</span>
+            <Link href="/tours" className="hover:underline">Tours</Link>
+            {region && (
+              <>
+                <span className="mx-2">/</span>
+                <Link href={region.href} className="hover:underline">{tour.category}</Link>
+              </>
+            )}
+          </nav>
+          <h1 className="mt-4 max-w-4xl text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-[#0F2A52]">{title}</h1>
+          <p className="mt-3 max-w-3xl text-base sm:text-lg text-[#24416B]">{tour.subtitle}</p>
+          <dl className="mt-5 grid gap-x-8 gap-y-2 sm:flex sm:flex-wrap text-base text-[#0F2A52]">
+            <div className="flex gap-2"><dt className="font-bold">Length:</dt><dd>{tour.durationLabel}</dd></div>
+            <div className="flex gap-2"><dt className="font-bold">Route:</dt><dd>{plainRoute(tour.route)}</dd></div>
+            {tour.bestSeason && <div className="flex gap-2"><dt className="font-bold shrink-0">Best time:</dt><dd>{tour.bestSeason}</dd></div>}
+          </dl>
         </div>
-      </div>
+      </header>
 
-      {/* BENTO-BOX PHOTO GALLERY */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <div className="relative rounded-3xl overflow-hidden border border-[#E8DFD3] shadow-md bg-stone-900">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-1.5 h-[340px] sm:h-[420px] lg:h-[480px]">
-            <div
-              className="md:col-span-2 relative overflow-hidden group cursor-pointer h-full"
-              onClick={() => setActivePhotoModalIndex(0)}
+      {/* PHOTOS */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 sm:-mt-20">
+        <div className="relative grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-2 h-[280px] sm:h-[400px] lg:h-[460px] rounded-3xl overflow-hidden bg-white">
+          {photos.slice(0, 5).map((src, i) => (
+            <button
+              key={src}
+              type="button"
+              onClick={() => setPhotoIndex(i)}
+              aria-label={`Open photo ${i + 1} of ${photos.length}`}
+              className={`group relative overflow-hidden bg-[#D6E5F6] ${i === 0 ? 'md:col-span-2 md:row-span-2' : 'hidden md:block'}`}
             >
               <Image
-                src={bentoPhotos[0]}
-                alt={clientPhotoAlt(bentoPhotos[0], tour.title)}
+                src={src}
+                alt={i === 0 ? clientPhotoAlt(src, title) : clientPhotoAlt(src, `${title}, photo ${i + 1}`)}
                 fill
-                priority
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
+                priority={i === 0}
+                sizes={i === 0 ? '(min-width: 768px) 50vw, 100vw' : '25vw'}
+                className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
-              <div className="absolute bottom-4 left-4">
-                <span className="px-3 py-1 rounded-full bg-black/70 backdrop-blur text-white text-xs font-bold font-headline uppercase flex items-center">
-                  <MapPin className="w-3.5 h-3.5 text-[#EA580C] mr-1" />
-                  {tour.route.split('➔')[0].trim()} and beyond
-                </span>
-              </div>
-            </div>
-
-            <div className="hidden md:flex flex-col gap-1.5 h-full">
-              {[1, 2].map((i) => (
-                <div key={i} className="relative flex-1 overflow-hidden group cursor-pointer" onClick={() => setActivePhotoModalIndex(i)}>
-                  {bentoPhotos[i] && (
-                    <Image
-                      src={bentoPhotos[i]}
-                      alt={`${tour.title}, photo ${i + 1}`}
-                      fill
-                      sizes="25vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-black/20 group-hover:bg-black/0 transition-colors"></div>
-                </div>
-              ))}
-            </div>
-
-            <div className="hidden md:flex flex-col gap-1.5 h-full">
-              {[3, 4].map((i) => (
-                <div key={i} className="relative flex-1 overflow-hidden group cursor-pointer" onClick={() => setActivePhotoModalIndex(i)}>
-                  {bentoPhotos[i] && (
-                    <Image
-                      src={bentoPhotos[i]}
-                      alt={`${tour.title}, photo ${i + 1}`}
-                      fill
-                      sizes="25vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-700"
-                    />
-                  )}
-                  <div className="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors"></div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <button
-            onClick={() => setActivePhotoModalIndex(0)}
-            className="absolute bottom-4 right-4 px-4 py-2 rounded-xl bg-white/95 hover:bg-white text-stone-900 font-bold text-xs uppercase tracking-wider backdrop-blur shadow-lg transition-all flex items-center space-x-2 font-headline"
-          >
-            <Camera className="w-4 h-4 text-[#EA580C]" />
-            <span>View All Photos ({bentoPhotos.length})</span>
+            </button>
+          ))}
+          <button type="button" onClick={() => setPhotoIndex(0)} className="absolute bottom-4 right-4 h-11 px-5 rounded-full bg-white hover:bg-[#EAF2FB] text-[#0F2A52] text-sm font-bold inline-flex items-center gap-2 transition-colors">
+            <Camera className="w-4 h-4" aria-hidden="true" /> See {photos.length} photos
           </button>
         </div>
-      </div>
 
-      {/* QUICK TRUST ATTRIBUTES STRIP */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="bg-white rounded-2xl p-4 sm:p-5 border border-[#E8DFD3] shadow-sm grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs font-montserrat">
-          <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-xl bg-orange-50 text-[#EA580C] flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <strong className="block text-stone-900 font-headline uppercase text-[11px]">Private Chauffeur</strong>
-              <span className="text-stone-500 text-[11px]">English speaking, uniformed</span>
-            </div>
-          </div>
-
-          <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-              <CheckCircle2 className="w-5 h-5" />
-            </div>
-            <div>
-              <strong className="block text-stone-900 font-headline uppercase text-[11px]">Free Cancellation</strong>
-              <span className="text-stone-500 text-[11px]">Up to 48 hours prior</span>
-            </div>
-          </div>
-
-          <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-              <Car className="w-5 h-5" />
-            </div>
-            <div>
-              <strong className="block text-stone-900 font-headline uppercase text-[11px]">Doorstep Pickup</strong>
-              <span className="text-stone-500 text-[11px]">Delhi Airport (T3) / Hotel</span>
-            </div>
-          </div>
-
-          <div className="flex items-center space-x-3">
-            <div className="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-              <Sparkles className="w-5 h-5" />
-            </div>
-            <div>
-              <strong className="block text-stone-900 font-headline uppercase text-[11px]">Tailored Itinerary</strong>
-              <span className="text-stone-500 text-[11px]">100% customizable schedule</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* MAIN TWO-COLUMN LAYOUT */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-          {/* LEFT: Journey Details */}
-          <div className="lg:col-span-2 space-y-10">
-            <section className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E8DFD3] shadow-sm space-y-6">
+        <ul className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-4">
+          {FACTS.map(({ icon: Icon, title: t, text, href }) => (
+            <li key={t} className="flex items-start gap-3">
+              <Icon className="w-5 h-5 mt-0.5 shrink-0 text-[#1F4BA5]" aria-hidden="true" />
               <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C] block font-headline mb-1">
-                  Introduction
-                </span>
-                <h2 className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase">Journey Overview</h2>
+                <p className="text-base font-bold text-[#0F2A52]">{t}</p>
+                <p className="text-sm text-stone-600">{href ? <Link href={href} className="underline underline-offset-4 hover:text-[#1F4BA5]">{text}</Link> : text}</p>
               </div>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-              <p className="text-stone-700 text-sm sm:text-base leading-relaxed font-montserrat">{tour.overview}</p>
-
-              {tour.highlights.length > 0 && <div>
-                <h3 className="text-xs font-bold uppercase tracking-wider text-stone-900 mb-3 font-headline">
-                  Curated Tour Highlights
-                </h3>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {tour.highlights.map((h, i) => (
-                    <div key={i} className="flex items-start text-xs sm:text-sm text-stone-700 bg-[#FAF6F0] p-3 rounded-xl border border-[#E8DFD3]/80">
-                      <CheckCircle2 className="w-4 h-4 text-[#EA580C] mr-2.5 shrink-0 mt-0.5" />
-                      <span className="font-medium">{h}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>}
-            </section>
-
-            {/* GOLDEN TRIANGLE: HOW MANY DAYS? */}
-            {GOLDEN_TRIANGLE_LENGTHS.some((l) => l.slug === tour.slug) && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E8DFD3] shadow-sm space-y-4">
-                <h2 className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase">How Many Days Do You Need?</h2>
-                <p className="text-sm text-stone-700">
-                  The same Delhi, Agra and Jaipur circuit runs in four lengths. All are private, with one car and chauffeur throughout.
-                </p>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-sm">
-                    <thead>
-                      <tr className="border-b border-[#E8DFD3] text-xs uppercase tracking-wider text-stone-500">
-                        <th className="py-2 pr-4">Length</th>
-                        <th className="py-2 pr-4">Pace</th>
-                        <th className="py-2">What it covers</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {GOLDEN_TRIANGLE_LENGTHS.map((l) => (
-                        <tr key={l.slug} className={`border-b border-[#E8DFD3]/60 align-top ${l.slug === tour.slug ? 'bg-orange-50' : ''}`}>
-                          <td className="py-3 pr-4 font-bold whitespace-nowrap">
-                            {l.slug === tour.slug ? (
-                              <span>{l.days} (this tour)</span>
-                            ) : (
-                              <Link href={`/tours/${l.slug}`} className="text-[#C2410C] underline">
-                                {l.days} Golden Triangle tour
-                              </Link>
-                            )}
-                          </td>
-                          <td className="py-3 pr-4 text-stone-700">{l.pace}</td>
-                          <td className="py-3 text-stone-700">{l.adds}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </section>
+      {/* The form sits between the two halves in the page order, so phones reach it before the FAQ. */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_1fr] gap-x-10 gap-y-12">
+        <div className="min-w-0 space-y-12">
+          <section aria-labelledby="overview">
+            <h2 id="overview" className={h2}>About this tour</h2>
+            <p className="mt-4 text-base text-stone-700 leading-relaxed max-w-[70ch]">{tour.overview}</p>
+            {tour.highlights.length > 0 && (
+              <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-base text-stone-700">
+                {tour.highlights.map((h) => (
+                  <li key={h} className="flex gap-2.5"><Check className="w-5 h-5 mt-0.5 shrink-0 text-[#1F4BA5]" aria-hidden="true" /> {h}</li>
+                ))}
+              </ul>
             )}
+          </section>
 
-            {/* TAJ MAHAL FRIDAY CLOSURE NOTICE */}
-            {visitsAgra && (
-              <div className="flex items-start gap-3 bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs sm:text-sm text-amber-900 font-montserrat">
-                <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
-                <p>
-                  <strong>Please note:</strong> the Taj Mahal is closed to visitors every Friday. We plan the Agra day of this
-                  tour around that, so tell us your travel dates when you enquire.
-                </p>
-              </div>
-            )}
-
-            {/* DAY-BY-DAY ITINERARY: every day is rendered in the HTML; <details> only controls visibility. */}
-            <section className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E8DFD3] shadow-sm space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E8DFD3] pb-4">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C] block font-headline">
-                    Complete Day-by-Day Schedule
-                  </span>
-                  <h2 className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase">
-                    {tour.itinerary.length === 1 ? 'Detailed Itinerary' : `Detailed Itinerary (${tour.itinerary.length} Days)`}
-                  </h2>
-                </div>
-                {tour.itinerary.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setOpenDays(allDaysOpen ? new Set() : new Set(tour.itinerary.map((d) => d.day)))
-                    }
-                    className="text-xs font-bold text-[#EA580C] hover:text-[#C2410C] uppercase tracking-wider font-headline"
-                  >
-                    {allDaysOpen ? 'Collapse All' : 'Expand All Days'}
-                  </button>
-                )}
-              </div>
-
-              <div className="space-y-5">
-                {tour.itinerary.map((day) => {
-                  const isExpanded = openDays.has(day.day);
-                  const dayPhoto = getPhotoForItineraryDay(day.location, day.title);
-                  const leg = DRIVE_LEGS[day.location];
-
-                  return (
-                    <details
-                      key={day.day}
-                      open={isExpanded}
-                      onToggle={(e) => {
-                        const nowOpen = (e.currentTarget as HTMLDetailsElement).open;
-                        setOpenDays((prev) => {
-                          if (prev.has(day.day) === nowOpen) return prev;
-                          const next = new Set(prev);
-                          if (nowOpen) next.add(day.day);
-                          else next.delete(day.day);
-                          return next;
-                        });
-                      }}
-                      className="group/day border border-[#E8DFD3] rounded-2xl overflow-hidden shadow-xs hover:border-[#EA580C]/40 transition-all bg-white"
-                    >
-                      <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer w-full text-left p-4 sm:p-5 bg-[#FAF6F0]/70 hover:bg-[#F5ECE0] flex items-center justify-between transition-colors gap-4">
-                        <div className="flex items-center space-x-4">
-                          <span className="w-10 h-10 rounded-xl bg-[#EA580C] text-white font-bold text-[11px] leading-tight text-center flex items-center justify-center shrink-0 font-headline shadow-sm">
-                            Day {day.day}
-                          </span>
-                          <div>
-                            <h3 className="font-bold text-[#1C1917] text-sm sm:text-base font-headline uppercase leading-snug">
-                              {day.title}
-                            </h3>
-                            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs text-stone-500 font-montserrat">
-                              <span className="text-[#EA580C] font-semibold flex items-center">
-                                <MapPin className="w-3.5 h-3.5 mr-1" />
-                                {day.location}
-                              </span>
-                              {leg && (
-                                <span className="flex items-center">
-                                  <Route className="w-3.5 h-3.5 mr-1 text-stone-400" />
-                                  approx. {leg.km} km · {leg.time}
-                                </span>
-                              )}
-                              {day.stayCity && day.stayCity !== 'Departure' && (
-                                <span>
-                                  • Overnight: <strong className="text-stone-800">{day.stayCity}</strong>
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center space-x-2 shrink-0">
-                          <span className="text-[11px] text-stone-400 uppercase font-bold hidden sm:inline font-headline">
-                            {isExpanded ? 'Hide' : 'View Details'}
-                          </span>
-                          <ChevronDown className="w-5 h-5 text-stone-500 transition-transform group-open/day:rotate-180 group-open/day:text-[#EA580C]" />
-                        </div>
-                      </summary>
-
-                      <div className="p-5 sm:p-6 border-t border-stone-100 bg-white font-montserrat space-y-4">
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 items-start">
-                          <div className="sm:col-span-1 rounded-2xl overflow-hidden h-48 sm:h-44 bg-stone-900 border border-[#E8DFD3] relative group">
-                            <Image
-                              src={dayPhoto}
-                              alt={`Day ${day.day}: ${day.title}`}
-                              fill
-                              sizes="(min-width: 640px) 240px, 100vw"
-                              className="object-cover group-hover:scale-105 transition-transform duration-500"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
-                            <span className="absolute bottom-2 left-2 text-[10px] text-white font-bold bg-black/60 px-2 py-0.5 rounded backdrop-blur uppercase">
-                              {day.location}
-                            </span>
-                          </div>
-
-                          <div className="sm:col-span-2 space-y-3">
-                            <p className="text-stone-700 text-xs sm:text-sm leading-relaxed">{day.description}</p>
-
-                            {day.highlights && day.highlights.length > 0 && (
-                              <div>
-                                <span className="font-bold text-[#1C1917] text-xs block mb-1.5 font-headline uppercase">
-                                  Key Sightseeing &amp; Activities:
-                                </span>
-                                <ul className="flex flex-wrap gap-1.5">
-                                  {day.highlights.map((sight, idx) => (
-                                    <li key={idx} className="px-3 py-1 rounded-full bg-[#FAF6F0] text-[#EA580C] text-xs font-semibold border border-[#E8DFD3] flex items-center">
-                                      ★ {sight}
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            )}
-
-                            <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-stone-500 border-t border-stone-100">
-                              <span>
-                                Transport: <strong>Dedicated private AC vehicle with chauffeur</strong>
-                              </span>
-                              {day.stayCity && day.stayCity !== 'Departure' && (
-                                <span>
-                                  Hotel: <strong>not included</strong> (we can book one on request)
-                                </span>
-                              )}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </details>
-                  );
-                })}
-              </div>
-            </section>
-
-            {/* CLIENT MOMENTS FOR THIS ITINERARY */}
-            {relevantMoments.length > 0 && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E8DFD3] shadow-sm space-y-6">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C] block font-headline">
-                      Guest Memories
+          {GOLDEN_TRIANGLE_LENGTHS.some((l) => l.slug === tour.slug) && (
+            <section aria-labelledby="how-long">
+              <h2 id="how-long" className={h2}>How many days do you need?</h2>
+              <p className="mt-3 text-base text-stone-700">
+                You can see Delhi, Agra and Jaipur in four different lengths. Each one is private, with the same car and driver throughout.
+              </p>
+              <ul className="mt-5 divide-y divide-[#DCE6F2] border-y border-[#DCE6F2]">
+                {GOLDEN_TRIANGLE_LENGTHS.map((l) => (
+                  <li key={l.slug} className={`py-4 px-3 grid gap-1 sm:grid-cols-[190px_minmax(0,1fr)] sm:gap-5 text-base ${l.slug === tour.slug ? 'bg-[#EAF2FB]' : ''}`}>
+                    <span className="font-bold text-[#0F2A52]">
+                      {l.slug === tour.slug ? `${l.days} (this tour)` : <Link href={`/tours/${l.slug}`} className={link}>{l.days} Golden Triangle tour</Link>}
                     </span>
-                    <h2 className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase">Photos From Our Guests</h2>
-                  </div>
-                  <Link href="/gallery" className="text-xs font-bold text-[#EA580C] hover:text-[#C2410C] uppercase tracking-wider font-headline">
-                    View Full Gallery →
-                  </Link>
-                </div>
+                    <span className="text-stone-700"><strong className="text-[#0F2A52]">{l.pace}.</strong> {l.adds}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  {relevantMoments.map((m) => (
-                    <div key={m.id} className="relative h-48 rounded-2xl overflow-hidden bg-stone-200 border border-[#E8DFD3]">
-                      <Image
-                        src={m.image}
-                        alt={m.alt}
-                        fill
-                        sizes="(min-width: 640px) 33vw, 100vw"
-                        className="object-cover"
-                      />
-                    </div>
-                  ))}
-                </div>
-                <p className="text-sm text-stone-700">
-                  Read what past guests say about travelling with us in our{' '}
-                  <a href={TRIPADVISOR_URL} target="_blank" rel="noopener noreferrer" className="font-semibold text-[#C2410C] underline">
-                    Tripadvisor reviews
-                  </a>
-                  .
-                </p>
-              </section>
+          {/* Every day is in the HTML; <details> only controls visibility. */}
+          <section aria-labelledby="itinerary">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 id="itinerary" className={h2}>{tour.itinerary.length === 1 ? 'Your day' : 'Your trip, day by day'}</h2>
+              {tour.itinerary.length > 1 && (
+                <button type="button" onClick={() => setOpenDays(allDaysOpen ? new Set() : new Set(tour.itinerary.map((d) => d.day)))} className="h-11 px-5 rounded-full border border-[#1F4BA5] text-[#1F4BA5] hover:bg-[#EAF2FB] text-sm font-bold transition-colors">
+                  {allDaysOpen ? 'Close all days' : 'Open all days'}
+                </button>
+              )}
+            </div>
+            {tourVisitsAgra(tour) && (
+              <p className="mt-4 flex gap-3 rounded-2xl bg-[#FFF4E5] p-4 text-base text-[#5C3A00]">
+                <AlertTriangle className="w-5 h-5 mt-0.5 shrink-0" aria-hidden="true" />
+                <span><strong>The Taj Mahal is closed on Fridays.</strong> Tell us your dates and we will plan your Agra day around it.</span>
+              </p>
             )}
-
-            {/* FLEET OPTIONS */}
-            <section className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E8DFD3] shadow-sm space-y-6">
-              <div>
-                <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C] block font-headline mb-1">
-                  Private Transportation Fleet
-                </span>
-                <h2 className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase">Available Chauffeur Vehicles</h2>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                {VEHICLE_OPTIONS.map((v, i) => (
-                  <div key={i} className="bg-[#FAF6F0] rounded-2xl border border-[#E8DFD3] overflow-hidden p-4 space-y-3 flex flex-col justify-between">
-                    {/* Real photos of our own vehicles. TODO(owner): add a photo of the sedan. */}
-                    {v.photo ? (
-                      <div className="relative h-32 rounded-xl overflow-hidden">
-                        <Image src={v.photo} alt={clientPhotoAlt(v.photo, v.name)} fill sizes="(min-width: 640px) 240px, 100vw" className="object-cover" />
-                      </div>
-                    ) : (
-                      <div className="h-32 rounded-xl bg-white border border-[#E8DFD3] flex flex-col items-center justify-center text-[#EA580C]">
-                        <Car className="w-10 h-10" aria-hidden="true" />
-                        <span className="mt-1 text-[11px] font-semibold text-stone-500">{v.capacity}</span>
-                      </div>
-                    )}
-                    <div>
-                      <h4 className="font-bold text-stone-900 text-sm font-headline uppercase">{v.name}</h4>
-                      <p className="text-[11px] text-[#EA580C] font-semibold mt-0.5">{v.capacity}</p>
-                      <p className="text-xs text-stone-500 mt-1">{v.ideal}</p>
-                    </div>
-                    <div className="pt-2 border-t border-[#E8DFD3] flex flex-wrap gap-1">
-                      {v.features.map((f, fi) => (
-                        <span key={fi} className="text-[10px] bg-white px-2 py-0.5 rounded-md border border-[#E8DFD3] text-stone-600">
-                          {f}
+            <div className="mt-5 space-y-3">
+              {tour.itinerary.map((day) => {
+                const leg = DRIVE_LEGS[day.location];
+                const overnight = day.stayCity && day.stayCity !== 'Departure' ? day.stayCity : '';
+                return (
+                  <details
+                    key={day.day}
+                    open={openDays.has(day.day)}
+                    onToggle={(e) => {
+                      const nowOpen = e.currentTarget.open;
+                      setOpenDays((prev) => {
+                        if (prev.has(day.day) === nowOpen) return prev;
+                        const next = new Set(prev);
+                        if (nowOpen) next.add(day.day);
+                        else next.delete(day.day);
+                        return next;
+                      });
+                    }}
+                    className="group/day rounded-3xl border border-[#DCE6F2] bg-white overflow-hidden"
+                  >
+                    <summary className="list-none [&::-webkit-details-marker]:hidden cursor-pointer p-4 sm:p-5 flex items-center gap-4 hover:bg-[#F5F9FD] transition-colors">
+                      <span className="grid place-items-center h-11 px-4 shrink-0 rounded-full bg-[#0F2A52] text-white text-sm font-bold whitespace-nowrap">Day {day.day}</span>
+                      <span className="min-w-0 flex-1">
+                        <h3 className="text-base sm:text-lg font-bold leading-snug text-[#0F2A52]">{day.title}</h3>
+                        <span className="block mt-0.5 text-sm text-stone-600">
+                          {[plainRoute(day.location), leg && `about ${leg.km} km, ${leg.time}`, overnight && `night in ${overnight}`].filter(Boolean).join(' · ')}
                         </span>
-                      ))}
+                      </span>
+                      <ChevronDown className="w-5 h-5 shrink-0 text-[#1F4BA5] transition-transform group-open/day:rotate-180" aria-hidden="true" />
+                    </summary>
+                    <div className="px-4 sm:px-5 pb-5 grid grid-cols-1 sm:grid-cols-[220px_minmax(0,1fr)] gap-5">
+                      <div className="relative h-48 sm:h-44 rounded-2xl overflow-hidden bg-[#D6E5F6]">
+                        <Image src={getPhotoForItineraryDay(day.location, day.title)} alt={`Day ${day.day}: ${day.title}`} fill sizes="(min-width: 640px) 220px, 100vw" className="object-cover" />
+                      </div>
+                      <div>
+                        <p className="text-base text-stone-700 leading-relaxed">{day.description}</p>
+                        {day.highlights && day.highlights.length > 0 && (
+                          <ul className="mt-3 flex flex-wrap gap-2">
+                            {day.highlights.map((s) => <li key={s} className="px-3 py-1.5 rounded-full bg-[#EAF2FB] text-sm font-semibold text-[#0F2A52]">{s}</li>)}
+                          </ul>
+                        )}
+                        {overnight && <p className="mt-3 text-sm text-stone-600">The hotel is not included. We can book one for you if you ask.</p>}
+                      </div>
                     </div>
+                  </details>
+                );
+              })}
+            </div>
+          </section>
+
+          <section aria-labelledby="included">
+            <h2 id="included" className={h2}>What is included</h2>
+            <div className="mt-5 grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div className="rounded-3xl bg-[#EAF2FB] p-6">
+                <h3 className="text-lg font-bold text-[#0F2A52]">In your quote</h3>
+                <ul className="mt-3 space-y-2.5 text-base text-stone-700">
+                  {tour.inclusions.map((x) => <li key={x} className="flex gap-2.5"><Check className="w-5 h-5 mt-0.5 shrink-0 text-[#1F4BA5]" aria-hidden="true" /> {x}</li>)}
+                </ul>
+              </div>
+              <div className="rounded-3xl border border-[#DCE6F2] p-6">
+                <h3 className="text-lg font-bold text-[#0F2A52]">Not included</h3>
+                <ul className="mt-3 space-y-2.5 text-base text-stone-700">
+                  {tour.exclusions.map((x) => <li key={x} className="flex gap-2.5"><X className="w-5 h-5 mt-0.5 shrink-0 text-stone-500" aria-hidden="true" /> {x}</li>)}
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section aria-labelledby="vehicles">
+            <h2 id="vehicles" className={h2}>Your car</h2>
+            <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {VEHICLE_OPTIONS.map((v) => (
+                <div key={v.name}>
+                  {/* TODO(owner): replace the sedan drawing with a real photo. */}
+                  <div className="relative h-44 rounded-3xl overflow-hidden bg-[#EAF2FB]">
+                    <Image src={v.photo} alt={v.alt || clientPhotoAlt(v.photo, v.name)} fill unoptimized={v.photo.endsWith('.svg')} sizes="(min-width: 640px) 260px, 100vw" className="object-cover" style={{ objectPosition: v.position }} />
+                  </div>
+                  <h3 className="mt-3 text-base font-bold text-[#0F2A52]">{v.name}</h3>
+                  <p className="text-sm text-stone-600">{v.text}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        {/* QUOTE FORM */}
+        <aside className="lg:col-start-2 lg:row-start-1 lg:row-span-2">
+          <div id={FORM_ID} className="scroll-mt-[136px] lg:sticky lg:top-[128px]">
+            <div className="rounded-3xl bg-white border border-[#C9D6E8] shadow-[0_20px_50px_-25px_rgba(15,42,82,0.45)] p-5 sm:p-6">
+              <h2 className="text-2xl font-extrabold text-[#0F2A52]">Get your free quote</h2>
+              <p className="mt-1 text-sm text-stone-600">For this tour, on your dates. You pay nothing for a quote.</p>
+              <QuoteForm topic={title} source={`Tour page form (/tours/${tour.slug})`} formName="itinerary_booking_form" idPrefix="tour" narrow />
+            </div>
+            <p className="mt-4 text-center text-sm text-stone-700">
+              Prefer to talk? <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className={link}>WhatsApp</a> or <a href={`tel:${PHONE_TEL}`} className={`${link} whitespace-nowrap`}>{PHONE_DISPLAY}</a>
+            </p>
+          </div>
+        </aside>
+
+        <div className="min-w-0 space-y-12">
+          {guestPhotos.length > 0 && (
+            <section aria-labelledby="guests">
+              <h2 id="guests" className={h2}>Photos from our guests</h2>
+              <div className="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                {guestPhotos.map((m, i) => (
+                  <div key={m.id} className={`relative aspect-[4/5] rounded-3xl overflow-hidden bg-[#D6E5F6] ${i === 2 ? 'hidden sm:block' : ''}`}>
+                    <Image src={m.image} alt={m.alt} fill sizes="(min-width: 640px) 260px, 50vw" className="object-cover" />
                   </div>
                 ))}
               </div>
-            </section>
-
-            {/* Inclusions & Exclusions */}
-            <section className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E8DFD3] shadow-sm space-y-6">
-              <h2 className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase">What&apos;s Included &amp; Excluded</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="p-6 rounded-2xl bg-orange-50/60 border border-orange-200/80 space-y-3">
-                  <h3 className="text-xs font-bold text-[#EA580C] uppercase tracking-wider flex items-center font-headline">
-                    <CheckCircle2 className="w-4 h-4 text-[#EA580C] mr-1.5" />
-                    Included in Your Tour
-                  </h3>
-                  <ul className="space-y-2.5 text-xs sm:text-sm text-stone-700 font-montserrat">
-                    {tour.inclusions.map((inc, i) => (
-                      <li key={i} className="flex items-start">
-                        <CheckCircle2 className="w-4 h-4 text-[#EA580C] mr-2 shrink-0 mt-0.5" />
-                        <span>{inc}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="p-6 rounded-2xl bg-stone-50 border border-stone-200 space-y-3">
-                  <h3 className="text-xs font-bold text-stone-800 uppercase tracking-wider flex items-center font-headline">
-                    <XCircle className="w-4 h-4 text-rose-500 mr-1.5" />
-                    Not Included
-                  </h3>
-                  <ul className="space-y-2.5 text-xs sm:text-sm text-stone-600 font-montserrat">
-                    {tour.exclusions.map((exc, i) => (
-                      <li key={i} className="flex items-start">
-                        <XCircle className="w-4 h-4 text-rose-500 mr-2 shrink-0 mt-0.5" />
-                        <span>{exc}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            {/* BOOKING FORM */}
-            <section id="itinerary-booking-form-section" className="scroll-mt-24">
-              <ItineraryBookingForm
-                tourTitle={tour.title}
-                tourSlug={tour.slug}
-                durationLabel={tour.durationLabel}
-                defaultTier={selectedTier}
-                defaultVehicle={selectedVehicle}
-                isCompactSidebar={false}
-              />
-            </section>
-
-            {/* FAQ: plain HTML, always visible; same text as the FAQPage schema */}
-            {faqs.length > 0 && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E8DFD3] shadow-sm space-y-4">
-                <h2 className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase">Frequently Asked Questions</h2>
-                <div className="space-y-4">
-                  {faqs.map((f) => (
-                    <div key={f.q} className="rounded-2xl border border-[#E8DFD3] bg-[#FAF6F0] p-4">
-                      <h3 className="font-bold text-[#1C1917] text-sm sm:text-base">{f.q}</h3>
-                      <p className="mt-1.5 text-sm text-stone-700 leading-relaxed">{f.a}</p>
-                    </div>
-                  ))}
-                </div>
-                {lastUpdated && <p className="text-xs text-stone-500">Itinerary last updated {lastUpdated}.</p>}
-              </section>
-            )}
-
-            {/* RELATED TOURS */}
-            {relatedTours.length > 0 && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E8DFD3] shadow-sm space-y-6">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C] block font-headline mb-1">
-                    Keep exploring
-                  </span>
-                  <h2 className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase">Related Tours</h2>
-                </div>
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {relatedTours.map((t) => (
-                    <li key={t.slug}>
-                      <Link
-                        href={`/tours/${t.slug}`}
-                        className="flex gap-3 items-center bg-[#FAF6F0] rounded-2xl border border-[#E8DFD3] p-3 hover:border-[#EA580C]/50 transition-colors"
-                      >
-                        <div className="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-stone-200">
-                          <Image src={t.primaryImage} alt={clientPhotoAlt(t.primaryImage, t.title)} fill sizes="80px" className="object-cover" />
-                        </div>
-                        <div className="min-w-0">
-                          <span className="block text-sm font-bold text-[#1C1917] font-headline uppercase leading-snug">{t.title}</span>
-                          <span className="block text-xs text-stone-500 mt-0.5">{t.durationLabel}</span>
-                        </div>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                {region && (
-                  <p className="text-sm text-stone-700">
-                    See every itinerary in this region on our{' '}
-                    <Link href={region.href} className="font-semibold text-[#C2410C] underline">
-                      {region.label}
-                    </Link>{' '}
-                    page.
-                  </p>
-                )}
-              </section>
-            )}
-
-            {/* TRAVEL GUIDES */}
-            {guides.length > 0 && (
-              <section className="bg-white rounded-3xl p-6 sm:p-8 border border-[#E8DFD3] shadow-sm space-y-6">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C] block font-headline mb-1">
-                    Before you go
-                  </span>
-                  <h2 className="font-headline text-2xl font-extrabold text-[#1C1917] uppercase">Travel Guides for This Trip</h2>
-                </div>
-                <ul className="space-y-4">
-                  {guides.map((g) => (
-                    <li key={g.slug}>
-                      <Link href={`/blog/${g.slug}`} className="text-sm sm:text-base font-bold text-[#C2410C] hover:underline">
-                        {g.title}
-                      </Link>
-                      <p className="mt-1 text-sm text-stone-600 leading-relaxed">{g.excerpt}</p>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
-          </div>
-
-          {/* RIGHT SIDEBAR */}
-          <div className="space-y-6 lg:sticky lg:top-24">
-            <div className="bg-white rounded-3xl p-6 border border-[#E8DFD3] shadow-md space-y-6">
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#EA580C] block font-headline">
-                  Plan Your Private Tour
-                </span>
-                <h3 className="font-headline text-xl font-extrabold text-[#1C1917] uppercase">Select Travel Preferences</h3>
-                <p className="mt-2 text-xs text-stone-600">Choose your preferences and we&apos;ll send a written quote for your dates. Car, chauffeur, fuel &amp; tolls are included; hotels and entry tickets on request.</p>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wide mb-2 flex items-center font-headline">
-                  <Hotel className="w-3.5 h-3.5 text-[#EA580C] mr-1.5" />
-                  Hotel Preference (quoted separately)
-                </label>
-                <div className="grid grid-cols-3 gap-2 font-montserrat">
-                  {(['Standard', 'Deluxe', 'Luxury'] as const).map((t) => (
-                    <button
-                      key={t}
-                      type="button"
-                      onClick={() => setSelectedTier(t)}
-                      className={`p-2.5 rounded-xl border text-center transition-all ${
-                        selectedTier === t ? 'border-[#EA580C] bg-orange-50 text-[#1C1917] font-bold shadow-xs' : 'border-stone-200 text-stone-600 hover:bg-[#FAF6F0]'
-                      }`}
-                    >
-                      <span className="block text-xs font-semibold">{t}</span>
-                      <span className="block text-[10px] text-stone-400">
-                        {t === 'Standard' ? '3-Star' : t === 'Deluxe' ? '4-Star' : '5-Star Heritage'}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold text-stone-700 uppercase tracking-wide mb-2 flex items-center font-headline">
-                  <Car className="w-3.5 h-3.5 text-[#EA580C] mr-1.5" />
-                  Vehicle Preference
-                </label>
-                <div className="space-y-2 font-montserrat">
-                  {[
-                    { name: 'Sedan', desc: 'Maruti Dzire / Etios (Up to 3 Pax)' },
-                    { name: 'Innova Crysta', desc: 'Toyota Innova Crysta SUV (Up to 6 Pax)' },
-                    { name: 'Tempo Traveller', desc: 'Maharaja Luxury Tempo (any group size)' },
-                  ].map((v) => (
-                    <div
-                      key={v.name}
-                      onClick={() => setSelectedVehicle(v.name as typeof selectedVehicle)}
-                      className={`p-3 rounded-xl border cursor-pointer transition-all flex items-center justify-between ${
-                        selectedVehicle === v.name ? 'border-[#EA580C] bg-orange-50 text-[#1C1917]' : 'border-stone-200 text-stone-600 hover:bg-[#FAF6F0]'
-                      }`}
-                    >
-                      <div>
-                        <span className="block text-xs font-bold text-[#1C1917]">{v.name}</span>
-                        <span className="block text-[11px] text-stone-500">{v.desc}</span>
-                      </div>
-                      <input type="radio" checked={selectedVehicle === v.name} onChange={() => {}} className="accent-[#EA580C] text-[#EA580C] focus:ring-[#EA580C]" />
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="space-y-2.5 pt-1">
-                <button
-                  onClick={scrollToBookingForm}
-                  className="w-full py-3.5 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-orange-600/20 flex items-center justify-center space-x-2 transition-all font-headline"
-                >
-                  <Calendar className="w-4 h-4 text-amber-200" />
-                  <span>Fill Booking Form Online</span>
-                </button>
-
-                <a
-                  href={whatsappInquiryUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1ebd5a] text-white font-bold text-xs uppercase tracking-wider shadow-sm flex items-center justify-center space-x-2 transition-all font-headline"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  <span>Quick WhatsApp Inquire</span>
-                </a>
-              </div>
-
-              <div className="pt-2 border-t border-stone-100 flex items-center space-x-2 text-xs text-stone-500 font-montserrat">
-                <ShieldCheck className="w-4 h-4 text-[#EA580C] shrink-0" />
-                <span>Zero advance deposit needed to receive quote</span>
-              </div>
-            </div>
-
-            <div className="bg-[#FAF6F0] rounded-2xl p-5 border border-[#E8DFD3] space-y-3 font-montserrat">
-              <h4 className="font-headline text-xs font-bold text-stone-900 uppercase tracking-wider">Need Help Customizing?</h4>
-              <p className="text-xs text-stone-600">
-                Speak directly with our senior tour manager for custom hotel upgrades or route modifications.
+              <p className="mt-4 text-base text-stone-700">
+                Read our <a href={TRIPADVISOR_URL} target="_blank" rel="noopener noreferrer" className={link}>Tripadvisor reviews</a> or{' '}
+                <Link href="/gallery" className={link}>see all guest photos</Link>.
               </p>
-              <div className="space-y-1 text-xs">
-                <a href={`tel:${PHONE_TEL}`} className="flex items-center text-stone-800 font-bold hover:text-[#EA580C]">
-                  <Phone className="w-3.5 h-3.5 text-[#EA580C] mr-2 shrink-0" />
-                  {PHONE_DISPLAY} (24/7)
-                </a>
+            </section>
+          )}
+
+          {/* Always visible; same text as the FAQPage schema. */}
+          {faqs.length > 0 && (
+            <section aria-labelledby="faq">
+              <h2 id="faq" className={h2}>Questions guests ask</h2>
+              <div className="mt-4 divide-y divide-[#DCE6F2]">
+                {faqs.map((f) => (
+                  <div key={f.q} className="py-5">
+                    <h3 className="text-base sm:text-lg font-bold text-[#0F2A52]">{f.q}</h3>
+                    <p className="mt-1.5 text-base text-stone-700 leading-relaxed max-w-[70ch]">{f.a}</p>
+                  </div>
+                ))}
               </div>
-            </div>
-          </div>
+              {lastUpdated && <p className="mt-2 text-sm text-stone-600">Last updated {lastUpdated}.</p>}
+            </section>
+          )}
+
+          {guides.length > 0 && (
+            <section aria-labelledby="guides">
+              <h2 id="guides" className={h2}>Read before you go</h2>
+              <ul className="mt-5 space-y-5">
+                {guides.map((g) => (
+                  <li key={g.slug}>
+                    <Link href={`/blog/${g.slug}`} className={`text-base ${link}`}>{g.title}</Link>
+                    <p className="mt-1 text-base text-stone-600 leading-relaxed max-w-[70ch]">{g.excerpt}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          <p className="text-base text-stone-700">Satnam Voyages runs every tour with its own team. We have {OFFICE_LINE}.</p>
         </div>
       </div>
 
-      {/* Lightbox Modal for Photos */}
-      {activePhotoModalIndex !== null && (
-        <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4" onClick={() => setActivePhotoModalIndex(null)}>
-          <div className="max-w-4xl w-full bg-black rounded-3xl overflow-hidden border border-stone-800 shadow-2xl relative" onClick={(e) => e.stopPropagation()}>
-            <div className="relative h-[480px] sm:h-[540px]">
-              <Image
-                src={bentoPhotos[activePhotoModalIndex % bentoPhotos.length]}
-                alt={`${tour.title}, photo ${(activePhotoModalIndex % bentoPhotos.length) + 1}`}
-                fill
-                sizes="(min-width: 896px) 896px, 100vw"
-                className="object-cover"
-              />
-              <button
-                onClick={() => setActivePhotoModalIndex(null)}
-                className="absolute top-4 right-4 p-2.5 rounded-full bg-black/60 hover:bg-black text-white transition-colors"
-                aria-label="Close photo modal"
-              >
-                <X className="w-5 h-5" />
-              </button>
-              <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white text-xs bg-black/70 backdrop-blur p-3 rounded-xl">
-                <span className="font-bold font-headline uppercase">{tour.title}</span>
-                <span>
-                  Photo {activePhotoModalIndex + 1} of {bentoPhotos.length}
-                </span>
-              </div>
+      {relatedTours.length > 0 && (
+        <section aria-labelledby="related" className="mt-16 bg-[#EAF2FB] py-14">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 id="related" className={h2}>Similar tours</h2>
+            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+              {relatedTours.map((t) => <TourCard key={t.slug} tour={t} />)}
             </div>
+            {region && <p className="mt-6 text-base text-stone-700">See all our <Link href={region.href} className={link}>{region.label}</Link>.</p>}
+          </div>
+        </section>
+      )}
+
+      {/* PHOTO VIEWER */}
+      {photoIndex !== null && (
+        <div role="dialog" aria-modal="true" aria-label={`Photos of ${title}`} className="fixed inset-0 z-[60] bg-[#0A1E3D]/95 grid place-items-center p-4" onClick={() => setPhotoIndex(null)}>
+          <div className="relative w-full max-w-5xl h-[80vh]" onClick={(e) => e.stopPropagation()}>
+            <Image src={photos[photoIndex]} alt={clientPhotoAlt(photos[photoIndex], `${title}, photo ${photoIndex + 1}`)} fill sizes="(min-width: 1024px) 1024px, 100vw" className="object-contain" />
+            <button type="button" autoFocus onClick={() => setPhotoIndex(null)} aria-label="Close photos" className="absolute top-2 right-2 w-12 h-12 grid place-items-center rounded-full bg-white text-[#0F2A52]"><X className="w-5 h-5" /></button>
+            <button type="button" onClick={() => setPhotoIndex((photoIndex - 1 + photos.length) % photos.length)} aria-label="Previous photo" className="absolute left-2 top-1/2 -translate-y-1/2 w-12 h-12 grid place-items-center rounded-full bg-white text-[#0F2A52]"><ChevronLeft className="w-6 h-6" /></button>
+            <button type="button" onClick={() => setPhotoIndex((photoIndex + 1) % photos.length)} aria-label="Next photo" className="absolute right-2 top-1/2 -translate-y-1/2 w-12 h-12 grid place-items-center rounded-full bg-white text-[#0F2A52]"><ChevronRight className="w-6 h-6" /></button>
+            <p className="absolute bottom-2 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-white text-sm font-bold text-[#0F2A52]">{photoIndex + 1} of {photos.length}</p>
           </div>
         </div>
       )}
 
-      {/* Tablet booking bar. Phones use the site-wide bottom bar, which jumps to this form. */}
-      <div className="hidden md:flex lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#E8DFD3] px-4 py-2.5 shadow-lg items-center justify-between font-montserrat">
-        <div>
-          <span className="text-[10px] text-stone-400 uppercase font-bold block font-headline">Private tour</span>
-          <span className="text-base font-extrabold text-[#1C1917] font-headline">Free Quote</span>
-        </div>
-
-        <div className="flex space-x-2">
-          <button onClick={scrollToBookingForm} className="px-3.5 py-2 rounded-xl bg-[#EA580C] text-white text-xs font-bold uppercase tracking-wider font-headline">
-            Book Form
-          </button>
-          <a
-            href={whatsappInquiryUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3 py-2 rounded-xl bg-[#25D366] text-white text-xs font-bold flex items-center uppercase tracking-wider font-headline"
-          >
-            <MessageSquare className="w-3.5 h-3.5 mr-1" /> WhatsApp
-          </a>
-        </div>
+      {/* Tablets only: phones have the site-wide bottom bar, laptops keep the form in view. */}
+      <div className="hidden md:flex lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-[#DCE6F2] pl-4 pr-28 py-3 items-center gap-3">
+        <button type="button" onClick={() => document.getElementById(FORM_ID)?.scrollIntoView({ behavior: 'smooth' })} className="flex-1 h-12 rounded-full bg-[#CC4A0A] hover:bg-[#A93C06] text-white font-bold transition-colors">Get a free quote</button>
+        <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="flex-1 h-12 rounded-full bg-[#0F7F43] hover:bg-[#0E7440] text-white font-bold inline-flex items-center justify-center gap-2 transition-colors"><WhatsAppIcon className="w-5 h-5" /> WhatsApp</a>
       </div>
     </div>
   );

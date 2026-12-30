@@ -190,7 +190,7 @@ export default async function CountryOfferPage({ params }: PageProps) {
               <Link href="/cancellation-policy" className="font-semibold underline text-[#1F4BA5]">Read the policy</Link>.
             </li>
             <li>
-              We have offices in Delhi and Agra.{' '}
+              We have an office in Delhi and one opening soon in Agra.{' '}
               <Link href="/contact" className="font-semibold underline text-[#1F4BA5]">Contact details</Link>.
             </li>
             <li>

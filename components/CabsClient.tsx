@@ -3,202 +3,131 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Car, Users, Luggage, ShieldCheck, CheckCircle2, MessageSquare } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { CAB_FLEET, POPULAR_CAB_ROUTES } from '@/lib/data/cabsData';
 import { useAppContext } from './Providers';
+import { QuoteForm } from './QuoteForm';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { PHONE_WHATSAPP } from '@/lib/constants';
+
+/** Our own photos where we have them. TODO(owner): photos of the sedan, premium SUV and coach. */
+const REAL_PHOTOS: Record<string, { src: string; alt: string; position: string }> = {
+  'suv-crysta': { src: '/client/client-new-1.jpeg', alt: 'A guest couple with garlands beside their white Innova Crysta', position: '50% 62%' },
+  'tempo-12': { src: '/client/client-new-6.jpeg', alt: 'The Satnam Voyages Tempo Traveller parked on a forest road', position: '50% 65%' },
+};
+
+const PROMISES = [
+  'Drivers who know the highways and hill roads',
+  'Your fare in writing before you travel',
+  'Air-conditioned cars with drinking water',
+  'Tolls and parking at cost, with receipts',
+];
+
+const FARES = [
+  { title: 'Quoted for your trip', text: 'The fare depends on your route, dates, vehicle and season. We confirm it in writing before you book.' },
+  { title: 'One way, return or several days', text: 'You keep the same driver for the whole journey.' },
+  { title: 'Tolls and taxes', text: 'You pay tolls, parking and state entry taxes at cost, with receipts.' },
+  { title: 'Overnight trips', text: 'There is a driver allowance for each night away. Your quote shows it separately.' },
+];
+
+const h2 = 'text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0F2A52]';
 
 export const CabsClient: React.FC = () => {
   const { openInquiry } = useAppContext();
 
   return (
-    <div className="min-h-screen bg-[#FAF6F0] pb-20 font-montserrat">
-      {/* Header Banner */}
-      <div className="bg-[#141210] text-white py-14 px-4 sm:px-6 lg:px-8 border-b border-stone-800">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+    <div className="min-h-screen bg-white font-montserrat">
+      <header className="bg-[#EAF2FB]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_440px] gap-10 items-start">
           <div>
-            <span className="text-[#EA580C] text-xs font-bold uppercase tracking-wider block mb-2 font-headline">
-              Chauffeur-Driven Tourist Transport
-            </span>
-            <h1 className="font-headline text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight uppercase">
-              Outstation Cabs from Delhi
-            </h1>
-            <p className="mt-3 text-stone-300 text-sm sm:text-base leading-relaxed font-montserrat">
-              Private chauffeur-driven cabs from Delhi to Agra, Jaipur, Shimla, Manali, Rishikesh and across North India in AC sedans, Toyota Innova Crysta and Tempo Travellers. Message us your route and dates for today&apos;s fare.
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.1] text-[#0F2A52]">Outstation cabs from Delhi, with a driver</h1>
+            <p className="mt-4 max-w-2xl text-base sm:text-lg text-[#24416B] leading-relaxed">
+              Hire a private car and driver from Delhi to Agra, Jaipur, Shimla, Manali, Rishikesh and across North India. Choose a
+              sedan, Toyota Innova Crysta or Tempo Traveller.
             </p>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href={`https://wa.me/${PHONE_WHATSAPP}?text=Hello%20Satnam%20Voyages%2C%20I%20need%20an%20outstation%20cab%20from%20Delhi.`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-6 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-orange-600/20 flex items-center space-x-2 transition-all"
-              >
-                <MessageSquare className="w-4 h-4" />
-                <span>Book on WhatsApp</span>
-              </a>
-
-              <button
-                onClick={() => openInquiry('Custom Outstation Cab Hire')}
-                className="px-6 py-3 rounded-xl bg-stone-900 hover:bg-black text-white font-bold text-xs uppercase tracking-wider shadow transition-all border border-stone-700"
-              >
-                Get a Fare Quote
-              </button>
-            </div>
+            <ul className="mt-6 space-y-3 text-base font-semibold text-[#0F2A52]">
+              {PROMISES.map((p) => (
+                <li key={p} className="flex gap-2.5"><Check className="w-5 h-5 mt-0.5 shrink-0 text-[#1F4BA5]" aria-hidden="true" /> {p}</li>
+              ))}
+            </ul>
+            <a
+              href={`https://wa.me/${PHONE_WHATSAPP}?text=Hello%20Satnam%20Voyages%2C%20I%20need%20an%20outstation%20cab%20from%20Delhi.`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-7 h-12 px-6 rounded-full bg-[#0F7F43] hover:bg-[#0E7440] text-white font-bold text-base inline-flex items-center gap-2 transition-colors"
+            >
+              <WhatsAppIcon className="w-5 h-5" /> Ask on WhatsApp
+            </a>
           </div>
-
-          <div className="grid grid-cols-2 gap-3 bg-[#201D1A] p-5 rounded-2xl border border-stone-800 text-xs text-stone-200 font-montserrat">
-            <div className="flex items-start">
-              <ShieldCheck className="w-4 h-4 text-[#EA580C] mr-2 shrink-0 mt-0.5" />
-              <span>Experienced highway &amp; hill-route chauffeurs</span>
-            </div>
-            <div className="flex items-start">
-              <ShieldCheck className="w-4 h-4 text-[#EA580C] mr-2 shrink-0 mt-0.5" />
-              <span>Fare confirmed in writing before you travel</span>
-            </div>
-            <div className="flex items-start">
-              <ShieldCheck className="w-4 h-4 text-[#EA580C] mr-2 shrink-0 mt-0.5" />
-              <span>AC vehicles with drinking water &amp; USB charging</span>
-            </div>
-            <div className="flex items-start">
-              <ShieldCheck className="w-4 h-4 text-[#EA580C] mr-2 shrink-0 mt-0.5" />
-              <span>Tolls &amp; parking billed at actuals with receipts</span>
-            </div>
+          <div className="rounded-3xl bg-white p-5 sm:p-6 shadow-[0_20px_50px_-25px_rgba(15,42,82,0.45)]">
+            <h2 className="text-2xl font-extrabold text-[#0F2A52]">Get your fare</h2>
+            <p className="mt-1 text-sm text-stone-600">Tell us your route and we will reply with a fare.</p>
+            <QuoteForm topic="Outstation cab from Delhi" source="Cabs page form (/cabs)" formName="cabs_form" idPrefix="cab" narrow notesLabel="Your route" notesPlaceholder="Delhi to Jaipur and back, 2 nights" />
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* FLEET COMPARISON GRID */}
-      <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#EA580C] block mb-1 font-headline">
-            Complete Vehicle Specs
-          </span>
-          <h2 className="font-headline text-2xl sm:text-3xl font-extrabold text-[#1C1917] uppercase">
-            Our Chauffeur Fleet Comparison
-          </h2>
-          <p className="text-xs sm:text-sm text-stone-600 mt-2 font-montserrat">
-            Every vehicle in our fleet is company-maintained, regularly serviced, and driven by an experienced tourism chauffeur.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {CAB_FLEET.map((vehicle) => (
-            <div key={vehicle.id} className="bg-white rounded-2xl border border-[#E8DFD3] overflow-hidden shadow-sm hover:shadow-xl transition-all flex flex-col justify-between">
-              <div>
-                <div className="relative h-48 overflow-hidden bg-stone-100">
-                  {/* TODO: replace with real fleet photos (currently neutral category illustrations) */}
+      <section aria-labelledby="fleet" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <h2 id="fleet" className={h2}>Choose your vehicle</h2>
+        <div className="mt-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {CAB_FLEET.map((v) => {
+            const photo = REAL_PHOTOS[v.id];
+            return (
+              <div key={v.id} className="flex flex-col rounded-3xl border border-[#DCE6F2] overflow-hidden">
+                <div className="relative h-52 bg-[#EAF2FB]">
                   <Image
-                    src={vehicle.image}
-                    alt={`${vehicle.category} illustration — ${vehicle.models}`}
+                    src={photo?.src ?? v.image}
+                    alt={photo?.alt ?? `Drawing of a ${v.category.toLowerCase()}`}
                     fill
+                    unoptimized={!photo}
                     sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                     className="object-cover"
-                    unoptimized={vehicle.image.endsWith('.svg')}
+                    style={{ objectPosition: photo?.position }}
                   />
-                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#141210]/85 backdrop-blur text-orange-400 text-xs font-bold uppercase font-headline">
-                    {vehicle.category}
-                  </div>
                 </div>
-
-                <div className="p-6">
-                  <h3 className="text-lg font-bold text-[#1C1917] font-headline uppercase">{vehicle.name}</h3>
-                  <p className="text-xs text-stone-500 font-medium mb-3 font-montserrat">{vehicle.models}</p>
-
-                  <div className="flex items-center space-x-4 text-xs text-stone-700 mb-4 pb-3 border-b border-stone-100 font-semibold font-montserrat">
-                    <span className="flex items-center">
-                      <Users className="w-4 h-4 text-[#EA580C] mr-1.5" /> {vehicle.seats} Pax
-                    </span>
-                    <span className="flex items-center">
-                      <Luggage className="w-4 h-4 text-[#EA580C] mr-1.5" /> {vehicle.luggageCount} Luggage
-                    </span>
-                    <span className="flex items-center">
-                      <ShieldCheck className="w-4 h-4 text-orange-600 mr-1.5" /> Full AC
-                    </span>
-                  </div>
-
-                  <p className="text-xs text-stone-600 mb-4 italic font-accent">&ldquo;{vehicle.idealFor}&rdquo;</p>
-
-                  <ul className="space-y-1.5 text-xs text-stone-600 font-montserrat">
-                    {vehicle.features.map((f, i) => (
-                      <li key={i} className="flex items-start">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#EA580C] mr-2 shrink-0 mt-0.5" />
-                        <span>{f}</span>
-                      </li>
+                <div className="p-5 flex-1 flex flex-col">
+                  <h3 className="text-xl font-bold text-[#0F2A52]">{v.name.replace(' — ', ': ')}</h3>
+                  <p className="mt-1 text-sm text-stone-600">{v.models}</p>
+                  <p className="mt-3 text-base font-semibold text-[#0F2A52]">{v.seats} seats, room for {v.luggageCount} bags</p>
+                  <ul className="mt-3 mb-5 space-y-2 text-base text-stone-700">
+                    {v.features.slice(0, 4).map((f) => (
+                      <li key={f} className="flex gap-2.5"><Check className="w-5 h-5 mt-0.5 shrink-0 text-[#1F4BA5]" aria-hidden="true" /> {f}</li>
                     ))}
                   </ul>
+                  <button type="button" onClick={() => openInquiry(`Private vehicle: ${v.name}`)} aria-label={`Get a quote for ${v.name}`} className="mt-auto h-11 rounded-full bg-[#CC4A0A] hover:bg-[#A93C06] text-white text-sm font-bold transition-colors">
+                    Get a quote
+                  </button>
                 </div>
               </div>
+            );
+          })}
+        </div>
+      </section>
 
-              <div className="p-6 pt-0">
-                <button
-                  onClick={() => openInquiry(`Outstation Cab - ${vehicle.name}`)}
-                  className="w-full py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-xs uppercase tracking-wider shadow-sm transition-colors flex items-center justify-center space-x-1.5"
-                >
-                  <Car className="w-4 h-4" />
-                  <span>Request a Quote</span>
-                </button>
+      {/* No fixed prices: fares change with season and availability */}
+      <section aria-labelledby="how-fares-work" className="bg-[#0F2A52] text-white py-14 sm:py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 id="how-fares-work" className="text-3xl sm:text-4xl font-extrabold tracking-tight">How our fares work</h2>
+          <dl className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {FARES.map((f) => (
+              <div key={f.title}>
+                <dt className="text-lg font-bold">{f.title}</dt>
+                <dd className="mt-1.5 text-base text-white/85">{f.text}</dd>
               </div>
-            </div>
-          ))}
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* HOW FARES WORK (no fixed prices: fares change with season and availability) */}
-      <section aria-labelledby="how-fares-work" className="pb-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 id="how-fares-work" className="font-headline text-2xl sm:text-3xl font-extrabold text-[#1C1917] uppercase mb-4">
-          How Our Cab Fares Work
-        </h2>
-        <div className="bg-white rounded-2xl border border-[#E8DFD3] p-6 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-stone-700">
-          <p>
-            <strong className="text-[#1C1917]">Quoted for your trip.</strong> Fares depend on your route, travel dates,
-            vehicle and season, so we quote each trip individually and confirm the fare in writing before you book.
-          </p>
-          <p>
-            <strong className="text-[#1C1917]">One-way or round trip.</strong> We offer one-way drops, round trips and
-            multi-day hire with the same chauffeur for the whole journey.
-          </p>
-          <p>
-            <strong className="text-[#1C1917]">Tolls and taxes.</strong> Tolls, parking and state entry taxes are billed at
-            actuals with receipts.
-          </p>
-          <p>
-            <strong className="text-[#1C1917]">Overnight trips.</strong> A driver night allowance applies for each overnight
-            stay and is shown separately on your quote.
-          </p>
-        </div>
-        <div className="mt-4">
-          <a
-            href={`https://wa.me/${PHONE_WHATSAPP}?text=Hello%20Satnam%20Voyages%2C%20please%20share%20a%20cab%20fare%20quote.`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 px-6 py-3 rounded-xl bg-[#EA580C] hover:bg-[#C2410C] text-white font-bold text-xs uppercase tracking-wider transition-all"
-          >
-            <MessageSquare className="w-4 h-4" />
-            <span>Get Today&apos;s Fare on WhatsApp</span>
-          </a>
-        </div>
-      </section>
-
-      {/* POPULAR ROUTES */}
-      <section aria-labelledby="popular-routes" className="pb-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 id="popular-routes" className="font-headline text-2xl sm:text-3xl font-extrabold text-[#1C1917] uppercase mb-4">
-          Popular Taxi Routes from Delhi
-        </h2>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <section aria-labelledby="popular-routes" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <h2 id="popular-routes" className={h2}>Popular taxi routes from Delhi</h2>
+        <ul className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {POPULAR_CAB_ROUTES.map((r) => (
             <li key={r.slug}>
-              <Link
-                href={`/cabs/${r.slug}`}
-                className="block h-full bg-white border border-[#E8DFD3] rounded-2xl p-5 hover:border-[#EA580C] hover:shadow-md transition-all"
-              >
-                <span className="block font-headline font-bold text-[#1C1917] uppercase">
-                  {r.from} to {r.to}
-                </span>
-                <span className="block text-xs text-stone-500 mt-1">
-                  {r.distanceKm} km · {r.driveTime}
-                </span>
-                <span className="block mt-3 text-sm font-semibold text-[#EA580C]">View route details &rarr;</span>
+              <Link href={`/cabs/${r.slug}`} className="group block h-full rounded-3xl bg-[#EAF2FB] hover:bg-[#D6E5F6] p-5 transition-colors">
+                <span className="block text-lg font-bold text-[#0F2A52]">{r.from} to {r.to}</span>
+                <span className="block mt-1 text-base text-[#24416B]">{r.distanceKm} km, {r.driveTime}</span>
+                <span className="block mt-3 text-sm font-bold text-[#1F4BA5] group-hover:underline underline-offset-4">See this route</span>
               </Link>
             </li>
           ))}

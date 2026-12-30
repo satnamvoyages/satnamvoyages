@@ -58,7 +58,7 @@ export const Navbar: React.FC = () => {
               href={`https://wa.me/${PHONE_WHATSAPP}?text=Hello%20Satnam%20Voyages%2C%20I%20would%20like%20to%20inquire%20about%20a%20tour%20package%20or%20cab%20service.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center px-2.5 py-1 rounded bg-[#128C4A] hover:bg-[#0E7440] text-white font-semibold transition-colors"
+              className="inline-flex items-center px-2.5 py-1 rounded bg-[#0F7F43] hover:bg-[#0E7440] text-white font-semibold transition-colors"
             >
               <WhatsAppIcon className="w-3.5 h-3.5 mr-1" /> WhatsApp
             </a>

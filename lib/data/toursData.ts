@@ -183,7 +183,7 @@ const BASE_TOURS: TourPackage[] = [
       'Lutyens Delhi: India Gate, President’s House, and Parliament',
       'UNESCO World Heritage Qutub Minar & Lotus Temple'
     ],
-    inclusions: ['8 Hours / 80 Kms or 12 Hours / 120 Kms private cab', 'Uniformed driver, fuel, tolls, and parking'],
+    inclusions: ['8 Hours / 80 Kms or 12 Hours / 120 Kms private cab', 'English-speaking driver, fuel, tolls, and parking'],
     exclusions: ['Monument entry tickets', 'Meals and guide fees'],
     itinerary: [
       {

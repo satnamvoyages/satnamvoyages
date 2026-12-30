@@ -3,10 +3,10 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Camera, MapPin, Sparkles, ChevronLeft, X, ShieldCheck, UploadCloud, CheckCircle2 } from 'lucide-react';
+import { Camera, MapPin, ChevronLeft, X, UploadCloud, CheckCircle2 } from 'lucide-react';
 import { CONTACT_EMAIL } from '@/lib/constants';
 import { CLIENT_MOMENTS, ClientMoment } from '@/lib/data/clientPhotosData';
-import { GALLERY_ITEMS } from './GallerySection';
+import { GALLERY_ITEMS } from '@/lib/data/galleryItems';
 
 const momentAlt = (moment: ClientMoment) =>
   moment.alt;
@@ -48,53 +48,21 @@ export const GalleryClient: React.FC = () => {
             <ChevronLeft className="w-4 h-4 mr-0.5" /> Home
           </Link>
           <span>/</span>
-          <span className="text-[#0F2A52] font-bold">Client Moments Gallery</span>
+          <span className="text-[#0F2A52] font-bold">Guest photos</span>
         </div>
       </div>
 
-      {/* Header Banner */}
-      <section className="relative bg-[#0F2A52] text-white py-14 sm:py-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="absolute inset-0 z-0 opacity-25">
-          <Image
-            src="https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=1920&q=80"
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#141210] via-[#141210]/80 to-transparent"></div>
-        </div>
-
-        <div className="relative z-10 max-w-5xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-orange-950/70 border border-[#C9D6E8] text-[#FDBA74] text-xs font-semibold backdrop-blur font-headline">
-            <Sparkles className="w-3.5 h-3.5 text-[#FDBA74]" />
-            <span>Photos Shared by Our Guests</span>
-          </div>
-
-          <h1 className="font-headline text-3xl sm:text-5xl font-extrabold text-white">
-            REAL TRAVELERS. UNFORGETTABLE JOURNEYS.
-          </h1>
-
-          <p className="text-white/85 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed font-montserrat">
-            See India through the eyes of the guests who travelled with us: smiles in front of the Taj Mahal, Rajasthan&rsquo;s forts and the Himalayan hill stations.
+      <header className="bg-[#EAF2FB] py-10 sm:py-14 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0F2A52]">Real guests, real journeys</h1>
+          <p className="mt-4 max-w-2xl text-base sm:text-lg text-[#24416B] leading-relaxed">
+            {CLIENT_MOMENTS.length} photos of our guests and drivers, taken on real trips.
           </p>
-
-          <div className="pt-4 flex flex-wrap justify-center gap-6 text-xs text-white/85 font-montserrat">
-            <div className="flex items-center space-x-2 bg-white/10 px-4 py-2 rounded-xl border border-white/20">
-              <ShieldCheck className="w-4 h-4 text-[#FDBA74]" />
-              <span className="font-bold text-white">100% Private Fleet</span>
-              <span className="text-white/85">(Dedicated Chauffeurs)</span>
-            </div>
-            <div className="flex items-center space-x-2 bg-white/10 px-4 py-2 rounded-xl border border-white/20">
-              <Camera className="w-4 h-4 text-[#FDBA74]" />
-              <span className="font-bold text-white">{CLIENT_MOMENTS.length} Client Photos</span>
-            </div>
-          </div>
         </div>
-      </section>
+      </header>
 
       {/* Gallery Tabs */}
-      <div className="sticky top-20 z-20 bg-white/95 backdrop-blur border-b border-[#DCE6F2]">
+      <div className="sticky top-[var(--header-h)] z-20 bg-white/95 backdrop-blur border-b border-[#DCE6F2]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <div className="flex rounded-xl bg-white p-1 border border-[#DCE6F2] text-xs font-bold font-headline">
@@ -102,13 +70,13 @@ export const GalleryClient: React.FC = () => {
                 onClick={() => setActiveTab('clients')}
                 className={`px-4 py-2 rounded-lg transition-all ${activeTab === 'clients' ? 'bg-[#CC4A0A] text-white shadow' : 'text-stone-600 hover:text-[#0F2A52]'}`}
               >
-                📸 Client Moments ({CLIENT_MOMENTS.length})
+                Guest photos ({CLIENT_MOMENTS.length})
               </button>
               <button
                 onClick={() => setActiveTab('destinations')}
                 className={`px-4 py-2 rounded-lg transition-all ${activeTab === 'destinations' ? 'bg-[#CC4A0A] text-white shadow' : 'text-stone-600 hover:text-[#0F2A52]'}`}
               >
-                🏛️ Sights &amp; Monuments ({GALLERY_ITEMS.length})
+                Sights and monuments ({GALLERY_ITEMS.length})
               </button>
             </div>
           </div>

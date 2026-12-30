@@ -22,11 +22,13 @@ interface QuoteFormProps {
   idPrefix: string;
   /** Narrow sidebar: WhatsApp and email go on separate lines. */
   narrow?: boolean;
+  notesLabel?: string;
+  notesPlaceholder?: string;
   firstFieldRef?: React.Ref<HTMLInputElement>;
 }
 
 /** The one short quote form: name, one way to reply, month, people and a note. */
-export const QuoteForm: React.FC<QuoteFormProps> = ({ topic, source, formName, idPrefix, narrow = false, firstFieldRef }) => {
+export const QuoteForm: React.FC<QuoteFormProps> = ({ topic, source, formName, idPrefix, narrow = false, notesLabel = 'Anything else? (optional)', notesPlaceholder = 'Hotel level, vehicle, places to add', firstFieldRef }) => {
   const [form, setForm] = useState({ ...remembered, month: 'Not sure yet', people: '2', notes: '' });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'failed'>('idle');
   const [error, setError] = useState('');
@@ -74,7 +76,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ topic, source, formName, i
   }
 
   return (
-    <form onSubmit={submit} className="mt-5 space-y-4">
+    <form onSubmit={submit} className={narrow ? 'mt-4 space-y-3' : 'mt-5 space-y-4'}>
       <div>
         <label htmlFor={id('name')} className={label}>Your name</label>
         <input ref={firstFieldRef} id={id('name')} required autoComplete="name" value={form.name} onChange={set('name')} className={field} />
@@ -105,8 +107,8 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({ topic, source, formName, i
         </div>
       </div>
       <div>
-        <label htmlFor={id('notes')} className={label}>Anything else? (optional)</label>
-        <textarea id={id('notes')} rows={2} value={form.notes} onChange={set('notes')} placeholder="Hotel level, vehicle, places to add" className={`${field} h-auto py-3 resize-none`} />
+        <label htmlFor={id('notes')} className={label}>{notesLabel}</label>
+        <textarea id={id('notes')} rows={2} value={form.notes} onChange={set('notes')} placeholder={notesPlaceholder} className={`${field} h-auto py-3 resize-none`} />
       </div>
       {error && <p role="alert" className="text-sm font-semibold text-red-700">{error}</p>}
       <button type="submit" id={id('submit')} disabled={status === 'sending'} className="w-full h-12 rounded-full bg-[#CC4A0A] hover:bg-[#A93C06] disabled:opacity-60 text-white font-bold text-base inline-flex items-center justify-center gap-2 transition-colors">

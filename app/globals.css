@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+/* Height of the fixed site header, for bars that stick below it. */
+:root {
+  --header-h: 120px;
+}
+
 @layer base {
   body {
     background-color: #FFFFFF;

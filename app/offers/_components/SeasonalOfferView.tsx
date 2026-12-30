@@ -211,7 +211,7 @@ export function SeasonalOfferView({ offer: o }: { offer: SeasonalOffer }) {
           </section>
         </div>
 
-        <aside className="lg:sticky lg:top-24">
+        <aside className="lg:sticky lg:top-[calc(var(--header-h)+16px)]">
           <SimpleEnquiryForm
             heading={`Enquire: ${o.name}`}
             topic={o.name}

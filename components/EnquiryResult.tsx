@@ -17,7 +17,7 @@ export const EnquiryResult: React.FC<{ sent: boolean; name: string; message: str
       href={`https://wa.me/${PHONE_WHATSAPP}?text=${encodeURIComponent(message)}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="mt-5 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#128C4A] hover:bg-[#0E7440] text-white font-bold text-sm transition-colors"
+      className="mt-5 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#0F7F43] hover:bg-[#0E7440] text-white font-bold text-sm transition-colors"
     >
       <WhatsAppIcon className="w-5 h-5" />
       {sent ? 'Chat with us on WhatsApp' : 'Send on WhatsApp'}

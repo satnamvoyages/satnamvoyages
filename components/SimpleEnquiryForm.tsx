@@ -87,7 +87,7 @@ export const SimpleEnquiryForm: React.FC<{
           href={`https://wa.me/${PHONE_WHATSAPP}?text=${wa}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="block w-full py-3 rounded-full bg-[#128C4A] hover:bg-[#0E7440] text-white font-bold text-sm"
+          className="block w-full py-3 rounded-full bg-[#0F7F43] hover:bg-[#0E7440] text-white font-bold text-sm"
         >
           Chat on WhatsApp
         </a>

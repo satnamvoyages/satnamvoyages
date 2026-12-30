@@ -25,7 +25,7 @@ export const FloatingActions: React.FC = () => {
         target="_blank"
         rel="noopener noreferrer"
         id="floating-whatsapp-btn"
-        className="relative w-14 h-14 rounded-full bg-[#128C4A] text-white flex items-center justify-center shadow-2xl hover:bg-[#0E7440] transition-all hover:scale-110 group border-2 border-white"
+        className="relative w-14 h-14 rounded-full bg-[#0F7F43] text-white flex items-center justify-center shadow-2xl hover:bg-[#0E7440] transition-all hover:scale-110 group border-2 border-white"
         title="Chat on WhatsApp with Satnam Voyages"
         aria-label="Chat on WhatsApp"
       >

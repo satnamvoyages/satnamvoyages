@@ -104,7 +104,7 @@ export default async function DestinationPage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(destinationJsonLd) }} />
       <DestinationClient destination={destination} />
 
-      <div className="bg-[#F5F9FD] pb-16 font-montserrat">
+      <div className="bg-[#F5F9FD] pt-12 sm:pt-16 pb-16 font-montserrat">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
           {driveLegs.length > 0 && (
             <section aria-labelledby="drive-times">

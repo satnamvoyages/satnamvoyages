@@ -95,7 +95,7 @@ export const HomeClient: React.FC = () => {
               See Delhi, Agra, Jaipur and Rajasthan with your own car and English-speaking driver.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="h-12 px-6 rounded-full bg-[#128C4A] hover:bg-[#0E7440] text-white font-bold text-base inline-flex items-center gap-2 transition-colors">
+              <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="h-12 px-6 rounded-full bg-[#0F7F43] hover:bg-[#0E7440] text-white font-bold text-base inline-flex items-center gap-2 transition-colors">
                 <WhatsAppIcon className="w-5 h-5" /> Ask on WhatsApp
               </a>
               <a href={TRIPADVISOR_URL} target="_blank" rel="noopener noreferrer" className="hidden sm:inline text-base font-bold text-[#0F2A52] underline underline-offset-4 hover:text-[#1F4BA5]">
@@ -254,7 +254,7 @@ export const HomeClient: React.FC = () => {
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <button type="button" onClick={() => openInquiry()} className="h-12 px-7 rounded-full bg-[#CC4A0A] hover:bg-[#A93C06] font-bold text-base transition-colors">Get my free quote</button>
             <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className="h-12 px-7 rounded-full bg-white hover:bg-[#EAF2FB] text-[#0F2A52] font-bold text-base inline-flex items-center gap-2 transition-colors">
-              <WhatsAppIcon className="w-5 h-5 text-[#128C4A]" /> Ask on WhatsApp
+              <WhatsAppIcon className="w-5 h-5 text-[#0F7F43]" /> Ask on WhatsApp
             </a>
           </div>
         </div>

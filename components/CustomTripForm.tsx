@@ -185,7 +185,7 @@ export const CustomTripForm: React.FC<{ packageTitle: string; source: string; de
           href={`https://wa.me/${PHONE_WHATSAPP}?text=${waText()}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center px-6 py-3 rounded-full bg-[#128C4A] hover:bg-[#0E7440] text-white font-bold text-sm"
+          className="inline-flex items-center px-6 py-3 rounded-full bg-[#0F7F43] hover:bg-[#0E7440] text-white font-bold text-sm"
         >
           <MessageSquare className="w-4 h-4 mr-2" /> Send on WhatsApp
         </a>

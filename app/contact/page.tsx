@@ -18,7 +18,7 @@ import {
 
 const TITLE = 'Contact Us: Delhi Office, Phone & WhatsApp';
 const DESCRIPTION =
-  'Contact Satnam Voyages, with offices in Delhi and Agra. Call or WhatsApp +91 97184 50905, 24/7, for private tours, outstation cabs and airport transfers.';
+  'Contact Satnam Voyages in Delhi. Our Agra office is opening soon. Call or WhatsApp +91 97184 50905, 24/7, for private tours, outstation cabs and airport transfers.';
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -71,8 +71,8 @@ export default function ContactPage() {
               </a>
             </div>
             <div>
-              <h3>Agra office</h3>
-              <p>Call or message us for the address and directions.</p>
+              <h3>Agra</h3>
+              <p>Our Agra office is opening soon.</p>
             </div>
             <div>
               <h3>Phone</h3>

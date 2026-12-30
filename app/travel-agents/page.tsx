@@ -7,7 +7,7 @@ import { pickClientPhotos } from '@/lib/data/clientPhotosData';
 import {
   SITE_URL,
   SITE_NAME,
-  OFFICES,
+  OFFICE_LINE,
   OG_IMAGE,
   CONTACT_EMAIL,
   PHONE_DISPLAY,
@@ -49,7 +49,7 @@ export default function TravelAgentsPage() {
       <InfoPage
         eyebrow="For travel agencies"
         title="Your ground partner in North India"
-        intro={`You sell the trip and look after your client. We provide the car, the driver and the day-to-day help on the road, from our offices in ${OFFICES}.`}
+        intro={`You sell the trip and look after your client. We provide the car, the driver and the day-to-day help on the road. We have ${OFFICE_LINE}.`}
       >
         <div className="grid md:grid-cols-2 gap-8 items-start">
           <div className="space-y-8">

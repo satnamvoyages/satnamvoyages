@@ -9,7 +9,7 @@ export function absoluteUrl(src: string): string {
 }
 
 /** Last real content update. Used by the sitemap and the visible "updated" lines; bump it when page content changes. */
-export const CONTENT_UPDATED = '2026-11-28';
+export const CONTENT_UPDATED = '2026-12-30';
 export const PHONE_DISPLAY = '+91 97184 50905';
 export const PHONE_TEL = '+919718450905';
 export const PHONE_WHATSAPP = '919718450905';
@@ -22,8 +22,8 @@ export const ADDRESS = {
   country: 'IN',
 };
 
-/** Short form for running text. TODO (owner): add the full Agra office address. */
-export const OFFICES = 'Delhi and Agra';
+/** Reads after "We have" or "with". TODO (owner): change to "offices in Delhi and Agra" once the Agra office opens. */
+export const OFFICE_LINE = 'an office in Delhi and one opening soon in Agra';
 
 export const MAP_URL =
   'https://www.google.com/maps/search/?api=1&query=Street+No.+7,+Shakti+Vihar,+Mithapur,+Badarpur,+New+Delhi+110044';
